@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Restaurant</title>
+<style>
+:root{--red:#c0392b;--dark:#2d1b14;--cream:#fff8ee;--gold:#f4a21d;--green:#2e8b57;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--cream);color:var(--dark);line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 6px #0003}
+header h1{font-size:18px;margin:0;flex:1}
+.back{background:#ffffff30;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{text-align:center;padding:18px 6px}
+.hero .big{font-size:64px}
+.hero h2{font-size:28px;margin:6px 0}
+.menu{display:grid;gap:12px;margin-top:12px}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px;cursor:pointer;color:var(--dark)}
+.btn:active{transform:scale(.98)}
+.btn b{display:block;font-size:19px}
+.btn small{color:#7a6556}
+.btn.go{background:var(--red);color:#fff;border-color:var(--red);text-align:center;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.tab{flex:none;border:2px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.word{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;cursor:pointer;position:relative}
+.word.playing{border-color:var(--gold);background:#fff4d6}
+.word .e{font-size:34px}
+.word .fr{font-weight:700;font-size:16px}
+.word .ar{color:#8a5a2b;font-size:15px;direction:rtl}
+.word .sp{position:absolute;top:6px;right:8px;font-size:14px;opacity:.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{border:0;border-radius:20px;padding:10px 16px;font-size:15px;cursor:pointer;background:var(--gold);color:#3b2400;font-weight:700}
+.pill.alt{background:#fff;border:2px solid var(--line);color:var(--dark);font-weight:600}
+.pill.on{background:var(--dark);color:#fff}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box h3{margin:0 0 8px;font-size:19px;color:var(--red)}
+.ar{direction:rtl;unicode-bidi:plaintext}
+.tip{background:#fff4d6;border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0}
+.ex{display:flex;align-items:center;gap:8px;background:#f7f1e6;border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.ex .sp{opacity:.6}
+.hl{color:var(--red);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px;text-align:center}
+th{background:#f7f1e6}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:#7a6556;margin:4px 0 10px}
+.bar{height:8px;background:#eadfce;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.q{font-size:21px;font-weight:700;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;font-size:18px;cursor:pointer;text-align:center}
+.opt.ok{background:#d9f3e3;border-color:var(--green)}
+.opt.no{background:#fbdcd8;border-color:var(--red)}
+.fb{margin:12px 0;padding:10px 12px;border-radius:10px;font-size:16px}
+.fb.ok{background:#d9f3e3}.fb.no{background:#fbdcd8}
+.chip{display:inline-block;margin:4px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
+.chip.sel{background:var(--gold);border-color:var(--gold)}
+.chip.used{opacity:.3;pointer-events:none}
+.slot{min-height:56px;border:2px dashed #cdb89a;border-radius:12px;padding:6px;background:#fffdf8}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zone{border:2px dashed #cdb89a;border-radius:12px;padding:8px;min-height:90px;background:#fffdf8;cursor:pointer}
+.zone h4{margin:0 0 4px;font-size:15px}
+.zone .chip{font-size:14px;padding:6px 10px;margin:2px;cursor:default}
+.zone.bad{border-color:var(--red)}
+.score{text-align:center;padding:20px}
+.score .big{font-size:60px}
+.stars{font-size:34px}
+.note{font-size:13px;color:#7a6556;margin-top:18px}
+</style></head><body>
+<header><button class="back" id="back" style="display:none">← Retour</button><h1>🍽️ Mission Restaurant</h1></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ---------- DATA ---------- */
+var TYPES=[["🍕","la pizzeria","محل بيتزا"],["🥞","la crêperie","محل كريب"],["🍔","le fast-food","وجبات سريعة"],["🥡","le self-service","سيلف سيرفيس"],["☕","la cafétéria","كافيتريا"],["🚚","le food-truck","عربة طعام"]];
+var PLATS=[["🐟","un poisson au four","سمك بالفرن"],["🥗","une salade","سلطة"],["🍦","une glace","آيس كريم"],["🥞","une crêpe à la confiture","كريب بالمربى"],["🍔","un hamburger","برجر"],["🥪","un sandwich","ساندوتش"],["🍟","des frites","بطاطس مقلية"],["🦐","des fruits de mer","مأكولات بحرية"],["🍕","une pizza 4 fromages","بيتزا ٤ أجبان"],["🍝","des spaghetti","سباجتي"],["🍳","des omelettes","أومليت"],["🍫","une mousse au chocolat","موس شوكولاتة"],["🍲","un cassoulet","طاجن فاصوليا باللحمة"],["🍰","un mille-feuille","ميل فوي"],["🥔","une purée","بطاطس بوريه"]];
+var MASC=[["un type","نوع / نمط"],["un restaurant","مطعم"],["un plat","طبق"],["un repas","وجبة"],["un petit-déjeuner","إفطار"],["un déjeuner","غداء"],["un dîner","عشاء"],["un menu","قائمة طعام"],["les ingrédients","المكونات"],["un employé","موظف"],["un serveur","ويتر / جرسون"],["un caissier","موظف الخزينة / كاشير"],["un client","زبون"],["un cuisinier","طباخ"],["un sondage","استطلاع رأي"],["de l'argent","النقود"],["le sel","الملح"],["le sucre","السكر"],["un supermarché","سوبر ماركت"],["un four","فرن"]];
+var FEM=[["une commande","طلب"],["l'addition","الحساب"],["la scène","المشهد"],["une boisson","مشروب"],["une recette","وصفة / طريقة عمل"],["une liste","قائمة"],["une bouteille","زجاجة"],["une serveuse","نادلة بالمطعم"],["la portion de frites","باكت بطاطس مقلية"],["une aventure","مغامرة"],["des épices","بهارات"],["une pizzeria","محل بيتزا"],["une crêperie","محل كريب"],["une cafétéria","كافيتريا"],["la farine","دقيق"],["la vie","حياة"],["la caisse","خزينة"],["l'huile","زيت"]];
+var ALIM=[["🍗","le poulet","فراخ"],["🍚","le riz","أرز"],["🥙","le kebab","الكباب"],["🧈","le beurre","زبدة"],["🍞","le pain","خبز"],["🧀","le camembert","جبنة فرنسية"],["🍔","le hamburger","برجر"],["🧀","le fromage","جبنة"],["🍄","le champignon","عيش الغراب"],["🥤","le soda","صودا"],["🥛","le lait","لبن"],["🧃","le jus","عصير"],["🍵","le thé","شاي"],["🍋","la limonade","عصير الليمون"],["🥩","la viande","لحم"],["🥧","la tarte","فطيرة"],["🍉","la pastèque","بطيخ"],["🍅","la tomate","طماطم"],["🍎","la pomme","تفاح"],["🥗","la salade","سلطة"],["🍯","la confiture","مربى"],["💧","l'eau minérale","مياه معدنية"],["🥚","l'œuf","بيض"],["🫘","les lentilles","عدس"]];
+var RECIPES=[["🍝","des lasagnes","لازانيا",["des pâtes à lasagnes","de la viande hachée"],["شرائح معكرونة لازانيا","لحمة مفرومة"]],
+["🥧","du hachis parmentier","طاجن بطاطس باللحمة المفرومة",["de la viande hachée","des pommes de terre"],["لحمة مفرومة","بطاطس"]],
+["🍲","du cassoulet","طاجن فاصوليا باللحمة",["des haricots blancs secs","de la viande"],["فاصوليا بيضاء جافة","لحمة"]],
+["🥔","de la purée","بطاطس بوريه",["des pommes de terre","du beurre","du lait"],["بطاطس","زبدة","لبن"]],
+["🐟","du gratin de poisson","طاجن سمك بالفرن",["du poisson blanc","de la crème fraîche"],["سمك فيليه","كريمة بشاميل طازجة"]],
+["🍛","du poulet au curry","دجاج بالكاري",["du poulet en morceaux","de la poudre de curry"],["دجاج مقطع","كاري بودرة"]],
+["🍰","du mille-feuille","ميل فوي",["de la pâte feuilletée","de la crème chantilly"],["عجينة رقيقة","كريم شانتيه"]],
+["🥞","des crêpes","كريب",["de la farine","des œufs","du lait"],["دقيق أبيض","بيض","لبن"]]];
+
+var EXM=[["du sucre","السكر"],["du beurre","الزبدة"],["du fromage","الجبن"],["du poivre","الفلفل"],["du gruyère","جبنة جرويير"],["du vinaigre","الخل"],["du concombre","الخيار"],["du chèvre","جبنة الماعز"]];
+var EXF=[["l'addition","الحساب"],["une boisson","مشروب"],["la portion de frites","باكت بطاطس مقلية"],["une pizza","بيتزا"],["une pizzeria","محل بيتزا"],["une cafétéria","كافيتريا"],["l'eau minérale","مياه معدنية"],["la noix","الجوز"]];
+/* ---------- SPEECH ---------- */
+var VOICE=null;
+function pickVoice(){var vs=speechSynthesis.getVoices();var f=vs.filter(function(v){return /^fr/i.test(v.lang)});
+ VOICE=f.filter(function(v){return /fr[-_]FR/i.test(v.lang)})[0]||f[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+var SLOW=false;
+function speak(t,done){
+ if(!("speechSynthesis" in window)){if(done)done();return}
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(t.replace(/\s*\/\s*/g,", "));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=SLOW?0.6:0.85;
+ u.onend=function(){if(done)done()};u.onerror=function(){if(done)done()};
+ speechSynthesis.speak(u)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- NAV ---------- */
+var app=document.getElementById("app"),backBtn=document.getElementById("back"),stack=[];
+function go(fn,push){if(push!==false)stack.push(fn);speechSynthesis&&speechSynthesis.cancel();window.scrollTo(0,0);backBtn.style.display=stack.length>1?"":"none";fn()}
+backBtn.onclick=function(){stack.pop();var f=stack[stack.length-1];if(f){speechSynthesis&&speechSynthesis.cancel();window.scrollTo(0,0);backBtn.style.display=stack.length>1?"":"none";f()}};
+function nav(label,fn){var b=document.createElement("button");b.className="btn";b.innerHTML=label;b.onclick=function(){go(fn)};return b}
+
+function toMenu(){stack=[];go(home)}
+function menuBtn(){return '<button class="pill alt menu-btn" style="margin-bottom:8px">🏠 Retour au menu principal</button>'}
+function bindMenu(){[].forEach.call(app.querySelectorAll(".menu-btn"),function(b){b.onclick=toMenu})}
+/* ---------- HOME ---------- */
+function home(){
+ app.innerHTML='<div class="hero"><div class="big">🍽️</div><h2>Mission Restaurant</h2><div>Module 3 · Je vais au restaurant</div><div class="ar" style="margin-top:6px;color:#8a5a2b">ثلاث خطوات: اسمع الكلمات، افهم الشرح، ثم تمرّن</div></div><div class="menu" id="m"></div><p class="note">🔊 الصوت بيشتغل من المتصفح (صوت فرنسي). لو مفيش صوت، شغّل الصوت وتأكد إن المتصفح عنده صوت فرنسي (Français).</p>';
+ var m=document.getElementById("m");
+ m.appendChild(nav("<b>1 · 🔊 Les mots</b><small>اسمع الكلمات بالفرنسية الأول (ص 46-51)</small>",vocab));
+ m.appendChild(nav("<b>2 · 💡 L'explication</b><small>شرح تفاعلي: partitifs, négation, quantité, politesse, recettes, exceptions en -e</small>",explain));
+ m.appendChild(nav("<b>3 · ✏️ Les exercices</b><small>تمارين من الكتاب بالترتيب</small>",exercises));
+}
+
+/* ---------- 1. VOCAB ---------- */
+var CATS=[["🏠 Restaurants",TYPES],["🍽️ Les plats",PLATS],["👨 Noms masculins",MASC],["👩 Noms féminins",FEM],["🥖 Aliments et boissons",ALIM],["🍳 Recettes",RECIPES],["🔵 du + masculin en -e",EXM],["🔴 Féminin sans -e",EXF]];
+function vocab(){
+ var cur=0,stop=false;
+ function draw(){
+  var c=CATS[cur];var items=c[1].map(function(x){return x.length>=3&&x[0].length<4&&!/[a-zA-Z]/.test(x[0])?{e:x[0],fr:x[1],ar:x[2]}:{e:"",fr:x[0],ar:x[1]}});
+  if(cur==5)items=RECIPES.map(function(r){return{e:r[0],fr:r[1],ar:r[2]}});
+  var h=menuBtn()+'<div class="tabs">'+CATS.map(function(t,i){return '<button class="tab'+(i==cur?" on":"")+'" data-i="'+i+'">'+t[0]+'</button>'}).join("")+'</div>';
+  h+='<div class="row"><button class="pill" id="all">▶ Écouter tout</button><button class="pill alt" id="slow">'+(SLOW?"🐢 Lent: oui":"🐢 Lent: non")+'</button></div><div class="grid">'+
+  items.map(function(w,i){return '<div class="word" data-k="'+i+'"><span class="sp">🔊</span><div class="e">'+w.e+'</div><div class="fr">'+esc(w.fr)+'</div><div class="ar">'+esc(w.ar)+'</div></div>'}).join("")+'</div>';
+  h+='<div class="row" style="margin-top:18px"><button class="btn go" id="next">Continuer vers l\'explication 💡</button></div>';
+  app.innerHTML=h;bindMenu();
+  [].forEach.call(app.querySelectorAll(".tab"),function(b){b.onclick=function(){stop=true;cur=+b.dataset.i;draw()}});
+  var els=app.querySelectorAll(".word");
+  [].forEach.call(els,function(el,i){el.onclick=function(){stop=true;[].forEach.call(els,function(x){x.classList.remove("playing")});el.classList.add("playing");speak(items[i].fr,function(){el.classList.remove("playing")})}});
+  document.getElementById("slow").onclick=function(){SLOW=!SLOW;draw()};
+  document.getElementById("all").onclick=function(){stop=false;var i=0;(function step(){if(stop||i>=items.length)return;var el=els[i];[].forEach.call(els,function(x){x.classList.remove("playing")});el.classList.add("playing");el.scrollIntoView({block:"center",behavior:"smooth"});speak(items[i].fr,function(){i++;setTimeout(step,500)})})()};
+  document.getElementById("next").onclick=function(){stop=true;go(explain)};
+ }
+ draw();
+}
+
+/* ---------- 2. EXPLAIN ---------- */
+function exLine(t,hl){var s=esc(t);if(hl)s=s.replace(esc(hl),'<span class="hl">'+esc(hl)+'</span>');return '<div class="ex" data-s="'+esc(t)+'"><span class="sp">🔊</span><span>'+s+'</span></div>'}
+function bindEx(root){[].forEach.call(root.querySelectorAll(".ex"),function(e){e.onclick=function(){speak(e.dataset.s)}})}
+var SLIDES=[
+function(box){ // partitifs
+ box.innerHTML='<div class="box"><h3>1 · Les articles partitifs <span class="ar">(أدوات التجزئة)</span></h3><p>نستخدمها للحديث عن <b>كمية غير محددة</b> من طعام أو شراب.</p><table><tr><th>Article</th><th class="ar">الاستخدام</th></tr><tr><td class="hl">du</td><td class="ar">قبل اسم مفرد مذكر يبدأ بحرف ساكن</td></tr><tr><td class="hl">de la</td><td class="ar">قبل اسم مفرد مؤنث يبدأ بحرف ساكن</td></tr><tr><td class="hl">de l\'</td><td class="ar">قبل اسم مفرد (مذكر أو مؤنث) يبدأ بحرف متحرك أو h صامتة</td></tr><tr><td class="hl">des</td><td class="ar">قبل اسم جمع (مذكر أو مؤنث)</td></tr></table></div>'+
+ exLine("Je prends du fromage.","du")+exLine("Il mange du pain.","du")+exLine("Je mange de la salade.","de la")+exLine("Elle veut de la confiture.","de la")+exLine("Je mange de l'omelette.","de l'")+exLine("Il achète de l'ail.","de l'")+exLine("Nous mangeons des frites.","des")+exLine("Elle prend des fruits.","des")+
+ '<div class="box"><h3>🎯 Essaie: touche un aliment</h3><div id="pick"></div><div id="res" class="fb" style="background:#f7f1e6;min-height:44px">اختر كلمة…</div></div>';
+ bindEx(box);
+ var foods=[["fromage","du","مذكر، يبدأ بحرف ساكن"],["salade","de la","مؤنث، يبدأ بحرف ساكن"],["omelette","de l'","يبدأ بحرف متحرك"],["eau","de l'","يبدأ بحرف متحرك"],["pain","du","مذكر، يبدأ بحرف ساكن"],["confiture","de la","مؤنث، يبدأ بحرف ساكن"],["frites","des","جمع"],["fruits","des","جمع"]];
+ var p=box.querySelector("#pick");p.innerHTML=foods.map(function(f,i){return '<span class="chip" data-i="'+i+'">'+f[0]+'</span>'}).join("");
+ [].forEach.call(p.children,function(c){c.onclick=function(){var f=foods[+c.dataset.i];var t=f[1]+(f[1]=="de l'"?"":" ")+f[0];box.querySelector("#res").innerHTML='<b class="hl" style="font-size:20px">'+esc(t)+'</b><div class="ar">'+f[2]+'</div>';speak(t)}});
+},
+function(box){ // negation + quantity
+ box.innerHTML='<div class="box"><h3>2 · La négation <span class="ar">(النفي)</span></h3><p class="ar">عند النفي تتحول جميع أدوات التجزئة إلى <b>de / d\'</b></p><div class="row"><button class="pill" id="aff">✅ Affirmatif</button><button class="pill alt" id="neg">🚫 Négatif</button></div><div id="negs"></div></div>'+
+ '<div class="box"><h3>3 · La quantité <span class="ar">(التعبير عن الكمية)</span></h3><p class="ar">بعد ظروف الكمية تأتي دائمًا <b>de / d\'</b></p><div class="row" id="qs"></div><div id="qe"></div></div>';
+ var pairs=[["Je mange de la viande.","Je ne mange pas de viande."],["Il boit de l'eau.","Il ne boit pas d'eau."],["Elle prend du fromage.","Elle ne prend pas de fromage."],["Nous mangeons des frites.","Nous ne mangeons pas de frites."]];
+ var mode=0;function drawN(){box.querySelector("#negs").innerHTML=pairs.map(function(p){return exLine(p[mode],mode?" de ":null)}).join("");[].forEach.call(box.querySelectorAll("#negs .ex"),function(e){e.onclick=function(){speak(e.dataset.s)}});box.querySelector("#aff").className="pill"+(mode?" alt":"");box.querySelector("#neg").className="pill"+(mode?"":" alt")}
+ box.querySelector("#aff").onclick=function(){mode=0;drawN()};box.querySelector("#neg").onclick=function(){mode=1;drawN()};drawN();
+ var Q=[["peu de","قليل من","Il mange peu de frites."],["beaucoup de","كثير من","Elle boit beaucoup de lait."],["assez de","كافي من","J'achète assez de pommes."],["trop de","أكثر من اللازم","Il mange trop de pain."]];
+ var qs=box.querySelector("#qs");qs.innerHTML=Q.map(function(q,i){return '<button class="pill alt" data-i="'+i+'">'+q[0]+'</button>'}).join("");
+ [].forEach.call(qs.children,function(b){b.onclick=function(){var q=Q[+b.dataset.i];box.querySelector("#qe").innerHTML='<div class="ar" style="margin:6px 0">'+q[1]+'</div>'+exLine(q[2],q[0]);bindEx(box.querySelector("#qe"));speak(q[2])}});
+},
+function(box){ // preferences
+ box.innerHTML='<div class="box"><h3>4 · Aimer, adorer, préférer, détester</h3><p class="ar">مع أفعال الميول والتفضيل، سواء في الإثبات أو النفي، نستخدم أدوات المعرفة <b>le - la - l\' - les</b> (وليس du / de la).</p><table><tr><th>aimer</th><th>adorer</th><th>préférer</th><th>détester</th></tr><tr class="ar"><td>يحب</td><td>يعشق</td><td>يفضل</td><td>يكره</td></tr></table></div>'+
+ exLine("Je déteste la viande.","la")+exLine("Il adore les glaces.","les")+exLine("Elle aime le fromage.","le")+exLine("Tu préfères l'omelette ?","l'")+
+ '<div class="box"><h3>5 · Quantité précise</h3><p class="ar">يمكن تحديد الكمية بدقة عبر الأرقام أو أدوات النكرة (un, une) للتعبير عن وحدات كاملة.</p></div>'+exLine("Il veut trois croissants.","trois")+exLine("Je mange une pomme.","une");
+ bindEx(box);
+},
+function(box){ // polite
+ box.innerHTML='<div class="box"><h3>6 · Demander poliment</h3><p class="ar">لا تنسَ دائمًا إضافة <b>s\'il vous plaît</b> (من فضلك) في نهاية الطلب.</p>'+
+ '<b>Est-ce que… ?</b>'+
+ exLine("Est-ce que je peux avoir une pizza 4 fromages ?","Est-ce que je peux avoir")+'<div class="ar" style="color:#8a5a2b">هل يمكنني الحصول على…؟</div>'+
+ exLine("Est-ce que je pourrais payer avec la carte bancaire ?","Est-ce que je pourrais")+'<div class="ar" style="color:#8a5a2b">هل كان بإمكاني…؟</div>'+
+ exLine("Est-ce que vous avez des crêpes sucrées ?","Est-ce que vous avez")+'<div class="ar" style="color:#8a5a2b">هل لديكم…؟</div>'+
+ exLine("Est-ce qu'il y a des portions de frites ?","Est-ce qu'il y a")+'<div class="ar" style="color:#8a5a2b">هل يوجد…؟</div>'+
+ '<b>Je voudrais…</b>'+exLine("Je voudrais manger du poisson au four, s'il vous plaît.","Je voudrais")+'<div style="color:#8a5a2b">Je voudrais + <b>verbe</b></div>'+exLine("Je voudrais un hachis parmentier, s'il vous plaît.","Je voudrais")+'<div style="color:#8a5a2b">Je voudrais + <b>nom</b></div></div>'+
+ '<div class="tip">Exemple: <i>Est-ce que je peux avoir un café ?</i> = <i>Je voudrais un café, s\'il vous plaît.</i></div>';
+ bindEx(box);
+},
+function(box){ // recipes
+ box.innerHTML='<div class="box"><h3>7 · Pour faire… il faut…</h3><p class="ar">للحديث عن مكونات طبق: <b>Pour faire + الطبق, il faut + المكونات</b></p>'+exLine("Pour faire de la crêpe, il faut de la farine et des oeufs.","il faut")+'<p>👇 Touche un plat:</p><div class="row" id="rp"></div><div id="rd"></div></div>';
+ bindEx(box);
+ var rp=box.querySelector("#rp");rp.innerHTML=RECIPES.map(function(r,i){return '<button class="pill alt" data-i="'+i+'">'+r[0]+' '+esc(r[1])+'</button>'}).join("");
+ [].forEach.call(rp.children,function(b){b.onclick=function(){var r=RECIPES[+b.dataset.i];var s="Pour faire "+r[1]+", il faut "+r[3].join(" et ")+".";
+  box.querySelector("#rd").innerHTML='<div class="box" style="background:#fffdf8"><div style="font-size:42px;text-align:center">'+r[0]+'</div><div style="text-align:center"><b>'+esc(r[1])+'</b><div class="ar" style="color:#8a5a2b">'+esc(r[2])+'</div></div>'+exLine(s,"il faut")+'<div class="ar" style="color:#8a5a2b">'+r[4].join(" + ")+'</div></div>';bindEx(box.querySelector("#rd"));speak(s)}});
+},
+function(box){ // exceptions
+ function tbl(a,cls){return a.map(function(w){return '<div class="ex" data-s="'+esc(w[0])+'"><span class="sp">🔊</span><span><b class="'+cls+'">'+esc(w[0])+'</b> <span class="ar" style="color:#8a5a2b">'+esc(w[1])+'</span></span></div>'}).join("")}
+ box.innerHTML='<div class="box"><h3>8 · Attention: le genre et la lettre « e » ⚠️</h3><p class="ar">القاعدة العامة: المؤنث غالبًا ينتهي بحرف <b>e</b>، والمذكر غالبًا لا ينتهي به. لكن توجد استثناءات يجب حفظها!</p><div class="tip">Règle: <b>la / une</b> + mot en -e = souvent féminin · <b>le / un</b> + mot sans -e = souvent masculin</div></div>'+
+ '<div class="box"><h3>🔵 Masculin… mais il finit par -e: on dit <u>du</u></h3><p class="ar">أطعمة ومشروبات مذكرة تنتهي بحرف e، ونستخدم معها <b>du</b> (وليس de la).</p>'+tbl(EXM,"hl")+'<p class="ar" style="font-size:13px">من الكتاب: sucre, beurre, fromage. الباقي من قائمة الطعام عندك.</p></div>'+
+ '<div class="box"><h3>🔴 Féminin… mais il ne finit pas par -e</h3>'+tbl(EXF,"hl")+'</div>';
+ bindEx(box);
+}];
+function explain(){
+ var i=0;
+ function draw(){
+  app.innerHTML=menuBtn()+'<div class="prog"><span>💡 Explication '+(i+1)+' / '+SLIDES.length+'</span></div><div class="bar"><i style="width:'+((i+1)/SLIDES.length*100)+'%"></i></div><div id="s"></div><div class="row" style="margin-top:14px">'+(i>0?'<button class="pill alt" id="p">← Précédent</button>':'')+'<button class="pill" id="n" style="flex:1">'+(i<SLIDES.length-1?'Suivant →':'Aller aux exercices ✏️')+'</button></div>';
+  SLIDES[i](document.getElementById("s"));bindMenu();
+  if(i>0)document.getElementById("p").onclick=function(){i--;window.scrollTo(0,0);draw()};
+  document.getElementById("n").onclick=function(){if(i<SLIDES.length-1){i++;window.scrollTo(0,0);draw()}else go(exercises)};
+ }
+ draw();
+}
+
+/* ---------- 3. EXERCISES ---------- */
+function mcq(q,opts,ans,why,say){return{t:"mcq",q:q,o:opts,a:ans,w:why||"",say:say}}
+function partitif(sent,ans,why){return mcq(sent,["du","de la","de l'","des"],ans,why)}
+var SERIES=[
+{name:"🔊 Écoute et choisis",sub:"اسمع الكلمة واختر معناها",items:function(){
+ var pool=MASC.concat(FEM).filter(function(x){return !/^(un |une |l'|la |le |les |de |des )?(type|aventure|vie|scène)$/.test(x[0])});
+ return shuffle(pool).slice(0,8).map(function(w){var wrong=shuffle(pool.filter(function(x){return x[1]!=w[1]})).slice(0,3).map(function(x){return x[1]});return{t:"mcq",q:"🔊 Qu'est-ce que tu entends ?",o:wrong.concat([w[1]]),a:w[1],w:w[0]+" = "+w[1],say:w[0],ar:true,autoplay:true}})}},
+{name:"🍕 Écris les plats dans le bon restaurant",sub:"صنّف الأطباق (ص 47)",items:function(){return[{t:"classify"}]}},
+{name:"🥄 Les articles partitifs",sub:"du / de la / de l' / des",items:function(){return shuffle([
+ partitif("Je mange ___ salade.","de la","salade = مؤنث"),partitif("Il prend ___ fromage.","du","fromage = مذكر"),partitif("Nous mangeons ___ frites.","des","frites = جمع"),partitif("Elle veut ___ confiture.","de la","confiture = مؤنث"),partitif("Je mange ___ omelette.","de l'","omelette تبدأ بحرف متحرك"),partitif("Il achète ___ ail.","de l'","ail تبدأ بحرف متحرك"),partitif("Il mange ___ pain.","du","pain = مذكر"),partitif("Elle prend ___ fruits.","des","fruits = جمع")])}},
+{name:"🚫 Négation et quantité",sub:"de / d' بعد النفي والكمية",items:function(){return shuffle([
+ mcq("Je ne mange pas ___ viande.",["de","du","de la","des"],"de","بعد النفي: de"),mcq("Il ne boit pas ___ eau.",["d'","de","de l'","du"],"d'","بعد النفي: d' قبل حرف متحرك"),mcq("Il mange peu ___ frites.",["de","des","du","d'"],"de","peu de"),mcq("J'achète assez ___ pommes.",["de","des","les","d'"],"de","assez de"),mcq("Elle ne prend pas ___ fromage.",["de","du","le","des"],"de","بعد النفي: de"),mcq("Il y a beaucoup ___ œufs.",["d'","de","des","du"],"d'","beaucoup d' قبل حرف متحرك (œufs)")])}},
+{name:"❤️ Aimer, adorer, détester",sub:"le / la / l' / les",items:function(){return shuffle([
+ mcq("Je déteste ___ viande.",["la","de la","du","des"],"la","مع détester: article défini"),mcq("Il adore ___ glaces.",["les","des","de la","du"],"les","مع adorer: article défini"),mcq("Elle préfère ___ pizza.",["la","de la","une","du"],"la","مع préférer: article défini"),mcq("Tu aimes ___ omelette ?",["l'","de l'","du","des"],"l'","مع aimer: article défini")])}},
+{name:"⚠️ du ou de la ? (pièges en -e)",sub:"du + مذكر ينتهي بـ e · de la / de l' + مؤنث لا ينتهي بـ e",items:function(){
+ var m=EXM.map(function(w){return{q:w[0].replace(/^du /,""),a:"du",w:w[0]+" ("+w[1]+") مذكر رغم حرف e",s:w[0]}});
+ var f=[["eau","de l'","l'eau مؤنث، تبدأ بحرف متحرك"],["noix","de la","la noix مؤنث رغم عدم وجود e"],["pizza","de la","la pizza مؤنث رغم عدم وجود e"],["boisson","de la","la boisson مؤنث رغم عدم وجود e"]].map(function(x){return{q:x[0],a:x[1],w:x[2],s:x[1]+(x[1]=="de l'"?"":" ")+x[0]}});
+ return shuffle(m.concat(f)).slice(0,10).map(function(w){return{t:"mcq",q:"Je mange / Je bois ___ "+w.q+".",o:["du","de la","de l'"],a:w.a,w:w.w,say:w.s}})}},
+{name:"📖 Lis le dialogue: Vrai ou Faux ?",sub:"Hamza, Ahmed, Ibrahim (ص 49)",items:function(){
+ var D="Hamza : Garçon ! S'il-vous-plaît !\nServeur : Bonjour Messieurs. Que désirez-vous ?\nHamza : Pour moi, une omelette et des falafels avec de la salade. Et toi Ahmed ?\nAhmed : Moi, je voudrais une pizza avec un jus d'orange. Et toi, Ibrahim ?\nIbrahim : Pour moi, un hamburger avec des frites.";
+ function vf(s,a,w){return{t:"mcq",q:s,o:["Vrai","Faux"],a:a,w:w,dialog:D}}
+ return[vf("La scène se passe dans un supermarché.","Faux","Phrase correcte: La scène se passe dans un restaurant."),vf("Il y a cinq personnes.","Faux","Phrase correcte: Il y a quatre personnes (Hamza, Ahmed, Ibrahim et le serveur)."),vf("Les personnes veulent manger.","Vrai","Ils commandent des plats."),vf("Une personne voudrait du foul.","Faux","Phrase correcte: Personne ne voudrait du foul (Hamza veut des falafels)."),vf("Ahmed voudrait une pizza.","Vrai","\"Moi, je voudrais une pizza.\""),vf("Ibrahim voudrait des falafels.","Faux","Phrase correcte: Ibrahim voudrait un hamburger avec des frites.")]}},
+{name:"🙏 Demander poliment",sub:"رتّب الكلمات (ص 50)",items:function(){return[
+ {t:"order",q:"1 · Commander une pizza (Est-ce que…)",words:["Est-ce que","je","peux","avoir","une pizza","?"],a:"Est-ce que je peux avoir une pizza ?"},
+ {t:"order",q:"1 · Commander une pizza (Je voudrais…)",words:["Je voudrais","une pizza",",","s'il vous plaît","."],a:"Je voudrais une pizza , s'il vous plaît ."},
+ {t:"order",q:"2 · Du poulet rôti avec des frites (Est-ce que…)",words:["Est-ce que","je","peux","avoir","du poulet rôti","avec","des frites","?"],a:"Est-ce que je peux avoir du poulet rôti avec des frites ?"},
+ {t:"order",q:"2 · Du poulet rôti avec des frites (Je voudrais…)",words:["Je voudrais","du poulet rôti","avec","des frites",",","s'il vous plaît","."],a:"Je voudrais du poulet rôti avec des frites , s'il vous plaît ."}]}},
+{name:"🍳 Plats et ingrédients",sub:"Pour faire… il faut…",items:function(){
+ var all=[].concat.apply([],RECIPES.map(function(r){return r[3]}));
+ return shuffle(RECIPES).slice(0,6).map(function(r){var wrongR=shuffle(RECIPES.filter(function(x){return x!==r})).slice(0,3).map(function(x){return x[3].join(" + ")});
+  return{t:"mcq",q:r[0]+" Pour faire "+r[1]+", il faut…",o:wrongR.concat([r[3].join(" + ")]),a:r[3].join(" + "),w:"Pour faire "+r[1]+", il faut "+r[3].join(" et ")+".",say:null}})}}
+];
+function exercises(){
+ app.innerHTML=menuBtn()+'<h2 style="margin:6px 0">✏️ Les exercices</h2><p class="ar" style="color:#8a5a2b">اختر سلسلة تمارين</p><div class="menu" id="m"></div>';
+ bindMenu();var m=document.getElementById("m");
+ SERIES.forEach(function(s,i){m.appendChild(nav("<b>"+(i+1)+" · "+s.name+"</b><small>"+s.sub+"</small>",function(){runSeries(i)}))});
+}
+function runSeries(si){
+ var S=SERIES[si],items=S.items(),n=0,score=0;
+ function finish(){
+  var tot=items.length,pc=score/tot;var st=pc>=.9?3:pc>=.6?2:pc>0?1:0;
+  app.innerHTML='<div class="score"><div class="big">'+(pc>=.6?"🎉":"💪")+'</div><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><h2>'+score+' / '+tot+'</h2><p>'+(pc>=.9?"Excellent !":pc>=.6?"Bien joué !":"Encore un essai !")+'</p></div><div class="menu"><button class="btn go" id="r">🔁 Recommencer</button>'+(si<SERIES.length-1?'<button class="btn go" id="x" style="background:var(--green);border-color:var(--green)">Série suivante →</button>':'')+'</div>';
+  document.getElementById("r").onclick=function(){runSeries(si)};
+  var x=document.getElementById("x");if(x)x.onclick=function(){stack.pop();stack.push(function(){runSeries(si+1)});runSeries(si+1)};
+ }
+ function head(){return menuBtn()+'<div class="prog"><span>'+esc(S.name)+'</span><span>'+(n+1)+' / '+items.length+' · ⭐ '+score+'</span></div><div class="bar"><i style="width:'+(n/items.length*100)+'%"></i></div>'}
+ function nextBtn(){var b=document.createElement("button");b.className="btn go";b.style.marginTop="10px";b.textContent=n<items.length-1?"Suivant →":"Voir le résultat";b.onclick=function(){n++;n>=items.length?finish():draw()};return b}
+ function draw(){
+  var it=items[n];setTimeout(bindMenu,0);
+  if(it.t=="mcq")drawMcq(it);else if(it.t=="order")drawOrder(it);else drawClassify(it);
+ }
+ function drawMcq(it){
+  var opts=it.o.length==2?it.o:shuffle(it.o);
+  app.innerHTML=head()+(it.dialog?'<div class="box" style="white-space:pre-line;font-size:15px">'+esc(it.dialog)+'<div class="row"><button class="pill alt" id="lis">🔊 Écouter</button></div></div>':'')+'<div class="q">'+esc(it.q)+(it.autoplay?' <button class="pill" id="pl">🔊</button>':'')+'</div><div class="opts" id="o"></div><div id="f"></div>';
+  var o=document.getElementById("o"),done=false;
+  opts.forEach(function(t){var b=document.createElement("button");b.className="opt"+(it.ar?" ar":"");b.textContent=t;b.onclick=function(){if(done)return;done=true;var ok=t==it.a;if(ok)score++;
+   [].forEach.call(o.children,function(x){if(x.textContent==it.a)x.classList.add("ok")});if(!ok)b.classList.add("no");
+   var f=document.getElementById("f");f.innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✅ Bravo ! ":"❌ La bonne réponse: <b>"+esc(it.a)+"</b>. ")+'<span class="ar">'+esc(it.w)+'</span></div>';f.appendChild(nextBtn());
+   var sp=it.say===null?null:it.say||(it.q.indexOf("___")>-1?it.q.replace("___",it.a):null);if(sp)speak(sp);else if(it.w&&/^Pour faire/.test(it.w))speak(it.w);
+  };o.appendChild(b)});
+  if(it.autoplay){var pl=document.getElementById("pl");pl.onclick=function(){speak(it.say)};setTimeout(function(){speak(it.say)},300)}
+  var l=document.getElementById("lis");if(l)l.onclick=function(){speak(it.dialog.replace(/\n/g," "))};
+ }
+ function drawOrder(it){
+  var pool=shuffle(it.words.map(function(w,i){return{w:w,i:i}})),chosen=[];
+  function d2(){
+   app.innerHTML=head()+'<div class="q">'+esc(it.q)+'</div><div class="slot" id="sl">'+chosen.map(function(c,k){return '<span class="chip sel" data-k="'+k+'">'+esc(c.w)+'</span>'}).join("")+'</div><div style="margin:10px 0">'+pool.map(function(p){return '<span class="chip'+(chosen.indexOf(p)>-1?" used":"")+'" data-i="'+p.i+'">'+esc(p.w)+'</span>'}).join("")+'</div><div class="row"><button class="pill alt" id="cl">↺ Effacer</button><button class="pill" id="ck">Vérifier ✔</button></div><div id="f"></div>';
+   [].forEach.call(app.querySelectorAll("[data-i]"),function(e){e.onclick=function(){chosen.push(pool.filter(function(p){return p.i==e.dataset.i})[0]);d2()}});
+   [].forEach.call(app.querySelectorAll("[data-k]"),function(e){e.onclick=function(){chosen.splice(+e.dataset.k,1);d2()}});
+   document.getElementById("cl").onclick=function(){chosen=[];d2()};
+   document.getElementById("ck").onclick=function(){var s=chosen.map(function(c){return c.w}).join(" ");var ok=s==it.a;if(ok)score++;
+    var f=document.getElementById("f");f.innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✅ Bravo !":"❌ Réponse: <b>"+esc(it.a)+"</b>")+'</div>';f.appendChild(nextBtn());document.getElementById("ck").style.display="none";speak(it.a.replace(" ,",",").replace(" .",".").replace(" ?"," ?"))};
+  }
+  d2();
+ }
+ function drawClassify(){
+  var Z=[["La crêperie",["Une crêpe au sucre","Une crêpe au chocolat","Une crêpe à la confiture"]],["La pizzeria",["Une pizza Margherita","Une pizza calzone","Une pizza 4 fromages"]],["Le restaurant traditionnel",["Des fruits de mer","Des spaghettis","Un poisson au four"]],["Le fast-food",["Un hamburger","Des frites","Un sandwich"]]];
+  var dishes=shuffle([].concat.apply([],Z.map(function(z,zi){return z[1].map(function(d){return{d:d,z:zi}})}))),placed={},sel=null,wrong=0;
+  function d3(){
+   var left=dishes.filter(function(x){return placed[x.d]===undefined});
+   app.innerHTML=head()+'<div class="q">Touche un plat, puis touche son restaurant.</div><div>'+left.map(function(x){return '<span class="chip'+(sel===x?" sel":"")+'" data-d="'+esc(x.d)+'">'+esc(x.d)+'</span>'}).join("")+'</div><div class="zones">'+Z.map(function(z,zi){return '<div class="zone" data-z="'+zi+'"><h4>'+(["🥞","🍕","🍽️","🍔"][zi])+" "+z[0]+'</h4>'+dishes.filter(function(x){return placed[x.d]===zi}).map(function(x){return '<span class="chip">'+esc(x.d)+'</span>'}).join("")+'</div>'}).join("")+'</div><div id="f"></div>';
+   [].forEach.call(app.querySelectorAll("[data-d]"),function(e){e.onclick=function(){sel=dishes.filter(function(x){return x.d==e.dataset.d})[0];d3()}});
+   [].forEach.call(app.querySelectorAll("[data-z]"),function(e){e.onclick=function(){if(!sel)return;var zi=+e.dataset.z;if(sel.z==zi){placed[sel.d]=zi;speak(sel.d);sel=null;d3()}else{wrong++;e.classList.add("bad");setTimeout(function(){e.classList.remove("bad")},600);var f=document.getElementById("f");f.innerHTML='<div class="fb no">❌ Pas ici, essaie encore.</div>'}}});
+   if(!left.length){var f=document.getElementById("f");f.innerHTML='<div class="fb ok">✅ Tout est classé ! Erreurs: '+wrong+'</div>';items=[{t:"c"}];score=wrong<=2?1:0;var b=document.createElement("button");b.className="btn go";b.textContent="Terminer";b.onclick=function(){finish()};f.appendChild(b)}
+  }
+  d3();
+ }
+ go(draw);
+}
+go(home);
+</script></body></html>
