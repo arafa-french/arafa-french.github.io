@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision 1 – 3B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0ea5e9,#6366f1 55%,#ec4899);min-height:100vh;color:#1f2340}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+button{font:inherit;cursor:pointer;border:0}
+.top{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:10px;flex-wrap:wrap}.sp{flex:1}
+.pill{background:rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px;color:#fff}
+.back{background:#fff;color:#4f46e5;font-weight:700;padding:8px 14px;border-radius:12px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.2);margin-bottom:12px}
+h1{color:#fff;text-align:center;margin:8px 0 2px;font-size:28px}.sub{color:#fff;text-align:center;margin:0 0 16px;opacity:.95}
+h2{margin:0 0 8px;font-size:20px}
+.big{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.big .ic{font-size:36px}.big b{display:block;font-size:18px}.big small{color:#6b7280}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w{background:#fff;border-radius:18px;padding:12px 8px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15);position:relative}
+.w .em{font-size:44px;line-height:1.1}.w .fr{font-weight:800;font-size:17px;margin-top:4px}.w .ar{color:#6366f1;font-size:16px;margin-top:2px;direction:rtl}
+.w .sp2{position:absolute;top:6px;right:8px;font-size:18px}
+.w.seen{outline:3px solid #22c55e}
+.sec{color:#fff;font-weight:800;margin:14px 2px 8px;font-size:17px}
+.prog{height:12px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;margin:8px 0 12px}.prog i{display:block;height:100%;background:#fde047;transition:width .3s}
+.q{font-size:22px;font-weight:800;text-align:center;margin:6px 0}
+.pic{font-size:84px;text-align:center;margin:4px 0}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border-radius:14px;background:#eef2ff;font-size:18px;font-weight:600;color:#1f2340;border:2px solid transparent}
+.opt.ok{background:#bbf7d0;border-color:#22c55e}.opt.bad{background:#fecaca;border-color:#ef4444}
+.ans{min-height:56px;border:2px dashed #a5b4fc;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.tile{background:#6366f1;color:#fff;padding:10px 14px;border-radius:12px;font-weight:700;font-size:17px}
+.tile.used{opacity:.25;pointer-events:none}.ans .tile{background:#0ea5e9}
+.main{background:#f59e0b;color:#fff;font-weight:800;padding:14px 20px;border-radius:14px;font-size:18px;display:block;width:100%;margin-top:10px}
+.sec2{background:#e5e7eb;color:#374151;font-weight:700;padding:10px 14px;border-radius:12px}
+.fb{padding:10px;border-radius:12px;font-weight:700;margin-top:8px;text-align:center}
+.fb.ok{background:#dcfce7;color:#166534}.fb.bad{background:#fee2e2;color:#991b1b}
+.timer{height:10px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:8px}.timer i{display:block;height:100%;background:#22c55e;width:100%}
+.badge{display:inline-block;margin:4px;padding:8px 12px;border-radius:99px;background:#fef3c7;font-weight:700}
+.sw{display:inline-block;width:90px;height:60px;border-radius:16px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.stars{font-size:44px;text-align:center}
+</style></head><body><div id="app"></div>
+<script>
+var $=function(s){return document.querySelector(s)},app=$('#app');
+var V=[ // [fr, emoji, ar, spoken]
+["un taille-crayon","✏️","براية","un taille-crayon"],
+["des ciseaux","✂️","مقص","des ciseaux"],
+["des tiroirs","🗄️","أدراج","des tiroirs"],
+["un lit","🛏️","سرير","un lit"],
+["une table","🍽️","ترابيزة","une table"],
+["des chaises","🪑","كراسي","des chaises"],
+["une armoire","🚪","دولاب","une armoire"],
+["une assiette","🍽️","طبق","une assiette"],
+["une cuillère","🥄","معلقة","une cuillère"],
+["des oreillers","🛌","مخدّات","des oreillers"],
+["un coussin","🟩","وسادة صغيرة","un coussin"],
+["une couverture","🧣","بطانية","une couverture"],
+["la salle à manger","🏠","غرفة السفرة","la salle à manger"]];
+var P=[ // phrases (question words)
+["Qu'est-ce que c'est ?","إيه ده؟"],
+["Qu'est-ce qu'il y a… ?","إيه الموجود…؟"],
+["Il y a…","يوجد…"],
+["De quelle couleur est… ?","ما لون…؟"],
+["sur / dans","على / في"],
+["Mon … est… / Ma … est…","… بتاعي لونه"]];
+var C=[["vert","#22c55e","أخضر"],["rose","#f472b6","وردي"],["noir","#111827","أسود"],["bleu","#3b82f6","أزرق"],["rouge","#ef4444","أحمر"],["jaune","#facc15","أصفر"]];
+var Q=[
+{t:'mcq',pic:'✏️',q:"Qu'est-ce que c'est ?",o:["C'est un taille-crayon.","C'est une règle.","Ce sont des taille-crayons."],a:0,full:"C'est un taille-crayon."},
+{t:'mcq',pic:'✂️',q:"Qu'est-ce que c'est ?",o:["C'est des ciseaux.","Ce sont des ciseaux.","C'est un ciseaux."],a:1,full:"Ce sont des ciseaux."},
+{t:'mcq',pic:'🗄️',q:"Qu'est-ce que c'est ?",o:["C'est un tiroir.","Ce sont des armoires.","Ce sont des tiroirs."],a:2,full:"Ce sont des tiroirs."},
+{t:'mcq',pic:'🛏️',q:"Qu'est-ce que c'est ?",o:["C'est un lit.","C'est une table.","Ce sont des lits."],a:0,full:"C'est un lit."},
+{t:'build',pic:'🍽️🪑',q:"Qu'est-ce qu'il y a dans ta salle à manger ?",w:["Il","y","a","une","table","et","des","chaises."],x:["un","lit","dans"],full:"Il y a une table et des chaises."},
+{t:'build',pic:'🛏️🛌🧣',q:"Qu'est-ce qu'il y a sur ton lit ?",w:["Il","y","a","des","oreillers","et","une","couverture."],x:["un","table","dans"],full:"Il y a des oreillers et une couverture."},
+{t:'color',pic:'<span class="sw" style="background:#22c55e"></span>',q:"De quelle couleur est ton coussin ?",pre:"Mon coussin est",ans:"vert",o:["vert","rose","noir"],full:"Mon coussin est vert."},
+{t:'color',pic:'<span class="sw" style="background:#f472b6"></span>',q:"De quelle couleur est ta couverture ?",pre:"Ma couverture est",ans:"rose",o:["rose","bleu","jaune"],full:"Ma couverture est rose."}];
+var seen={},score=0,lives=3,qi=0,streak=0,right=0,tmr=null,voice=null;
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;var vs=speechSynthesis.getVoices().filter(function(v){return /^fr/i.test(v.lang)});if(vs[0])u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function topbar(back,extra){return '<div class="top"><button class="back" onclick="'+back+'">⬅ Retour</button><span class="sp"></span>'+(extra||'')+'</div>'}
+function home(){clearInterval(tmr);app.innerHTML='<h1>🎮 Révision 1</h1><p class="sub">Unités 1 à 4 · Classe 3B</p>'+
+'<button class="big" onclick="learn()"><span class="ic">📚</span><span><b>Étape 1 : Apprends les mots</b><small>Écoute et découvre le vocabulaire ('+Object.keys(seen).length+'/'+V.length+')</small></span></button>'+
+'<button class="big" onclick="start()"><span class="ic">⚔️</span><span><b>Étape 2 : Le Défi !</b><small>8 questions · 3 vies · points et badges</small></span></button>'+
+'<p class="sub">Conseil : fais d\'abord l\'étape 1 🎧</p>'}
+function learn(){clearInterval(tmr);var h=topbar('home()','<span class="pill">'+Object.keys(seen).length+'/'+V.length+' ✅</span>')+
+'<div class="prog"><i style="width:'+Math.round(Object.keys(seen).length/V.length*100)+'%"></i></div><div class="sec">👆 Touche chaque carte pour écouter</div><div class="wgrid">';
+V.forEach(function(v,i){h+='<div class="w'+(seen[i]?' seen':'')+'" onclick="hear('+i+')"><span class="sp2">🔊</span><div class="em">'+v[1]+'</div><div class="fr">'+v[0]+'</div><div class="ar">'+v[2]+'</div></div>'});
+h+='</div><div class="sec">❓ Les mots des questions</div><div class="card">';
+P.forEach(function(p,i){h+='<div style="padding:6px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px"><span onclick="say(\''+p[0].replace(/'/g,"\\'").replace(/…/g,'')+'\')">🔊 <b>'+p[0]+'</b></span><span style="color:#6366f1;direction:rtl">'+p[1]+'</span></div>'});
+h+='</div><div class="sec">🎨 Les couleurs</div><div class="wgrid">';
+C.forEach(function(c){h+='<div class="w" onclick="say(\''+c[0]+'\')"><span class="sw" style="background:'+c[1]+';width:60px;height:40px"></span><div class="fr">'+c[0]+'</div><div class="ar">'+c[2]+'</div></div>'});
+h+='</div><button class="main" onclick="mini()">🧠 Mini-test des mots</button>';app.innerHTML=h}
+function hear(i){seen[i]=1;say(V[i][3]);var el=document.querySelectorAll('.wgrid')[0].children[i];el.classList.add('seen');var p=document.querySelector('.top .pill');p.textContent=Object.keys(seen).length+'/'+V.length+' ✅';document.querySelector('.prog i').style.width=Math.round(Object.keys(seen).length/V.length*100)+'%'}
+var mq=[],mi=0,ms=0;
+function mini(){mq=V.slice(0,13).map(function(v,i){return i}).sort(function(){return Math.random()-.5}).slice(0,6);mi=0;ms=0;mnext()}
+function mnext(){if(mi>=mq.length){app.innerHTML=topbar('learn()')+'<div class="card"><div class="stars">'+(ms>=5?'🌟🌟🌟':ms>=3?'🌟🌟':'🌟')+'</div><h2 style="text-align:center">'+ms+' / '+mq.length+'</h2><p style="text-align:center">'+(ms>=5?'Bravo ! Tu es prêt pour le défi.':'Réécoute les cartes puis réessaie.')+'</p><button class="main" onclick="start()">⚔️ Aller au défi</button><button class="main" style="background:#6366f1" onclick="mini()">🔁 Refaire le mini-test</button></div>';return}
+var k=mq[mi],opts=[k];while(opts.length<3){var r=Math.floor(Math.random()*V.length);if(opts.indexOf(r)<0&&V[r][1]!=V[k][1])opts.push(r)}opts.sort(function(){return Math.random()-.5});
+var h=topbar('learn()','<span class="pill">'+(mi+1)+'/'+mq.length+'</span>')+'<div class="card"><div class="q">Écoute et choisis 🎧</div><button class="sec2" onclick="say(V['+k+'][3])" style="display:block;margin:6px auto">🔊 Réécouter</button><div id="mo">';
+opts.forEach(function(o){h+='<button class="opt" onclick="mpick(this,'+(o==k?1:0)+')"><span style="font-size:28px">'+V[o][1]+'</span> &nbsp;'+V[o][2]+'</button>'});
+app.innerHTML=h+'</div></div>';say(V[k][3])}
+function mpick(b,ok){if(b.dataset.d)return;b.classList.add(ok?'ok':'bad');if(ok)ms++;[].forEach.call(document.querySelectorAll('#mo .opt'),function(x){x.dataset.d=1});setTimeout(function(){mi++;mnext()},800)}
+function start(){score=0;lives=3;qi=0;streak=0;right=0;ask()}
+function hud(){return '<span class="pill">❤️ '.replace('❤️','')+'</span>'}
+function bar(){return '<span class="pill">'+'❤️'.repeat(lives)+(lives?'':'💔')+'</span><span class="pill">⭐ '+score+'</span><span class="pill">🔥 '+streak+'</span>'}
+var left,done;
+function ask(){clearInterval(tmr);if(qi>=Q.length||lives<=0){return end()}done=false;var q=Q[qi];
+var h=topbar('home()',bar())+'<div class="prog"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="card"><div class="timer"><i id="tb"></i></div><div class="pill" style="background:#6366f1;display:inline-block;margin-bottom:6px">Question '+(qi+1)+'/'+Q.length+'</div><div class="pic">'+q.pic+'</div><div class="q">'+q.q+' <span onclick="say(Q[qi].q)">🔊</span></div>';
+if(q.t=='mcq'||q.t=='color'){h+=q.t=='color'?'<div class="q" style="font-size:20px">'+q.pre+' …</div>':'';var idx=q.o.map(function(_,i){return i}).sort(function(){return Math.random()-.5});idx.forEach(function(i){h+='<button class="opt" onclick="pick(this,'+i+')">'+q.o[i]+'</button>'})}
+else{q.sh=q.w.concat(q.x).map(function(t,i){return {t:t,i:i}}).sort(function(){return Math.random()-.5});q.cur=[];h+='<div class="ans" id="ans"></div><div class="tiles" id="tiles"></div><div style="display:flex;gap:8px"><button class="sec2" onclick="clr()">↩ Effacer</button><button class="main" style="margin:0;flex:1" onclick="chk()">Valider ✔</button></div>';}
+app.innerHTML=h+'<div id="fb"></div></div>';if(q.t=='build')draw();
+left=100;var step=q.t=='build'?.5:.8;tmr=setInterval(function(){left-=step;var tb=$('#tb');if(tb){tb.style.width=left+'%';tb.style.background=left<30?'#ef4444':'#22c55e'}if(left<=0){clearInterval(tmr);fail("⏰ Temps écoulé !")}},200)}
+function draw(){var q=Q[qi];$('#ans').innerHTML=q.cur.map(function(i){return '<span class="tile">'+q.sh.filter(function(s){return s.i==i})[0].t+'</span>'}).join('')||'<span style="color:#9ca3af">Touche les mots dans l\'ordre…</span>';
+$('#tiles').innerHTML=q.sh.map(function(s){return '<button class="tile'+(q.cur.indexOf(s.i)>=0?' used':'')+'" onclick="add('+s.i+')">'+s.t+'</button>'}).join('')}
+function add(i){if(done)return;Q[qi].cur.push(i);draw()}
+function clr(){if(done)return;Q[qi].cur=[];draw()}
+function chk(){if(done)return;var q=Q[qi],g=q.cur.map(function(i){return q.sh.filter(function(s){return s.i==i})[0].t});if(!g.length)return;(g.join(' ')==q.w.join(' '))?win():fail('Pas tout à fait.')}
+function pick(b,i){if(done)return;var q=Q[qi];var ok=q.t=='mcq'?i==q.a:q.o[i]==q.ans;b.classList.add(ok?'ok':'bad');ok?win():fail('Oups !')}
+function win(){done=true;clearInterval(tmr);streak++;right++;var bonus=Math.round(left/10);var pts=10+bonus+(streak>=3?5:0);score+=pts;say(Q[qi].full);
+$('#fb').innerHTML='<div class="fb ok">✅ Bravo ! +'+pts+' points<br>'+Q[qi].full+'</div><button class="main" onclick="qi++;ask()">Suivant ➜</button>'}
+function fail(m){done=true;clearInterval(tmr);streak=0;lives--;
+$('#fb').innerHTML='<div class="fb bad">'+m+' ❤️ −1<br>Réponse : '+Q[qi].full+'</div><button class="main" onclick="qi++;ask()">Suivant ➜</button>';say(Q[qi].full)}
+function end(){clearInterval(tmr);var b=[];if(right>=1)b.push('🌱 Débutant');if(right>=4)b.push('📚 Bon élève');if(right>=7)b.push('🏅 Presque parfait');if(right==8)b.push('👑 Champion de la maison');if(lives==3)b.push('💪 Sans erreur');
+var st=right>=7?'🌟🌟🌟':right>=4?'🌟🌟':'🌟';
+app.innerHTML=topbar('home()')+'<div class="card" style="text-align:center"><div class="stars">'+(lives<=0?'💔':st)+'</div><h2>'+(lives<=0?'Plus de vies !':'Défi terminé !')+'</h2><p style="font-size:20px">⭐ '+score+' points<br>✅ '+right+' / '+Q.length+'</p><div>'+b.map(function(x){return '<span class="badge">'+x+'</span>'}).join('')+'</div><button class="main" onclick="start()">🔁 Rejouer le défi</button><button class="main" style="background:#6366f1" onclick="learn()">📚 Revoir les mots</button></div>'}
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+</script></body></html>
