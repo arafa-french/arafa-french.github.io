@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision Générale - 7ème Primaire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#4f46e5,#7c3aed 55%,#ec4899);min-height:100vh;color:#1f2340}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:10px;flex-wrap:wrap}
+.top .sp{flex:1}.pill{background:rgba(255,255,255,.22);padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px}
+button{font:inherit;cursor:pointer;border:0}
+.back{background:#fff;color:#4f46e5;font-weight:700;padding:8px 14px;border-radius:12px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-bottom:12px}
+h1{color:#fff;text-align:center;margin:8px 0 2px;font-size:28px}.sub{color:#ffe;text-align:center;margin:0 0 16px;opacity:.9}
+h2{margin:0 0 8px;font-size:20px}
+.lvl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.lvl .ic{font-size:30px}.lvl b{display:block;font-size:16px}.lvl small{color:#6b7280}.lvl .st{margin-left:auto;font-size:18px;white-space:nowrap}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:#eef2ff;color:#1f2340;padding:13px 14px;border-radius:14px;margin-bottom:9px;font-size:17px;font-weight:600;border:2px solid transparent}
+.opt:active{transform:scale(.98)}.opt.ok{background:#d1fae5;border-color:#10b981}.opt.no{background:#fee2e2;border-color:#ef4444}
+.opt[disabled]{cursor:default}
+.read{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px;font-size:15px;line-height:1.55;margin-bottom:12px;white-space:pre-line}
+.bar{height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .3s}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid #c7d2fe;border-radius:12px;margin-bottom:10px}
+textarea{min-height:200px}
+.main{background:#4f46e5;color:#fff;font-weight:700;padding:13px 18px;border-radius:14px;width:100%;font-size:17px}
+.fb{padding:10px 12px;border-radius:12px;margin:8px 0;font-weight:600}.fb.ok{background:#d1fae5;color:#065f46}.fb.no{background:#fee2e2;color:#991b1b}.fb.in{background:#e0e7ff;color:#3730a3}
+.big{font-size:60px;text-align:center}.center{text-align:center}
+.badge{display:inline-block;background:#fef3c7;border-radius:12px;padding:6px 10px;margin:4px;font-weight:700}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:16px}.chk input{width:22px;height:22px}
+</style></head><body><div id="app"></div>
+<script>
+var T1="Ma maison est jolie, grande, blanche avec des fleurs rouges. Dans ma maison Il y a beaucoup de pièces. Au rez-de-chaussée, il y a un salon avec une table et quatre chaises pour accueillir mes amis et un piano, une salle à manger, une salle de bain et une cuisine ma pièce préférée ou je cuisine des gâteaux J’ai aussi un garage pour ma voiture et pour mon vélo.\nAu premier étage, il y a trois chambres et une salle de séjour, ou mon chat aime rester sur le canapé devant la télévision, la chambre de mes parents et ma chambre, avec vue sur mon jardin. Elle se situe derrière la salle de séjour. Dans ma chambre, il y a un bureau, un lit, une table de nuit, une armoire, un bureau et une chaise. Le bureau est grand, sur le bureau il y a des ciseaux, des crayons, des stylos, une règle, et une gomme. Les murs sont jaunes, sur les murs il y a beaucoup de photos de ma famille. A gauche, c’est ma salle de bain j'aime ma maison !";
+var T2="Ma famille et moi, nous habitons dans une maison en banlieue. La maison a deux étages. Il y a l'entrée, le salon, la salle de séjour, la cuisine et la salle à manger. Il y a trois chambres : la chambre de mes parents, la chambre de mon frère, et ma chambre. Il y a aussi la salle de bains et les deux toilettes.\nNous avons une cave et un grenier. Nous n'avons pas de garage.";
+// types: m=choice, t=type answer (acc: list of accepted, any contains), f=free
+function M(q,o,a){return{t:'m',q:q,o:o,a:a}}
+function VF(q,a){return{t:'m',q:q,o:['Vrai (√)','Faux (X)'],a:a?0:1}}
+function TX(q,acc,show,ph){return{t:'t',q:q,acc:acc,show:show,ph:ph||'Écris ta réponse...'}}
+var LV=[
+{id:1,ic:'🏠',name:'La maison d’Hélène',sub:'A- Choisis la bonne réponse',read:T1,title:'Lis ce document puis réponds aux questions',qs:[
+M('1- Hélène a une maison :',['a- Jaune','b- grande','c- mauvaise'],1),
+M('2- Hélène met la voiture :',['a- au garage','b- dans la salle de séjour','c- au bureau'],0),
+M('3- Hélène invite ses amis dans :',['a- la cuisine','b- le salon','c- sa chambre'],1),
+M('4- Hélène cuisine :',['a- des photos','b- des murs','c- des gâteaux'],2),
+M('5- La chambre d’Hélène est de couleur :',['a- jaune','b- rouge','c- blanche avec des fleurs rouges'],0)]},
+{id:2,ic:'✅',name:'Vrai ou faux',sub:'B- Mets vrai (√) ou faux (X)',read:T1,title:'Mets vrai (√) ou faux (X)',qs:[
+VF('1- Hélène déteste sa maison',false),VF('2- Hélène a un vélo',true),VF('3- Il n\'y a pas de garage chez Hélène.',false),VF('4- Hélène a un animal à la maison.',true),VF('5- Au premier étage, il y a 4 chambres.',false)]},
+{id:3,ic:'🔍',name:'Dégage du texte (Hélène)',sub:'C- Dégage du texte',read:T1,title:'Dégage du texte : écris un mot du texte',qs:[
+TX('Une couleur =',['blanche','rouges','rouge','jaunes','jaune','blanc'],'blanche / rouges / jaunes'),
+TX('Un article défini =',['le','la','les','l\''],'le / la / les / l\''),
+TX('Un article indéfini =',['un','une','des'],'un / une / des'),
+TX('Un adjectif =',['jolie','grande','blanche','rouges','jaunes','préférée','grand','joli'],'jolie / grande / blanche / jaunes...'),
+TX('Un verbe du premier groupe =',['cuisine','cuisiner','aime','aimer','reste','rester','situe','se situe','habite'],'cuisine (cuisiner) / aime (aimer) / reste (rester)')]},
+{id:4,ic:'🏡',name:'Séline décrit sa maison',sub:'Lis puis réponds',read:T2,title:'Lis puis réponds',qs:[
+TX('1- Ou habite Séline?',['banlieue'],'Elle habite dans une maison en banlieue.','Réponds par une phrase...'),
+TX('2- Combien de chambres y a-t-il à la maison de Séline ?',['trois','3'],'Il y a trois chambres.'),
+TX('3-Y a-t-il un garage chez Séline ?',['non'],'Non, il n\'y a pas de garage chez Séline.'),
+TX('4- Combien de toilettes y a-t-il à la maison de Séline ?',['deux','2'],'Il y a deux toilettes.'),
+TX('Dégage du texte : Un article défini =',['le','la','les','l\''],'le / la / les / l\''),
+TX('Dégage du texte : Un article indéfini =',['un','une'],'un / une'),
+TX('Dégage du texte : Un verbe avoir =',['a','avons','il y a','y a'],'a / avons / il y a')]},
+{id:5,ic:'👀',name:'Grammaire 1 : voir',sub:'Choisis la forme correcte du verbe (Voir)',title:'Choisis la forme correcte du verbe ( Voir )',qs:[
+M('1- je ( voyons-vois -voir) la lampe',['voyons','vois','voir'],1),
+M('2- les élèves (voient -vois -voyons) le tableau',['voient','vois','voyons'],0),
+M('3- Nous (voient -vois -voyons) les fleurs .',['voient','vois','voyons'],2),
+M('4- Elles (voient -vois -voyons) l\'èlèphant .',['voient','vois','voyons'],0),
+M('5- Vous (voient -voyez -vois) le professeurs .',['voient','voyez','vois'],1),
+M('6- Tu (vois -voit -voyoient) le film de Tom $ gerry .',['vois','voit','voyoient'],0),
+M('8- Mohamed (voit -voyez-voyons) son ami au jardin .',['voit','voyez','voyons'],0),
+M('9- Il (voyons -vois -voit) un autobus .',['voyons','vois','voit'],2)]},
+{id:6,ic:'🎯',name:'Grammaire 2 : réponse correcte',sub:'Choisis la réponse correcte',title:'Choisis la réponse correcte',qs:[
+M('1- Soha a une ( jolie - joli - jolies ) chambre .',['jolie','joli','jolies'],0),
+M('2- Ton jardin est ( grand - grands - grande ) .',['grand','grands','grande'],0),
+M('3- De la fenêtre , je vois ( un - une - des ) parc .',['un','une','des'],0),
+M('4- J\'ai une ( petit - petite - petites ) table de nuit .',['petit','petite','petites'],1),
+M('5- ( Ma- Mon - Mes ) chambre est confortable.',['Ma','Mon','Mes'],0),
+M('6- Ce jardin est ( public – publique- publics ) .',['public','publique','publics'],0),
+M('7- Mon ( gentil - gentille - gentils ) amie va à la piscine .',['gentil','gentille','gentils'],1)]},
+{id:7,ic:'📍',name:'Les prépositions',sub:'Complète par la préposition convenable',title:'Complète par la préposition convenable',bank:['sur','devant','sur','dans','entre','derrière','à coté'],qs:[
+M('1- Le élèves sont ------- le tableau.',['sur','devant','dans','entre','derrière','à coté'],1),
+M('2- L\'ordinateur est ------ la table .',['sur','devant','dans','entre','derrière','à coté'],0),
+M('3- La fenêtre est -------- le lit .',['sur','devant','dans','entre','derrière','à coté'],4),
+M('4- Les vêtements sont ----- l\'armoire.',['sur','devant','dans','entre','derrière','à coté'],2),
+M('5- Les livres sont sur ----------- la table.',['sur','devant','dans','entre','derrière','à coté'],0),
+M('6- Le chien est ----- de la porte.',['sur','devant','dans','entre','derrière','à coté'],5),
+M('7- L’enfant est ------ sa mère et son père.',['sur','devant','dans','entre','derrière','à coté'],3)]},
+{id:8,ic:'❓',name:'Les mots interrogatifs',sub:'Choisis la bonne réponse',title:'Choisis la bonne réponse',qs:[
+M('1-(Où- Combien de) se trouve la photo ? - Sur le mur.',['Où','Combien de'],0),
+M('2-(Où-Qui ) a fait le devoir ? - L’élève.',['Où','Qui'],1),
+M('3-(Où-Comment) mets - tu les vêtements ? - Dans l\'armoire.',['Où','Comment'],0),
+M('4- (Qui- Combien de) chaises as-tu dans la salle à manger ? - Il y a quatre chaises.',['Qui','Combien de'],1),
+M('5- (Qui-Quelle ) pièce se trouve en haut de la maison ? - Le grenier',['Qui','Quelle'],1),
+M('6- (Comment-Qui) est ta chambre ? - Elle est grande et jolie.',['Comment','Qui'],0)]},
+{id:9,ic:'🔤',name:'Les articles',sub:'Choisis l’article convenable',title:'Choisis l’article convenable',qs:[
+M('1-(la –le-les) lampe',['la','le','les'],0),
+M('1- (le –la-l’) tableau',['le','la','l’'],0),
+M('2- (un – une -des) banlieue',['un','une','des'],1),
+M('4 ( le – l’ –les ) enfant.',['le','l’','les'],1),
+M('5- (un – une -des) châteaux.',['un','une','des'],2),
+M('8- (le –la-l’) ami au jardin .',['le','la','l’'],2),
+M('9-(la – les -l’) photos .',['la','les','l’'],1),
+M('10- (l’ –la-les) autobus .',['l’','la','les'],0),
+M('11-( un – une -des) chambre.',['un','une','des'],1)]},
+{id:10,ic:'🏰',name:'Les types d’habitat',sub:'Choisis la réponse correcte',title:'Choisis la réponse correcte',bank:['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],qs:[
+M('1- En Mansoura ,mes grands-parents habitent dans une ancienne ------',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],3),
+M('2- Dans la campagne française,il y a beaucoup de vieux --------.',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],4),
+M('3 -Dans la ville, il y a des appartements dans les --------',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],0),
+M('4- J’habite dans une petite ----------------- londonienne.',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],5),
+M('5 -Versailles est le -------- le plus célèbre en France.',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],6),
+M('6 - En Hurgada , ma tante habite dans un -------sur la plage spacieux.',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],2),
+M('7- Mon ami habite dans un grand --------------à Paris.',['immeubles','appartement','chalet','ferme','châteaux','banlieue','chateau'],1)]},
+{id:11,ic:'⭕',name:'Entoure la bonne réponse',sub:'Les pièces de la maison',title:'Entoure la bonne réponse',qs:[
+M('1. Papa range ses outils dans …',['le grenier','la cuisine','la cave'],2),
+M('2. Mon père gare sa voiture dans …',['le bureau','le garage','la salle à manger'],1),
+M('3. Mon frère fait ses devoirs dans …',['la cuisine','la cave','le bureau'],2),
+M('4. Nous mangeons dans …',['la cave','le grenier','la salle à manger'],2),
+M('5. Nous regardons la télévision dans la …',['cave','salle de séjour','cuisine'],1),
+M('6. Ma mère prépare le repas dans …',['le grenier','la cuisine','la cave'],1),
+M('7. je me douche dans …',['le jardin','la cuisine','salle de bains'],2),
+M('8. Mes frères et moi dormons dans notre …',['bureau','cuisine','chambre'],2),
+M('9. tu arroses les fleurs …',['le bureau','au jardin','la salle à manger'],1),
+M('10. Maman range les vieilles affaires dans …',['la cave','le garage','la cuisine'],0)]},
+{id:12,ic:'✏️',name:'Construis des phrases',sub:'Construis des phrases par les mots suivants',title:'Construis des phrases par les mots suivants',qs:[
+{t:'s',q:'1- Loger :',w:'loger',ex:'Exemple : Nous logeons dans un petit hôtel.'},
+{t:'s',q:'2- Habiter :',w:'habit',ex:'Exemple : J’habite dans une grande maison.'},
+{t:'s',q:'3- Immeuble :',w:'immeuble',ex:'Exemple : Mon ami habite dans un immeuble.'},
+{t:'s',q:'4- Maison :',w:'maison',ex:'Exemple : Ma maison est jolie et grande.'}]},
+{id:13,ic:'💌',name:'Composition',sub:'Écris une lettre à ton ami',title:'Composition',qs:[{t:'c'}]}
+];
+var S={xp:0,lives:3,best:{},cur:null,i:0,ok:0,streak:0,done:{}};
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function save(){try{localStorage.setItem('rev7',JSON.stringify({xp:S.xp,best:S.best}))}catch(e){}}
+try{var z=JSON.parse(localStorage.getItem('rev7'));if(z){S.xp=z.xp||0;S.best=z.best||{}}}catch(e){}
+function stars(n){return n==3?'⭐⭐⭐':n==2?'⭐⭐☆':n==1?'⭐☆☆':'☆☆☆'}
+function menu(){
+ S.cur=null;var tot=0,h='<h1>🏆 Révision Générale</h1><p class="sub">7ème Primaire · 1er semestre · Département Français</p>';
+ h+='<div class="top"><span class="pill">⚡ '+S.xp+' points</span><span class="sp"></span><span class="pill">🎖️ '+badges().length+' badges</span></div>';
+ LV.forEach(function(l,i){var b=S.best[l.id]||0;tot+=b;h+='<button class="lvl" onclick="start('+i+')"><span class="ic">'+l.ic+'</span><span><b>Niveau '+(i+1)+' · '+esc(l.name)+'</b><small>'+esc(l.sub)+'</small></span><span class="st">'+stars(b)+'</span></button>'});
+ h+='<div class="card center"><b>Étoiles : '+tot+' / '+LV.length*3+'</b><div style="margin-top:6px">'+badges().map(function(b){return '<span class="badge">'+b+'</span>'}).join('')+'</div></div>';
+ app.innerHTML=h}
+function badges(){var b=[],n=Object.keys(S.best).length,t=0,p=0;for(var k in S.best){t+=S.best[k];if(S.best[k]==3)p++}
+ if(n>=1)b.push('🌱 Premier pas');if(n>=5)b.push('🚀 5 niveaux');if(p>=3)b.push('💎 3 parfaits');if(n>=LV.length)b.push('👑 Champion');if(S.xp>=500)b.push('🔥 500 points');return b}
+function hdr(){var l=S.cur;return '<div class="top"><button class="back" onclick="menu()">← Menu</button><span class="sp"></span><span class="pill">⚡ '+S.xp+'</span>'+(l.qs[0].t=='c'||l.qs[0].t=='s'?'':'<span class="pill">'+'❤️'.repeat(S.lives)+'🖤'.repeat(3-S.lives)+'</span>')+'</div>'}
+function start(i){S.cur=LV[i];S.idx=i;S.i=0;S.ok=0;S.lives=3;S.streak=0;S.fails=false;show()}
+function show(){
+ var l=S.cur,q=l.qs[S.i];
+ var h=hdr()+'<div class="card"><div class="bar"><i style="width:'+(S.i/l.qs.length*100)+'%"></i></div><h2>'+l.ic+' '+esc(l.title)+'</h2><small style="color:#6b7280">Question '+(S.i+1)+' / '+l.qs.length+'</small>';
+ if(l.read)h+='<div class="read">'+esc(l.read)+'</div>';
+ if(l.bank)h+='<div class="read" style="background:#eef2ff;border-color:#c7d2fe">['+l.bank.join(' - ')+']</div>';
+ if(q.t=='m'){h+='<div class="q">'+esc(q.q)+'</div>';q.o.forEach(function(o,k){h+='<button class="opt" onclick="pick('+k+',this)">'+esc(o)+'</button>'})}
+ else if(q.t=='t'){h+='<div class="q">'+esc(q.q)+'</div><input type="text" id="in" placeholder="'+esc(q.ph)+'" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==\'Enter\')chk()"><button class="main" id="go" onclick="chk()">Vérifier ✔</button>'}
+ else if(q.t=='s'){h+='<div class="q">'+esc(q.q)+'</div><input type="text" id="in" placeholder="Écris ta phrase..." autocomplete="off" onkeydown="if(event.key==\'Enter\')chk()"><button class="main" id="go" onclick="chk()">Vérifier ✔</button>'}
+ else{h+='<div class="q">-Ecris une lettre a ton ami pour lui décrire ta chambre :</div><textarea id="in" placeholder="Cher / Chère ...,&#10;&#10;Dans ma chambre, il y a ..." oninput="wc()"></textarea><div id="wc" style="margin-bottom:8px;color:#6b7280">0 mots</div><button class="main" onclick="chk()">Vérifier ma lettre ✔</button>'}
+ h+='<div id="fb"></div></div>';app.innerHTML=h;var e=document.getElementById('in');if(e&&q.t!='c')e.focus()}
+function wc(){var v=document.getElementById('in').value.trim();document.getElementById('wc').textContent=(v?v.split(/\s+/).length:0)+' mots'}
+function fb(c,t,next){var f=document.getElementById('fb');f.innerHTML='<div class="fb '+c+' pop">'+t+'</div>'+(next?'<button class="main" onclick="next()">'+next+'</button>':'')}
+function good(){S.ok++;S.streak++;var g=10+(S.streak>=3?5:0);S.xp+=g;return g}
+function bad(){S.streak=0;S.lives--}
+function pick(k,b){var q=S.cur.qs[S.i];var all=document.querySelectorAll('.opt');all.forEach(function(x){x.disabled=true});
+ if(k==q.a){b.classList.add('ok');var g=good();fb('ok','🎉 Bravo ! +'+g+' points'+(S.streak>=3?' (série '+S.streak+' 🔥)':''),'Suivant →')}
+ else{b.classList.add('no','shake');all[q.a].classList.add('ok');bad();fb('no','❌ La bonne réponse : '+esc(q.o[q.a]),S.lives<=0?'Continuer':'Suivant →')}}
+function chk(){var q=S.cur.qs[S.i],e=document.getElementById('in'),v=e.value;
+ if(q.t=='t'){var n=norm(v);if(!n){e.focus();return}var ok=q.acc.some(function(a){return (' '+n+' ').indexOf(' '+norm(a)+' ')>=0||n==norm(a)||(norm(a).length>3&&n.indexOf(norm(a))>=0)});
+  e.disabled=true;document.getElementById('go').style.display='none';
+  if(ok){var g=good();fb('ok','🎉 Correct ! +'+g+' points','Suivant →')}else{bad();fb('no','❌ Réponse possible : '+esc(q.show),'Suivant →')}}
+ else if(q.t=='s'){var n=norm(v),words=n?n.split(' ').length:0;if(!n)return;e.disabled=true;document.getElementById('go').style.display='none';
+  if(n.indexOf(q.w)>=0&&words>=3){var g=good();S.xp+=5;fb('ok','🎉 Très bien ! +'+(g+5)+' points<br><small>'+esc(q.ex)+'</small>','Suivant →')}else{S.streak=0;fb('no','Ta phrase doit contenir le mot « '+esc(q.w)+' » et avoir au moins 3 mots.<br><small>'+esc(q.ex)+'</small>','Suivant →')}}
+ else{var n=v.trim()?v.trim().split(/\s+/).length:0;var t=norm(v),items=[['Cher / Chère','cher'],['Ma chambre (« Dans ma chambre, il y a »)','chambre'],['« il y a » / « il y a un/une... »',"il y a"],['Des couleurs','jaune|blanc|rouge|bleu|vert|rose|noir|gris|violet|orange'],['Une préposition (sur, devant, derrière...)','sur |devant|derriere|entre|dans |a cote'],['Formule de fin (Amicalement, Bisous...)','amicalement|bisous|a bientot|cordialement|je t\'embrasse']];
+  var done=items.map(function(x){return [x[0],new RegExp(x[1]).test(t)]});var c=done.filter(function(x){return x[1]}).length;
+  var g=n>=20?c*10:0;S.xp+=g;if(n>=20)S.ok=c>=5?5:c>=3?3:1;else S.ok=0;
+  var h='<div class="fb in">Ta lettre : '+n+' mots'+(n<20?' (écris au moins 20 mots)':'')+'</div>';done.forEach(function(x){h+='<div class="chk">'+(x[1]?'✅':'⬜')+' '+esc(x[0])+'</div>'});
+  h+='<div class="fb in">+'+g+' points. Relis aussi : accords, orthographe, ponctuation.</div><button class="main" onclick="next(true)">Terminer</button>';document.getElementById('fb').innerHTML=h}}
+function next(fin){var l=S.cur;
+ if(!fin&&S.lives<=0&&l.qs[0].t!='c'&&l.qs[0].t!='s'){return end(true)}
+ S.i++;if(S.i>=l.qs.length||fin)return end(false);show()}
+function end(dead){var l=S.cur,n=l.qs.length,r;
+ if(l.qs[0].t=='c'){r=S.ok>=5?3:S.ok>=3?2:S.ok>=1?1:0}else{var p=S.ok/(dead?S.i+1:n);r=dead?0:(S.ok==n?3:p>=.75?2:p>=.5?1:0)}
+ if(!dead||true){if((S.best[l.id]||0)<r)S.best[l.id]=r}save();
+ var h='<div class="top"><button class="back" onclick="menu()">← Menu</button><span class="sp"></span><span class="pill">⚡ '+S.xp+'</span></div><div class="card center pop"><div class="big">'+(dead?'💔':r==3?'🏆':r>=1?'🎉':'💪')+'</div><h2>'+(dead?'Plus de vies !':r==3?'Parfait !':r>=1?'Bien joué !':'Essaie encore')+'</h2><div style="font-size:30px">'+stars(r)+'</div>';
+ if(l.qs[0].t!='c')h+='<p>Score : '+S.ok+' / '+n+'</p>';
+ h+='<button class="main" style="margin-bottom:8px" onclick="start('+S.idx+')">🔁 Rejouer</button>';
+ if(S.idx+1<LV.length)h+='<button class="main" style="background:#16a34a;margin-bottom:8px" onclick="start('+(S.idx+1)+')">Niveau suivant →</button>';
+ h+='<button class="main" style="background:#6b7280" onclick="menu()">Menu</button></div>';app.innerHTML=h;window.scrollTo(0,0)}
+menu();
+</script></body></html>
