@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision par niveaux – Modules 1 et 2</title>
+<style>
+:root{--b:#1f4e9c;--g:#1a9a5b;--r:#d23b3b;--o:#f2a31b;--p:#6a3fb5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial;background:#f1f5fb;color:#1c2433;line-height:1.5}
+header{background:linear-gradient(135deg,var(--b),var(--p));color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;font-size:.88rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:12px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.lv{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0002;cursor:pointer;border-top:6px solid var(--b)}
+.lv.lock{opacity:.5;cursor:not-allowed;border-color:#9aa}.lv.done{border-color:var(--g)}
+.lv h3{margin:0 0 4px;font-size:1.02rem}.lv small{color:#566}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px #0002}
+.recap{background:#eaf1fb;border-left:5px solid var(--b)}
+.recap h4{margin:8px 0 4px;color:var(--b)}.recap ul{margin:4px 0 8px;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}td,th{border:1px solid #c5d1e6;padding:4px 7px;text-align:left}th{background:#dce8ff}
+.q{padding:10px 0;border-top:1px dashed #d5dcea}.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:700 .95rem system-ui;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--b);color:#fff}
+button.o{background:#fff;color:#1c2433;border:1.5px solid #bcc8de;font-weight:500}button.o:hover{background:#eef3ff}
+button.ok{background:#d9f5e5!important;border-color:var(--g)!important}button.ko{background:#fde4e4!important;border-color:var(--r)!important}
+button.alt{background:#7a869a}
+.fb{font-size:.88rem;margin-top:5px;min-height:1em}
+input[type=text]{border:0;border-bottom:2px solid var(--b);font:1rem system-ui;padding:3px 6px;width:170px;background:#f7faff}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.bar{height:8px;background:#dfe6f2;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--g);width:0;transition:.3s}
+#xp{background:var(--o);color:#fff;padding:3px 10px;border-radius:12px}
+.res{text-align:center;font-size:1.1rem}.res b{font-size:2rem;color:var(--b)}
+a.ex{display:block;text-align:center;background:var(--p);color:#fff;text-decoration:none;padding:12px;border-radius:12px;font-weight:700;margin:12px 0}
+</style></head><body>
+<header><h1>Révision par niveaux – Modules 1 et 2</h1><p>Mes activités de loisir • Tu veux aller à la fête de la Musique ? • 3ème préparatoire langues</p></header>
+<main><div class="top"><span>Ton parcours</span><span id="xp">0 XP</span></div><div class="bar"><i id="pbar"></i></div>
+<div id="view"></div></main>
+<script>
+const L=[
+{n:"Niveau 1",t:"Mes loisirs : le vocabulaire",e:"🎯",
+ r:`<h4>Les sports</h4> le football, le basket-ball, le hand-ball, le volley-ball, le ski, le tennis, le vélo, le yoga, le judo, le rugby, la boxe, la natation, la course à pied, la corde à sauter, l'équitation
+ <h4>Jeux de société</h4> les cartes, les échecs, les dominos, les jeux vidéo
+ <h4>Instruments</h4> le piano, le violon, la guitare, la flûte, l'orgue, la trompette, le saxophone, l'accordéon
+ <h4>Les périodes</h4> le matin, le midi, l'après-midi, le soir, la soirée
+ <h4>Fréquence</h4> toujours (دائماً) › souvent › parfois › jamais
+ <h4>Activités</h4> le jardinage, le cinéma, la lecture, la peinture, la photographie
+ <h4>Sac de sport</h4> une bouteille d'eau, une serviette, un survêtement, un T-shirt, un maillot de bain, une raquette, une casquette, des baskets, des chaussettes`,
+ q:[
+ {m:"Intrus : le tennis / le judo / la guitare / le rugby",o:["le tennis","le judo","la guitare","le rugby"],a:2},
+ {m:"Intrus : les cartes / les échecs / les dominos / le yoga",o:["les cartes","les échecs","les dominos","le yoga"],a:3},
+ {m:"Intrus : le violon / la flûte / l'orgue / la natation",o:["le violon","la flûte","l'orgue","la natation"],a:3},
+ {m:"Intrus : le matin / le soir / le midi / jamais",o:["le matin","le soir","le midi","jamais"],a:3},
+ {m:"Pour nager, je vais à la…",o:["bibliothèque","piscine","gare","poste"],a:1},
+ {m:"Je mets ma boisson dans mon sac : une … d'eau.",o:["serviette","raquette","bouteille","casquette"],a:2},
+ {m:"Pour jouer au tennis, j'ai besoin d'une…",o:["raquette","serviette","casquette","valise"],a:0},
+ {m:"Il fait du sport tous les jours : il joue … au football.",o:["jamais","parfois","toujours","pas"],a:2},
+ {f:"Complète : Le … (matin / soir / midi), je me réveille.",a:["matin"]},
+ {f:"Écris l'article : … piscine (une / un)",a:["une"]}]},
+{n:"Niveau 2",t:"Jouer + la négation",e:"🎸",
+ r:`<h4>jouer</h4> je joue, tu joues, il/elle joue, nous jouons, vous jouez, ils/elles jouent
+ <h4>jouer à + sport / jeu</h4> <b>au</b> (masc.) football • <b>à la</b> pétanque • <b>à l'</b> … • <b>aux</b> échecs, aux dominos
+ <h4>jouer de + instrument</h4> <b>du</b> piano • <b>de la</b> guitare • <b>de l'</b>orgue
+ <h4>La négation</h4> ne … pas : Il <b>ne</b> joue <b>pas</b>. • n' devant voyelle : Elle <b>n'</b>aime <b>pas</b>.<br>
+ Après la négation : un / une / des / du / de la / de l' → <b>de</b> ou <b>d'</b> : Il a un piano → Il n'a <b>pas de</b> piano.<br>
+ Exceptions : après le verbe <b>être</b> les articles ne changent pas (Ce sont des collègues → Ce ne sont pas des collègues) ; après <b>jouer</b> (de la guitare) ils ne changent pas.<br>
+ ne … <b>jamais</b> (أبداً) : Il ne joue jamais du violon.`,
+ q:[
+ {m:"Ma sœur joue … piano.",o:["au","du","de la","aux"],a:1},
+ {m:"Nous jouons … échecs.",o:["aux","des","du","de"],a:0},
+ {m:"Il joue … guitare.",o:["à la","de la","du","au"],a:1},
+ {m:"Je joue … basket-ball.",o:["du","de","au","aux"],a:2},
+ {m:"Elles jouent … orgue.",o:["de l'","de la","à l'","du"],a:0},
+ {m:"Tes parents … au tennis. (jouer)",o:["joue","jouent","jouons","jouez"],a:1},
+ {m:"Il a une voiture. → Il n'a pas … voiture.",o:["une","de","des","la"],a:1},
+ {m:"Elle achète des fruits. → Elle n'achète pas … fruits.",o:["de","des","du","les"],a:0},
+ {m:"Je fais du handball. → Je ne fais pas … handball.",o:["du","de","des","d'"],a:1},
+ {m:"Nous sommes des collégiens. → Nous ne sommes pas … collégiens.",o:["de","des","d'","les"],a:1},
+ {m:"Il ne va … au club. (أبداً)",o:["pas","jamais","plus","souvent"],a:1},
+ {f:"Complète : Tu ne joues pas … handball. (au / du / de)  →",a:["au"],hint:"jouer à + sport : on garde « au » après la négation."}]},
+{n:"Niveau 3",t:"Partir, sortir, faire + les questions",e:"❓",
+ r:`<table><tr><th></th><th>partir</th><th>sortir</th><th>faire</th></tr><tr><td>je</td><td>pars</td><td>sors</td><td>fais</td></tr><tr><td>tu</td><td>pars</td><td>sors</td><td>fais</td></tr><tr><td>il/elle</td><td>part</td><td>sort</td><td>fait</td></tr><tr><td>nous</td><td>partons</td><td>sortons</td><td>faisons</td></tr><tr><td>vous</td><td>partez</td><td>sortez</td><td>faites</td></tr><tr><td>ils/elles</td><td>partent</td><td>sortent</td><td>font</td></tr></table>
+ <h4>Les mots interrogatifs</h4>
+ <ul><li><b>Qu'est-ce que / Que / quoi</b> (ماذا) : Que fais-tu ?</li><li><b>Qui</b> (من) : Qui fait du cyclisme ? • <b>Avec qui / Chez qui / À qui / Pour qui</b></li><li><b>Quand</b> (متى) : Quand pars-tu ?</li><li><b>Où</b> (أين) : Où vas-tu ?</li><li><b>Pourquoi</b> → <b>Parce que</b> / <b>Pour</b> + infinitif</li><li><b>Quel / Quelle / Quels / Quelles</b> + nom : Quel sport préfères-tu ?</li></ul>
+ <h4>Oui – Non – Si</h4> Question affirmative : <b>Oui</b> / <b>Non</b>. Question négative : <b>Si</b> (يعني نعم) / <b>Non</b>.<br>Tu ne viens pas ? – <b>Si</b>, je viens. / <b>Non</b>, je ne viens pas.`,
+ q:[
+ {m:"Je … pour Paris demain. (partir)",o:["pars","part","partons","partez"],a:0},
+ {m:"Ils … du club à 20 heures. (sortir)",o:["sort","sortons","sortent","sors"],a:2},
+ {m:"Vous … quel sport ? (faire)",o:["faisez","faites","font","fait"],a:1},
+ {m:"Nous … en vacances en juillet. (partir)",o:["partons","partez","partent","part"],a:0},
+ {m:"… fais-tu le week-end ? – Je fais du sport.",o:["Où","Que","Quand","Qui"],a:1},
+ {m:"… sport préfères-tu ?",o:["Quel","Quelle","Quels","Qui"],a:0},
+ {m:"… vas-tu ? – Au cinéma.",o:["Quand","Où","Pourquoi","Qui"],a:1},
+ {m:"… tu vas à la mer ? – Pour nager.",o:["Où","Qui","Pourquoi","Quand"],a:2},
+ {m:"… sortez-vous ? – Ce soir.",o:["Quand","Où","Qui","Que"],a:0},
+ {m:"Tu aimes le football ? – … , j'adore !",o:["Si","Oui","Non, si"],a:1},
+ {m:"Tu ne sors pas ce soir ? – … , je sors avec mes amis.",o:["Oui","Si","Non"],a:1},
+ {f:"Complète : Elle … (sortir) avec sa famille.",a:["sort"]}]},
+{n:"Niveau 4",t:"Les lieux, les transports et aller",e:"🚌",
+ r:`<h4>Lieux</h4> le club, le cinéma, la gare, le restaurant, l'hôpital, les magasins, la plage, les toilettes, l'arrêt d'autocar, les pyramides, un hôtel, le stade
+ <h4>Pourquoi on va… ?</h4> au restaurant → manger • à l'hôpital → voir un médecin • aux magasins → faire du shopping • à la plage → nager • aux pyramides → voir les monuments • à l'hôtel → dormir • au stade → regarder un match
+ <h4>Transports</h4> un taxi, une voiture, un bus, une moto, un métro, un scooter, un tramway, un vélo, un train, un autocar, un avion, un bateau<br>à la gare (train) • à l'aéroport (avion) • au port (bateau) • à l'arrêt de bus • à la station de métro
+ <h4>aller</h4> je vais, tu vas, il va, nous allons, vous allez, ils vont
+ <h4>Prépositions</h4> <b>au</b> (lieu masc., pays masc.) • <b>à la</b> • <b>à l'</b> • <b>aux</b> • villes : <b>à</b> (à Paris) • pays féminins : <b>en</b> (en Italie) • pays masculins : <b>au</b> (au Canada) • <b>chez</b> + personne (chez le médecin)<br>Visiter n'a pas de préposition : Je visite le Caire.`,
+ q:[
+ {m:"Pour prendre le train, on va à la …",o:["gare","plage","poste","piscine"],a:0},
+ {m:"Pour prendre l'avion, on va à l'…",o:["port","aéroport","hôtel","hôpital"],a:1},
+ {m:"Pour voir un médecin, on va à l'…",o:["hôpital","hôtel","aéroport","arrêt"],a:0},
+ {m:"Intrus : un taxi / un bus / un bateau / un gâteau",o:["un taxi","un bus","un bateau","un gâteau"],a:3},
+ {m:"Je vais … stade.",o:["au","à la","aux","en"],a:0},
+ {m:"Elle va … pharmacie.",o:["au","à la","à l'","aux"],a:1},
+ {m:"Ils vont … magasins.",o:["au","aux","à la","en"],a:1},
+ {m:"Il va … Canada.",o:["en","au","à","aux"],a:1},
+ {m:"Nous allons … Italie.",o:["en","au","à","aux"],a:0},
+ {m:"Il habite … Paris.",o:["au","en","à","aux"],a:2},
+ {m:"Je vais … le médecin.",o:["au","chez","à la","en"],a:1},
+ {f:"Conjugue : Vous … (aller) à l'école.",a:["allez"]}]},
+{n:"Niveau 5",t:"Inviter : futur proche, modaux, partitifs",e:"🎉",
+ r:`<h4>Le futur proche</h4> <b>aller</b> (présent) + <b>infinitif</b> : Je vais regarder un film. • Nous allons préparer l'examen.<br>Négation : Je <b>ne</b> vais <b>pas</b> sortir. Mots clés : bientôt, demain, ce soir, dans + durée.
+ <h4>pouvoir / vouloir / devoir</h4><table><tr><th></th><th>pouvoir</th><th>vouloir</th><th>devoir</th></tr><tr><td>je</td><td>peux</td><td>veux</td><td>dois</td></tr><tr><td>tu</td><td>peux</td><td>veux</td><td>dois</td></tr><tr><td>il/elle</td><td>peut</td><td>veut</td><td>doit</td></tr><tr><td>nous</td><td>pouvons</td><td>voulons</td><td>devons</td></tr><tr><td>vous</td><td>pouvez</td><td>voulez</td><td>devez</td></tr><tr><td>ils/elles</td><td>peuvent</td><td>veulent</td><td>doivent</td></tr></table>
+ <h4>Proposer</h4> Ça te dit de… ? • Je te propose de… • Tu veux… ? • On peut… ? • Je t'invite à… • Allons au stade !
+ <h4>Accepter</h4> Oui, merci ! • Avec plaisir. • D'accord. • Bonne idée ! • Ça marche ! <h4>Refuser</h4> Non, merci. • Désolé, je ne peux pas. • Impossible, je dois travailler. • Dommage !
+ <h4>Les partitifs</h4> du (masc.) fromage • de la (fém.) salade • de l' (voyelle) eau • des (pluriel) frites. Après beaucoup / peu / assez / trop : <b>de</b> (beaucoup de frites). Négation : pas <b>de</b>.`,
+ q:[
+ {m:"Demain, je … regarder un film.",o:["vais","vas","va","allons"],a:0},
+ {m:"Ce soir, nous … manger au restaurant.",o:["allons","allez","vont","vais"],a:0},
+ {m:"Il ne … pas sortir ce soir.",o:["vas","va","vont","allez"],a:1},
+ {m:"Tu … venir à la fête ? (pouvoir)",o:["peux","peut","pouvons","peuvent"],a:0},
+ {m:"Nous … voyager en France. (vouloir)",o:["veulent","voulons","voulez","veux"],a:1},
+ {m:"Vous … écouter le professeur. (devoir)",o:["devons","doivent","devez","doit"],a:2},
+ {m:"« Ça te dit d'aller au cinéma ? » =",o:["proposer","accepter","refuser","remercier"],a:0},
+ {m:"« Avec plaisir ! » =",o:["proposer","accepter","refuser","inviter"],a:1},
+ {m:"« Désolé, je ne peux pas. » =",o:["proposer","accepter","refuser","inviter"],a:2},
+ {m:"Je mange … salade.",o:["du","de la","des","de"],a:1},
+ {m:"Il prend … fromage.",o:["du","de la","de l'","des"],a:0},
+ {m:"Elle mange beaucoup … frites.",o:["des","de","du","les"],a:1},
+ {m:"Je n'achète pas … pommes.",o:["de","des","du","les"],a:0},
+ {f:"Complète : Demain, ils … (aller + jouer) au football.",a:["vont jouer"]}]},
+{n:"Boss final",t:"Défi mixte Modules 1 et 2",e:"🏆",
+ r:`Dernier défi ! Tout le programme est mélangé. Après le boss, passe l'<b>Examen général</b>.`,
+ q:[
+ {m:"Il joue … violon.",o:["au","du","de la","aux"],a:1},
+ {m:"Elle ne joue … aux échecs. (أبداً)",o:["pas","jamais","plus","rien"],a:1},
+ {m:"Nous … à la piscine demain. (futur proche : aller + nager)",o:["allons nager","allez nager","vont nager","vais nager"],a:0},
+ {m:"… pars-tu ? – Demain matin.",o:["Où","Quand","Qui","Pourquoi"],a:1},
+ {m:"Tu ne viens pas ? – … , je viens.",o:["Oui","Si","Non","Bien"],a:1},
+ {m:"Ils … du club à 18 heures. (sortir)",o:["sortent","sortez","sort","sors"],a:0},
+ {m:"Je vais … Italie.",o:["au","en","à","aux"],a:1},
+ {m:"Je n'ai pas … frères.",o:["de","des","les","du"],a:0},
+ {m:"« Impossible, je dois travailler. » =",o:["accepter","refuser","proposer","remercier"],a:1},
+ {m:"Pour manger un bon repas, on va …",o:["au restaurant","à la plage","à l'hôpital","au stade"],a:0},
+ {f:"Complète : Vous … (pouvoir) venir à la fête ?",a:["pouvez"]},
+ {f:"Écris : « Ça te dit … aller au cinéma ? » → Ça te dit … (de / d')",a:["d'"]}]}
+];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+let st=JSON.parse(localStorage.getItem("rev12")||'{"s":{},"xp":0}');
+const save=()=>localStorage.setItem("rev12",JSON.stringify(st));
+const V=document.getElementById("view");
+function head(){document.getElementById("xp").textContent=st.xp+" XP";document.getElementById("pbar").style.width=100*Object.values(st.s).filter(x=>x>=70).length/L.length+"%"}
+function home(){head();let h='<div class="map">';L.forEach((l,i)=>{const unlocked=i==0||(st.s[i-1]||0)>=70;const sc=st.s[i];
+ h+=`<div class="lv ${unlocked?"":"lock"} ${sc>=70?"done":""}" ${unlocked?`onclick="start(${i})"`:""}><h3>${l.e} ${l.n}</h3><div>${l.t}</div><small>${unlocked?(sc!=null?"Meilleur score : "+sc+"% "+(sc>=70?"✅":""):"À faire"):"🔒 Réussis le niveau précédent (70%)"}</small></div>`});
+ h+='</div><a class="ex" href="examen-m1-m2.html">📝 Examen général Modules 1 et 2</a><p style="text-align:center;font-size:.8rem;color:#778">Réussis chaque niveau avec 70 % pour débloquer le suivant. Préparé par M. Mohammad Arafa.</p>';V.innerHTML=h;scrollTo(0,0)}
+let cur,ans;
+function start(i){cur=i;ans={};const l=L[i];
+ let h=`<button class="alt" onclick="home()">← Niveaux</button><div class="card recap"><h3>${l.e} ${l.n} : ${l.t}</h3>${l.r}</div><div class="card"><b>Exercices</b>`;
+ l.q.forEach((q,k)=>{h+=`<div class="q" id="q${k}"><b>${k+1}.</b> ${q.m||q.f}`;
+  if(q.o)h+=`<div class="opts">${q.o.map((o,j)=>`<button class="o" onclick="pick(${k},${j},this)">${o}</button>`).join("")}</div>`;
+  else h+=`<div><input type="text" id="f${k}" autocomplete="off" autocapitalize="off"> <button onclick="chkf(${k})">Valider</button></div>`;
+  h+=`<div class="fb" id="fb${k}"></div></div>`});
+ h+=`<div style="text-align:center;margin-top:10px"><button onclick="fin()">Terminer le niveau</button></div></div>`;V.innerHTML=h;scrollTo(0,0)}
+function pick(k,j,btn){if(ans[k]!=null)return;const q=L[cur].q[k];ans[k]=j==q.a;
+ btn.parentNode.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i==q.a)b.classList.add("ok");else if(i==j)b.classList.add("ko")});
+ document.getElementById("fb"+k).innerHTML=ans[k]?"✔ Bravo !":"✘ La bonne réponse : <b>"+q.o[q.a]+"</b>"}
+function chkf(k){if(ans[k]!=null)return;const q=L[cur].q[k],i=document.getElementById("f"+k);ans[k]=q.a.includes(norm(i.value));i.disabled=true;i.style.background=ans[k]?"#d9f5e5":"#fde4e4";
+ document.getElementById("fb"+k).innerHTML=ans[k]?"✔ Bravo !":"✘ Réponse : <b>"+q.a[0]+"</b>"+(q.hint?" – "+q.hint:"")}
+function fin(){const l=L[cur];l.q.forEach((q,k)=>{if(ans[k]==null&&q.f)chkf(k)});
+ const n=l.q.length,ok=Object.values(ans).filter(x=>x).length,p=Math.round(100*ok/n);
+ const gained=ok*10;if((st.s[cur]||0)<p){st.xp+=gained}st.s[cur]=Math.max(st.s[cur]||0,p);save();head();
+ V.innerHTML=`<div class="card res"><div>${l.n}</div><b>${ok} / ${n}</b> (${p} %)<p>${p>=70?"🎉 Niveau réussi ! "+(cur<L.length-1?"Le niveau suivant est débloqué.":"Tu es prêt(e) pour l'examen général !"):"Presque ! Il faut 70 % pour continuer. Relis le rappel et réessaie."}</p><button onclick="start(${cur})">Recommencer</button> <button class="alt" onclick="home()">Niveaux</button> ${p>=70&&cur==L.length-1?'<a class="ex" href="examen-m1-m2.html">📝 Passer l\'examen général</a>':""}</div>`;scrollTo(0,0)}
+home();
+</script></body></html>
