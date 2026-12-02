@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen général Modules 1 et 2 – 3ème préparatoire langues</title>
+<style>
+:root{--b:#1f4e9c;--g:#1a9a5b;--r:#d23b3b;--o:#f2a31b;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:#1c2433;line-height:1.5}
+header{background:linear-gradient(135deg,#1f4e9c,#6a3fb5);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+#bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #d6deea;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;z-index:5;font:600 .9rem system-ui}
+#prog{height:6px;background:#e3e9f3;flex:1;margin:0 12px;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--g);transition:.3s}
+main{max-width:780px;margin:0 auto;padding:12px}
+section{background:#fff;border-radius:12px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 4px #0001}
+section h2{margin:0 0 4px;color:var(--b);font-size:1.15rem;border-bottom:3px solid var(--o);padding-bottom:4px}
+.cons{font:italic .85rem system-ui;color:#556;margin:4px 0 10px}
+.text{background:#eaf1fb;border-left:4px solid var(--b);padding:10px 12px;border-radius:6px;margin:8px 0}
+.q{padding:8px 0;border-top:1px dashed #dde3ee}.q b.n{color:var(--b)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts label{border:1.5px solid #c8d2e4;border-radius:20px;padding:5px 12px;cursor:pointer;font:.92rem system-ui;background:#fff}
+.opts input{display:none}.opts input:checked+span{font-weight:700}
+.opts label:has(input:checked){background:#dce8ff;border-color:var(--b)}
+input[type=text]{border:0;border-bottom:2px solid var(--b);font:1rem Georgia;padding:2px 6px;width:150px;background:#f7faff}
+input.long{width:100%;margin-top:6px}
+textarea{width:100%;min-height:130px;border:2px solid #c8d2e4;border-radius:8px;padding:8px;font:1rem Georgia}
+.ok{background:#e4f7ec!important;border-color:var(--g)!important}.ko{background:#fde8e8!important;border-color:var(--r)!important}
+.fb{font:.85rem system-ui;margin-top:4px}.fb.ok{color:var(--g);background:none!important}.fb.ko{color:var(--r);background:none!important}
+button{font:700 1rem system-ui;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:var(--b);color:#fff;margin:6px 4px}
+button.alt{background:#7a869a}
+#res{display:none;text-align:center}#res .big{font:800 2.6rem system-ui;color:var(--b)}
+.chk label{display:block;font:.95rem system-ui;margin:4px 0}.model{display:none;background:#fff8e6;border-left:4px solid var(--o);padding:8px 12px;margin-top:8px;border-radius:6px}
+</style></head><body>
+<header><h1>Examen général – Modules 1 et 2</h1><p>Mes activités de loisir • Tu veux aller à la fête de la Musique ? • 3ème préparatoire (langues) • Durée conseillée : 60 min</p></header>
+<div id="bar"><span id="cnt">0 / 0</span><div id="prog"><i></i></div><span>/ <span id="tot"></span> pts</span></div>
+<main id="app"></main>
+<main><section id="res"><div class="big" id="score"></div><p id="appr"></p>
+<button onclick="again()" class="alt">Recommencer</button></section>
+<div style="text-align:center"><button id="go" onclick="correct()">Corriger l'examen</button></div>
+<p style="text-align:center;font:.8rem system-ui;color:#778">Exercices originaux d'après le programme des Modules 1 et 2 (Al-Retaj). Préparé par M. Mohammad Arafa.</p></main>
+<script>
+const S=[
+{t:"I. Compréhension écrite",c:"Lis le texte puis choisis la bonne réponse. (1 point par question)",
+ text:"<b>Salut Lina !</b><br>Je m'appelle Karim, j'ai 14 ans. Le week-end, je fais du football au club avec mes copains et le soir, je joue de la guitare. Je ne joue jamais aux jeux vidéo. Samedi prochain, il y a la fête de la Musique au club. Je t'invite ! Nous allons partir à vélo à 17 heures. Tu viens ? Ça te dit de jouer de la musique avec nous ? Réponds-moi vite !<br><b>Karim</b>",
+ q:[
+ {m:"Quel âge a Karim ?",o:["12 ans","14 ans","16 ans"],a:1},
+ {m:"Que fait Karim au club le week-end ?",o:["du football","de la natation","du tennis"],a:0},
+ {m:"De quel instrument joue Karim ?",o:["du piano","de la flûte","de la guitare"],a:2},
+ {m:"Karim joue aux jeux vidéo…",o:["souvent","parfois","jamais"],a:2},
+ {m:"Comment vont-ils à la fête ?",o:["en train","à vélo","en bus"],a:1},
+ {m:"À quelle heure partent-ils ?",o:["à 15 heures","à 17 heures","à 19 heures"],a:1},
+ {m:"Karim invite Lina à la fête de la Musique. (Vrai / Faux)",o:["Vrai","Faux"],a:0}]},
+{t:"II. Vocabulaire",c:"A) Trouve l'intrus. B) Choisis le bon lieu. (1 point par question)",
+ q:[
+ {m:"le piano / la guitare / le violon / <u>…</u>",o:["la flûte","le football","l'orgue"],a:1,p:"Intrus : "},
+ {m:"toujours / souvent / jamais / <u>…</u>",o:["parfois","lundi","tous les jours"],a:1,p:"Intrus : "},
+ {m:"le matin / le soir / l'après-midi / <u>…</u>",o:["le midi","la gare","la nuit"],a:1,p:"Intrus : "},
+ {m:"un taxi / un bus / un bateau / <u>…</u>",o:["un gâteau","un métro","un avion"],a:0,p:"Intrus : "},
+ {m:"le club / le stade / la plage / <u>…</u>",o:["l'hôpital","une moto","la gare"],a:1,p:"Intrus : "},
+ {m:"Pour voir un médecin, on va…",o:["au stade","à l'hôpital","à la plage"],a:1},
+ {m:"Pour acheter des vêtements, on va…",o:["aux magasins","à l'arrêt d'autocar","aux toilettes"],a:0},
+ {m:"Pour prendre le train, on va…",o:["à l'aéroport","au port","à la gare"],a:2},
+ {m:"Pour voir les monuments, on va…",o:["aux pyramides","à l'hôtel","au restaurant"],a:0},
+ {m:"Pour regarder un match de football, on va…",o:["au stade","au cinéma","à la piscine"],a:0}]},
+{t:"III. Grammaire (Module 1)",c:"Choisis la bonne réponse. (1 point par question)",
+ q:[
+ {m:"Ma sœur joue … piano.",o:["au","du","de la"],a:1},
+ {m:"Nous jouons … échecs.",o:["aux","des","du"],a:0},
+ {m:"Il joue … guitare.",o:["à la","de la","de l'"],a:1},
+ {m:"Je joue … basket-ball.",o:["au","du","aux"],a:0},
+ {m:"Elles jouent … orgue.",o:["à l'","de l'","de la"],a:1},
+ {m:"Je n'ai pas … voiture.",o:["une","de","des"],a:1},
+ {m:"Il ne joue pas … guitare.",o:["de la","la","de"],a:0,note:"jouer de + instrument : de la guitare reste « de la » à la forme négative."},
+ {m:"Nous ne sommes pas … collégiens.",o:["de","des","d'"],a:1},
+ {m:"Il ne fait pas … sport.",o:["du","de","des"],a:1},
+ {m:"Tu ne viens pas à la fête ? – … , je viens.",o:["Oui","Non","Si"],a:2},
+ {m:"Tu aimes le tennis ? – … , j'adore.",o:["Oui","Non","Si"],a:0},
+ {m:"Vous ne jouez pas aux cartes ? – … , nous ne jouons pas.",o:["Oui","Non","Si"],a:1},
+ {m:"… fais-tu le week-end ? – Je fais du sport.",o:["Que","Quand","Où"],a:0},
+ {m:"… est ton sport préféré ?",o:["Quel","Quelle","Quels"],a:0},
+ {m:"… tu vas à la mer ? – Pour nager.",o:["Où","Qui","Pourquoi"],a:2},
+ {m:"… pars-tu en vacances ? – En juillet.",o:["Quand","Où","Qui"],a:0},
+ {m:"… vas-tu au cinéma ? – Avec mon frère.",o:["Chez qui","Avec qui","À qui"],a:1}]},
+{t:"IV. Grammaire (Module 2)",c:"Choisis la bonne réponse. (1 point par question)",
+ q:[
+ {m:"Je vais … stade.",o:["au","à la","aux"],a:0},
+ {m:"Il va … Canada.",o:["en","au","à"],a:1},
+ {m:"Nous allons … Italie.",o:["en","au","aux"],a:0},
+ {m:"Elle va … pharmacie.",o:["à l'","à la","au"],a:1},
+ {m:"Ils vont … magasins.",o:["aux","au","à les"],a:0},
+ {m:"Demain, je … regarder un film.",o:["vais","vas","va"],a:0},
+ {m:"Ils … voyager en France.",o:["va","vont","allons"],a:1},
+ {m:"Il ne … pas sortir ce soir.",o:["vas","va","allez"],a:1},
+ {m:"Je mange … salade.",o:["du","de la","des"],a:1},
+ {m:"Il prend … fromage.",o:["du","de la","de l'"],a:0},
+ {m:"Il boit … eau.",o:["du","de l'","des"],a:1},
+ {m:"Je n'achète pas … pommes.",o:["des","de","du"],a:1},
+ {m:"« Ça te dit d'aller au cinéma ? » C'est pour…",o:["proposer","accepter","refuser"],a:0},
+ {m:"« Avec plaisir ! » C'est pour…",o:["proposer","accepter","refuser"],a:1},
+ {m:"« Désolé, je ne peux pas, je suis occupé. » C'est pour…",o:["proposer","accepter","refuser"],a:2},
+ {m:"Phonétique : dans « Pour aller », on fait l'enchaînement :",o:["Pou-raller","Pour-aller (avec pause)","Pou-ller"],a:0},
+ {m:"Phonétique : dans « Avec elle », on prononce :",o:["Avec-elle (avec pause)","A-ve-kelle","Ave-elle"],a:1}]},
+{t:"V. Conjugaison",c:"Conjugue le verbe entre parenthèses. (1 point par question)",
+ f:[
+ {m:"Qu'est-ce que vous … comme sport ? (faire)",a:["faites"]},
+ {m:"Je … pour Louxor demain. (partir)",a:["pars"]},
+ {m:"Pierre et moi … en ville le week-end. (sortir)",a:["sortons"]},
+ {m:"Tu … venir avec nous ? (pouvoir)",a:["peux"]},
+ {m:"Nous … voyager en France. (vouloir)",a:["voulons"]},
+ {m:"Vous … écouter le professeur. (devoir)",a:["devez"]},
+ {m:"Demain, nous … au football. (aller + jouer)",a:["allons jouer"]}]},
+{t:"VI. Remets les mots en ordre",c:"Écris la phrase correcte. (1 point par phrase)",
+ f:[
+ {m:"la / ? / fête / viens / Tu / à",a:["tu viens a la fete"],long:1},
+ {m:"ne / jamais / Il / joue / au / basket",a:["il ne joue jamais au basket"],long:1},
+ {m:"visiter / Nous / le / allons / demain / musée",a:["nous allons visiter le musee demain","demain nous allons visiter le musee"],long:1}]},
+];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:«»"]/g,"").replace(/\s+/g," ").trim();
+let tot=0,items=[];const app=document.getElementById("app");
+S.forEach((s,si)=>{let h=`<section><h2>${s.t}</h2><div class="cons">${s.c}</div>${s.text?`<div class="text">${s.text}</div>`:""}`;
+ (s.q||[]).forEach((q,qi)=>{if(q.hide)return;const id=`m${si}_${qi}`;items.push({id,type:"m",q});tot++;
+  h+=`<div class="q" id="q_${id}"><b class="n">${items.length}.</b> ${q.m}<div class="opts">${q.o.map((o,oi)=>`<label><input type="radio" name="${id}" value="${oi}" onchange="upd()"><span>${o}</span></label>`).join("")}</div><div class="fb"></div></div>`});
+ (s.f||[]).forEach((q,qi)=>{const id=`f${si}_${qi}`;items.push({id,type:"f",q});tot++;
+  h+=`<div class="q" id="q_${id}"><b class="n">${items.length}.</b> ${q.m}<br><input type="text" id="${id}" class="${q.long?"long":""}" oninput="upd()" autocomplete="off" autocapitalize="off"><div class="fb"></div></div>`});
+ app.insertAdjacentHTML("beforeend",h+"</section>")});
+// production
+const PROD=5;tot+=PROD;
+app.insertAdjacentHTML("beforeend",`<section><h2>VII. Production écrite</h2><div class="cons">Tu invites un(e) ami(e) à ta fête d'anniversaire. Écris un petit message (40 à 50 mots) : dis quand et où est la fête, ce qu'on va faire, comment venir, et demande une réponse. (5 points, auto-évaluation)</div>
+<textarea id="prod" placeholder="Salut …"></textarea>
+<div class="chk" id="chk">${["J'ai salué mon ami(e) et j'ai utilisé « Je t'invite à… »","J'ai donné la date, l'heure et le lieu","J'ai utilisé le futur proche (nous allons…) ou un verbe de loisir","J'ai expliqué comment venir (à vélo, en bus, en métro…)","J'ai demandé une réponse (« Tu viens ? », « Réponds-moi ! »)"].map(x=>`<label><input type="checkbox"> ${x}</label>`).join("")}</div>
+<button class="alt" onclick="document.getElementById('mod').style.display='block'">Voir un modèle</button>
+<div class="model" id="mod"><b>Modèle :</b> Salut Sara ! Je t'invite à ma fête d'anniversaire samedi prochain à 18 heures, chez moi. Nous allons manger du gâteau, écouter de la musique et jouer aux cartes. Tu peux venir en métro jusqu'à la station Maadi. Ça te dit de venir ? Réponds-moi vite ! Bises, Nour</div></section>`);
+document.getElementById("tot").textContent=tot;
+function upd(){let d=0;items.forEach(i=>{if(i.type=="m"){if(document.querySelector(`input[name=${i.id}]:checked`))d++}else if(document.getElementById(i.id).value.trim())d++});
+ document.getElementById("cnt").textContent=d+" / "+items.length;document.querySelector("#prog i").style.width=(100*d/items.length)+"%"}
+upd();
+function correct(){let sc=0;items.forEach(i=>{const box=document.getElementById("q_"+i.id),fb=box.querySelector(".fb");let ok=false;
+ if(i.type=="m"){const c=document.querySelector(`input[name=${i.id}]:checked`);ok=c&&+c.value==i.q.a;
+  box.querySelectorAll("label").forEach((l,k)=>{l.classList.remove("ok","ko");if(k==i.q.a)l.classList.add("ok");else if(l.querySelector("input").checked)l.classList.add("ko")});
+  fb.textContent=ok?"✔ Correct":"✘ Réponse : "+i.q.o[i.q.a]+(i.q.note?" – "+i.q.note:"")}
+ else{const inp=document.getElementById(i.id);ok=i.q.a.includes(norm(inp.value));inp.classList.remove("ok","ko");inp.classList.add(ok?"ok":"ko");
+  fb.textContent=ok?"✔ Correct":"✘ Réponse : "+i.q.a[0].replace(/^./,x=>x.toUpperCase())}
+ fb.className="fb "+(ok?"ok":"ko");if(ok)sc++});
+ sc+=document.querySelectorAll("#chk input:checked").length;
+ document.getElementById("mod").style.display="block";
+ const r=document.getElementById("res");r.style.display="block";
+ document.getElementById("score").textContent=sc+" / "+tot+"  (≈ "+(Math.round(sc*200/tot)/10)+" / 20)";
+ const p=sc/tot;document.getElementById("appr").textContent=p>=.85?"Excellent ! Tu maîtrises les Modules 1 et 2.":p>=.65?"Très bien. Revois les erreurs en rouge.":p>=.5?"Bien, mais il faut réviser les points en rouge.":"Il faut revoir les leçons des Modules 1 et 2 puis refaire l'examen.";
+ r.scrollIntoView({behavior:"smooth"})}
+function again(){location.reload()}
+</script></body></html>
