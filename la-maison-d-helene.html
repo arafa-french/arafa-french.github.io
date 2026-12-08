@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>La Maison d’Hélène - Révision de français, 7ème primaire</title>
+<style>
+:root{
+  --encre:#22303f; --encre2:#5d6e80; --creme:#fbf6ec; --carte:#fffdf8;
+  --bleu:#2f6fb2; --bleu-clair:#e8f1fa; --jaune:#f2b23e; --jaune-clair:#fdf3d9;
+  --vert:#3f9b6a; --vert-clair:#e7f5ec; --rouge:#cf4f4a; --rouge-clair:#fdecea;
+  --bord:#e8dfcd; --bord2:#d6c9ae;
+  --ombre:0 10px 28px rgba(34,48,63,.10), 0 2px 6px rgba(34,48,63,.05);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--encre);
+  background:
+    radial-gradient(circle at 10% 6%, #fff7e2 0%, rgba(255,247,226,0) 46%),
+    radial-gradient(circle at 90% 94%, #e6f0fa 0%, rgba(230,240,250,0) 46%),
+    var(--creme);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.42;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+#app{max-width:880px;margin:0 auto;padding:14px 14px 26px;min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+.ecran{display:none;flex:1;flex-direction:column;gap:14px}
+.ecran.actif{display:flex}
+.carte{background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);padding:18px 16px;border:1px solid rgba(232,223,205,.7)}
+
+/* ---------- ACCUEIL ---------- */
+.accueil{justify-content:center;align-items:center;text-align:center;gap:16px;padding-top:6px}
+.maison{width:min(62vw,240px);height:auto;display:block}
+h1{margin:0;font-size:clamp(26px,7.2vw,40px);line-height:1.1;letter-spacing:-.4px}
+.sous-titre{margin:0;color:var(--encre2);font-size:clamp(14px,3.9vw,17px);font-weight:600;letter-spacing:.2px}
+.regles{display:flex;flex-direction:column;gap:10px;width:100%;max-width:430px;margin-top:2px}
+.regle{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:10px 14px;text-align:left;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.regle .ic{flex:0 0 34px;height:34px;display:grid;place-items:center}
+.regle .ic svg{width:30px;height:30px}
+.regle p{margin:0;font-size:clamp(14px,4vw,16.5px);font-weight:600;color:var(--encre)}
+.regle p span{display:block;font-weight:500;color:var(--encre2);font-size:.88em}
+.bouton{appearance:none;border:0;cursor:pointer;font-weight:800;letter-spacing:.3px;
+  background:var(--bleu);color:#fff;border-radius:18px;padding:0 30px;min-height:60px;
+  font-size:clamp(19px,5.2vw,23px);box-shadow:0 8px 0 #23538a, 0 12px 22px rgba(47,111,178,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.bouton:active{transform:translateY(4px);box-shadow:0 4px 0 #23538a, 0 6px 14px rgba(47,111,178,.28)}
+.bouton.jaune{background:var(--jaune);color:#3a2a06;box-shadow:0 8px 0 #c68a1c, 0 12px 22px rgba(242,178,62,.3)}
+.bouton.jaune:active{box-shadow:0 4px 0 #c68a1c, 0 6px 14px rgba(242,178,62,.3)}
+.bouton.discret{background:#fff;color:var(--bleu);box-shadow:0 4px 0 #d9e3ee;font-size:clamp(15px,4vw,17px);min-height:52px;padding:0 22px;font-weight:800}
+.bouton.discret:disabled{opacity:.4;box-shadow:none;cursor:default}
+.bouton:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.signature{color:#9a8b74;font-size:12.5px;font-weight:600;letter-spacing:.4px;margin:2px 0 0}
+.son-ligne{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.son-btn{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;color:var(--encre2);
+  border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700}
+.son-btn[aria-pressed="true"]{border-color:var(--bleu);color:var(--bleu);background:var(--bleu-clair)}
+
+/* ---------- HUD ---------- */
+.hud{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:7px}
+.hud>*{justify-self:start}
+.hud .son-btn{justify-self:end}
+.jauge{display:flex;flex-direction:column;gap:1px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:14px;padding:5px 10px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.hud .son-btn{font-size:12px;padding:0 11px;min-height:40px;font-weight:700}
+.jauge .lab{font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#9a8b74}
+.jauge .val{font-size:clamp(16px,4.4vw,20px);font-weight:800;line-height:1.1}
+.jauge.serie .val{color:#b8791b}
+.jauge.serie.chaud .val{color:var(--rouge)}
+.vies{display:flex;gap:2px;align-items:center;min-height:22px}
+.vies svg{width:17px;height:17px}
+.vies .perdue{opacity:.22}
+
+/* ---------- CHEMIN ---------- */
+.chemin{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:2px;padding:2px 0 0}
+.chemin::before{content:"";position:absolute;top:21px;left:11%;right:11%;height:3px;border-radius:2px;background:#e6dcc8}
+.noeud{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.rond{width:42px;height:42px;border-radius:50%;background:#efe7d6;display:grid;place-items:center;border:3px solid #efe7d6;transition:.25s}
+.rond svg{width:24px;height:24px;opacity:.55;transition:.25s}
+.noeud.actif .rond{background:#fff;border-color:var(--bleu);box-shadow:0 0 0 5px rgba(47,111,178,.13)}
+.noeud.actif .rond svg{opacity:1}
+.noeud.fini .rond{background:var(--vert);border-color:var(--vert)}
+.noeud.fini .rond svg{opacity:1}
+.noeud .nom{font-size:10.5px;font-weight:700;color:#a2947c;text-align:center;line-height:1.15;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.noeud.actif .nom{color:var(--bleu)}
+.noeud.fini .nom{color:var(--vert)}
+.etoile-noeud{position:absolute;top:-3px;right:calc(50% - 26px);width:17px;height:17px;display:none}
+.noeud.fini .etoile-noeud{display:block;animation:pop .35s ease}
+
+/* ---------- QUESTION ---------- */
+.entete-q{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.etape-tag{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#a2947c}
+.q-num{color:var(--bleu)}
+.chrono-wrap{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.chrono{flex:1;height:7px;border-radius:4px;background:#efe7d6;overflow:hidden}
+.chrono .barre{height:100%;width:100%;border-radius:4px;background:var(--vert);transition:width .25s linear, background .4s}
+.chrono .barre.moyen{background:var(--jaune)}
+.chrono .barre.bas{background:var(--rouge)}
+.chrono-num{font-size:12.5px;font-weight:800;color:var(--encre2);font-variant-numeric:tabular-nums}
+.lecture{position:relative;background:var(--jaune-clair);border-left:4px solid var(--jaune);
+  border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.lecture .titre-txt{display:block;font-size:10.5px;font-weight:800;letter-spacing:.9px;
+  text-transform:uppercase;color:#a2947c;margin-bottom:5px}
+.lecture-corps{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,4vw,17.5px);line-height:1.52;
+  color:#3b3222;max-height:34vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:3px}
+.lecture::after{content:"";position:absolute;left:4px;right:0;bottom:0;height:24px;pointer-events:none;
+  background:linear-gradient(rgba(253,243,217,0),var(--jaune-clair));border-radius:0 0 12px 12px}
+.consigne{margin:0;font-size:clamp(18px,4.9vw,24px);line-height:1.3;font-weight:750;letter-spacing:-.2px}
+.consigne b{color:var(--bleu);text-decoration:underline;text-decoration-color:rgba(47,111,178,.35);text-underline-offset:3px}
+.aide{margin:6px 0 0;color:var(--encre2);font-size:clamp(14px,3.8vw,16px);font-weight:600}
+.zone-image{display:grid;place-items:center;padding:10px 0 2px}
+.zone-image .art{width:min(46vw,168px);height:min(46vw,168px)}
+
+.options{display:grid;gap:10px;margin-top:16px;grid-template-columns:1fr}
+.options.img-opt{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+  min-height:60px;padding:11px 16px;border-radius:16px;border:2px solid var(--bord);
+  background:#fff;font-size:clamp(16.5px,4.5vw,20px);font-weight:700;color:var(--encre);cursor:pointer;
+  transition:border-color .15s, background .15s, transform .1s}
+.opt:hover:not(:disabled){border-color:var(--bord2);background:#fffdf4}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt .num{flex:0 0 26px;height:26px;border-radius:8px;background:#f1e9d8;color:#8d7f66;
+  font-size:13px;font-weight:800;display:grid;place-items:center}
+.opt .txt{flex:1;min-width:0}
+.opt.img{flex-direction:column;gap:4px;padding:9px 6px;min-height:0;justify-content:center}
+.opt.img .art{width:100%;max-width:none;aspect-ratio:1/1}
+.opt.img .txt{font-size:clamp(15px,4vw,18px);text-align:center}
+.opt.juste{border-color:var(--vert);background:var(--vert-clair)}
+.opt.juste .num{background:var(--vert);color:#fff}
+.opt.faux{border-color:var(--rouge);background:var(--rouge-clair)}
+.opt.faux .num{background:var(--rouge);color:#fff}
+.opt:disabled{cursor:default}
+.opt.estompe{opacity:.45}
+
+/* ordre */
+.ligne-reponse{min-height:66px;border:2px dashed var(--bord2);border-radius:16px;background:#fffdf4;
+  padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ligne-reponse.vide{background:repeating-linear-gradient(45deg,#fffdf4,#fffdf4 10px,#faf5e9 10px,#faf5e9 20px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;border:2px solid var(--bord);background:#fff;border-radius:12px;min-height:50px;
+  padding:6px 16px;font-size:clamp(16px,4.4vw,19px);font-weight:700;color:var(--encre);cursor:pointer;transition:.12s}
+.chip:active{transform:scale(.96)}
+.chip.pose{background:var(--bleu-clair);border-color:var(--bleu);color:#1f4c7d}
+.chip.actif{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.chip:disabled{opacity:.35}
+
+/* associe */
+.assoc-liste{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.assoc-ligne{appearance:none;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  border:2px solid var(--bord);background:#fff;border-radius:14px;padding:8px 11px;
+  font-size:clamp(14.5px,4vw,17px);font-weight:700;color:var(--encre);cursor:pointer;text-align:left;
+  transition:border-color .15s, background .15s}
+.assoc-txt{line-height:1.25}
+.assoc-slot{border:2px dashed var(--bord2);border-radius:10px;background:#fffdf4;padding:5px 9px;
+  font-size:clamp(13px,3.6vw,15.5px);font-weight:800;color:#a2947c;text-align:center;line-height:1.25}
+.assoc-slot.plein{border-style:solid;border-color:var(--bleu);background:var(--bleu-clair);color:#1f4c7d}
+.assoc-ligne.actif{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(47,111,178,.13)}
+.assoc-ligne.ok{border-color:var(--vert);background:var(--vert-clair)}
+.assoc-ligne.ok .assoc-slot{border-style:solid;border-color:var(--vert);background:#fff;color:#2c7a52}
+.assoc-ligne.ko{border-color:var(--rouge);background:var(--rouge-clair)}
+.assoc-ligne.ko .assoc-slot{border-style:solid;border-color:var(--rouge);background:#fff;color:#a83834}
+.assoc-pool{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.assoc-pool .chip{width:100%;padding:8px 8px;min-height:52px;line-height:1.2;text-align:center;
+  font-size:clamp(14px,3.9vw,17.5px)}
+.assoc-pool .chip:last-child:nth-child(odd){grid-column:1 / -1}
+
+/* retour */
+.retour{margin-top:16px;border-radius:16px;padding:14px;display:none;animation:monte .25s ease}
+.retour.voir{display:block}
+.retour.ok{background:var(--vert-clair);border:2px solid #b8dfc8}
+.retour.ko{background:var(--rouge-clair);border:2px solid #f0c3c0}
+.retour .titre-r{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:800;font-size:clamp(17px,4.6vw,20px);margin-bottom:6px}
+.retour .titre-r span{white-space:nowrap}
+.retour.ok .titre-r{color:#2c7a52}
+.retour.ko .titre-r{color:#a83834}
+.retour .titre-r svg{width:24px;height:24px;flex:0 0 24px}
+.retour p{margin:0;font-size:clamp(15px,4.1vw,17.5px);line-height:1.45}
+.retour p+p{margin-top:6px}
+.retour .reponse{font-weight:800}
+.retour .gagne{margin-left:auto;font-weight:800;color:#2c7a52;font-size:15px;white-space:nowrap}
+.pied-q{display:flex;justify-content:flex-end;margin-top:14px}
+.pied-q .bouton{min-height:54px;font-size:clamp(17px,4.6vw,20px);padding:0 26px}
+
+/* transition d'etape */
+.transition{text-align:center;gap:12px;display:flex;flex-direction:column;align-items:center;padding:26px 18px}
+.transition .art{width:min(34vw,120px);height:min(34vw,120px)}
+.transition h2{margin:0;font-size:clamp(22px,6vw,30px)}
+.transition p{margin:0;color:var(--encre2);font-weight:600;font-size:clamp(14.5px,4vw,17px);max-width:34ch}
+.transition .compte{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#a2947c}
+
+/* ---------- FIN ---------- */
+.fin{align-items:center;text-align:center;gap:14px}
+.medaille{width:min(40vw,150px);height:min(40vw,150px)}
+.badge-nom{font-size:clamp(22px,6.4vw,31px);font-weight:800;margin:0;letter-spacing:-.3px}
+.badge-sub{color:var(--encre2);font-weight:700;margin:0;font-size:clamp(14px,3.9vw,16.5px)}
+.etoiles{display:flex;gap:8px;justify-content:center}
+.etoiles svg{width:clamp(30px,9vw,42px);height:clamp(30px,9vw,42px)}
+.etoiles .vide{opacity:.22}
+.grille-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin-top:2px}
+.stat{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:9px 8px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.stat .lab{display:block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#a2947c}
+.stat .val{font-size:clamp(19px,5.4vw,24px);font-weight:800}
+.revoir{width:100%;max-width:520px;text-align:left}
+.revoir summary{cursor:pointer;font-weight:800;font-size:clamp(14.5px,4vw,16.5px);color:var(--bleu);padding:6px 2px}
+.revoir ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.revoir li{background:#fffdf4;border:1px solid var(--bord);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.4}
+.revoir li b{color:#2c7a52}
+.revoir li .q-err{color:var(--encre2);font-weight:600}
+
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes secoue{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-3px)}}
+.secoue{animation:secoue .4s ease}
+.pulse{animation:pop .3s ease}
+@media(max-width:400px){
+  .jauge{padding:3px 6px;border-radius:12px}
+  .jauge .lab{font-size:9px;letter-spacing:.4px}
+  .hud .son-btn{font-size:10px;padding:0 7px;min-height:34px}
+  .hud{gap:5px}
+  .vies{gap:1px}
+  .vies svg{width:13px;height:13px}
+  .noeud .nom{font-size:10px}
+  .stat .lab{font-size:9px;letter-spacing:.4px}
+  .rond{width:38px;height:38px;border-width:3px}
+  .rond svg{width:21px;height:21px}
+  .chemin::before{top:19px}
+}
+@media(min-width:600px){
+  .options{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .options.img-opt{grid-template-columns:repeat(3,1fr)}
+  .carte{padding:22px 24px}
+  #app{padding:18px 18px 30px}
+  .noeud .nom{font-size:12px}
+}
+@media(max-height:740px){
+  #app{padding-top:8px;padding-bottom:14px}
+  .accueil{gap:10px}
+  .maison{width:min(40vw,140px)}
+  h1{font-size:clamp(23px,6.4vw,33px)}
+  .regle{padding:7px 12px;gap:10px}
+  .regle p{font-size:13.5px}
+  .regle p span{font-size:11.8px}
+  .regle .ic{flex:0 0 28px;height:28px}
+  .regle .ic svg{width:26px;height:26px}
+  .bouton{min-height:54px}
+  .signature{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ ACCUEIL ============ -->
+  <section id="ecran-accueil" class="ecran accueil actif" aria-labelledby="titre-jeu">
+    <svg class="maison" viewBox="0 0 220 176" aria-hidden="true">
+      <path d="M110 16 206 92h-22v64H36V92H14z" fill="#fffdf8" stroke="#e8dfcd" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M110 30 190 94h-15v56H45V94H30z" fill="#f4ead6"/>
+      <rect x="56" y="100" width="30" height="25" rx="3" fill="#8ec5f0" stroke="#5d9ad9" stroke-width="3"/>
+      <rect x="134" y="100" width="30" height="25" rx="3" fill="#8ec5f0" stroke="#5d9ad9" stroke-width="3"/>
+      <rect x="96" y="104" width="28" height="52" rx="3" fill="#c98a4b" stroke="#a06a33" stroke-width="3"/>
+      <circle cx="118" cy="132" r="2.6" fill="#6b4a22"/>
+      <path d="M8 158h204" stroke="#9cc294" stroke-width="7" stroke-linecap="round"/>
+      <g stroke="#6f9e68" stroke-width="3" stroke-linecap="round">
+        <path d="M28 156v-13M46 156v-17M186 156v-15M202 156v-11"/>
+      </g>
+      <g fill="#d95b52" stroke="#b8443c" stroke-width="2">
+        <circle cx="28" cy="138" r="6"/><circle cx="46" cy="133" r="6"/><circle cx="186" cy="136" r="6"/><circle cx="202" cy="141" r="5"/>
+      </g>
+      <circle cx="110" cy="66" r="10" fill="#f2b23e"/>
+      <path d="M110 60v7l5 3" stroke="#8a5a08" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h1 id="titre-jeu">La Maison d’Hélène</h1>
+    <p class="sous-titre">Révision de français &middot; 7ème primaire</p>
+
+    <div class="regles">
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#e8f1fa" stroke="#2f6fb2" stroke-width="5"/><path d="M50 30v22l15 9" stroke="#2f6fb2" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>
+        <p>5 étapes, 5 questions par étape<span>Chaque question a son chronomètre. Lis bien !</span></p>
+      </div>
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C24 66 16 50 22 36c6-13 24-14 28-2 4-12 22-11 28 2 6 14-2 30-28 48z" fill="#f2a2b0" stroke="#cf4f4a" stroke-width="4"/></svg></div>
+        <p>Tu as 6 vies<span>Une erreur enlève une vie. La bonne réponse est toujours expliquée.</span></p>
+      </div>
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26L13 39l26-3z" fill="#f2b23e" stroke="#c68a1c" stroke-width="4" stroke-linejoin="round"/></svg></div>
+        <p>Gagne des points et des étoiles<span>Réponds vite et enchaîne les bonnes réponses.</span></p>
+      </div>
+    </div>
+
+    <button class="bouton" id="btn-jouer">Commencer</button>
+
+    <div class="son-ligne">
+      <button class="son-btn" id="btn-son-accueil" aria-pressed="false">Son : non</button>
+    </div>
+    <p class="signature">Mohamed Arafa &middot; Professeur de français</p>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="ecran-jeu" class="ecran" aria-live="polite">
+    <header class="hud">
+      <div class="jauge"><span class="lab">Points</span><span class="val" id="hud-score">0</span></div>
+      <div class="jauge serie" id="jauge-serie"><span class="lab">Série</span><span class="val" id="hud-serie">0</span></div>
+      <div class="jauge"><span class="lab">Vies</span><div class="vies" id="hud-vies"></div></div>
+      <button class="son-btn" id="btn-son-jeu" aria-pressed="false">Son : non</button>
+    </header>
+
+    <nav class="chemin" id="chemin" aria-label="Progression"></nav>
+
+    <div id="zone-question"></div>
+  </section>
+
+  <!-- ============ FIN ============ -->
+  <section id="ecran-fin" class="ecran fin"></section>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   La Maison d'Hélène - révision de français, 7ème primaire
+   Fichier unique, sans réseau, sans dépendance externe.
+   Contenu tiré de la Révision Générale du 1er semestre
+   (École Prime Internationale, Département Français).
+   ============================================================ */
+
+/* ---------- DESSINS (SVG en ligne) ---------- */
+var ART = {
+  maison:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="34" ry="4" fill="rgba(20,30,45,.08)"/><path d="M50 18 90 52h-10v32H20V52H10z" fill="#fffdf8" stroke="#e8dfcd" stroke-width="3" stroke-linejoin="round"/><path d="M50 28 78 52h-6v26H28V52h-6z" fill="#f4ead6"/><rect x="30" y="58" width="12" height="11" rx="2" fill="#8ec5f0" stroke="#5d9ad9" stroke-width="2"/><rect x="58" y="58" width="12" height="11" rx="2" fill="#8ec5f0" stroke="#5d9ad9" stroke-width="2"/><rect x="44" y="60" width="12" height="24" rx="2" fill="#c98a4b" stroke="#a06a33" stroke-width="2"/><circle cx="52" cy="72" r="1.6" fill="#6b4a22"/></svg>',
+  immeuble:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="30" ry="3.5" fill="rgba(20,30,45,.08)"/><rect x="24" y="12" width="52" height="76" rx="4" fill="#cfd8e3"/><rect x="24" y="12" width="52" height="8" rx="3" fill="#aab6c4"/><g fill="#8ec5f0" stroke="#5d9ad9" stroke-width="2"><rect x="31" y="26" width="13" height="11" rx="2"/><rect x="56" y="26" width="13" height="11" rx="2"/><rect x="31" y="43" width="13" height="11" rx="2"/><rect x="56" y="43" width="13" height="11" rx="2"/><rect x="31" y="60" width="13" height="11" rx="2"/><rect x="56" y="60" width="13" height="11" rx="2"/></g><rect x="44" y="76" width="12" height="12" rx="2" fill="#c98a4b"/></svg>',
+  chalet:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="32" ry="3.5" fill="rgba(20,30,45,.08)"/><path d="M50 16 92 50H8z" fill="#8a5a28"/><path d="M50 25 80 50H20z" fill="#a06a33"/><rect x="22" y="50" width="56" height="38" rx="3" fill="#d8a86a"/><g stroke="#b5793a" stroke-width="2"><path d="M22 60h56M22 70h56M22 80h56"/></g><rect x="42" y="60" width="16" height="28" rx="2" fill="#8a5a28"/><rect x="27" y="55" width="11" height="10" rx="2" fill="#8ec5f0"/><rect x="62" y="55" width="11" height="10" rx="2" fill="#8ec5f0"/></svg>',
+  ferme:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="32" ry="3.5" fill="rgba(20,30,45,.08)"/><path d="M50 14 92 44v6H8v-6z" fill="#b8443c"/><rect x="14" y="44" width="72" height="44" rx="3" fill="#d95b52"/><rect x="34" y="58" width="32" height="30" rx="2" fill="#fdfaf3"/><path d="M34 58l32 30M66 58L34 88" stroke="#c9bda4" stroke-width="3"/><rect x="44" y="28" width="12" height="9" rx="2" fill="#fdfaf3"/></svg>',
+  chateau:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="91" rx="34" ry="3.5" fill="rgba(20,30,45,.08)"/><rect x="26" y="40" width="48" height="48" rx="2" fill="#e2d6bd"/><rect x="12" y="30" width="18" height="58" rx="2" fill="#d6c8ab"/><rect x="70" y="30" width="18" height="58" rx="2" fill="#d6c8ab"/><path d="M12 30l9-15 9 15zM70 30l9-15 9 15z" fill="#b8791b"/><g fill="#8ec5f0" stroke="#5d9ad9" stroke-width="2"><rect x="34" y="50" width="10" height="12" rx="2"/><rect x="56" y="50" width="10" height="12" rx="2"/><rect x="16" y="42" width="10" height="12" rx="2"/><rect x="74" y="42" width="10" height="12" rx="2"/></g><path d="M44 88V70a6 6 0 0 1 12 0v18z" fill="#8a5a28"/></svg>',
+  salon:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="34" ry="3.5" fill="rgba(20,30,45,.08)"/><rect x="40" y="16" width="26" height="18" rx="3" fill="#3d4653"/><rect x="43" y="19" width="20" height="12" rx="2" fill="#7fc3ea"/><rect x="14" y="46" width="14" height="34" rx="6" fill="#3f7fc4"/><rect x="72" y="46" width="14" height="34" rx="6" fill="#3f7fc4"/><rect x="18" y="58" width="64" height="20" rx="7" fill="#5d9ad9"/><rect x="24" y="40" width="24" height="18" rx="6" fill="#7fb3e0"/><rect x="52" y="40" width="24" height="18" rx="6" fill="#7fb3e0"/></svg>',
+  chambre:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="32" ry="3.5" fill="rgba(20,30,45,.08)"/><rect x="14" y="28" width="10" height="58" rx="5" fill="#b5793a"/><rect x="76" y="48" width="10" height="38" rx="5" fill="#b5793a"/><rect x="18" y="58" width="64" height="12" rx="6" fill="#fdfaf3"/><rect x="22" y="46" width="22" height="12" rx="6" fill="#cfe4f7"/><path d="M42 52h40v18H42z" fill="#5d9ad9"/><path d="M42 52h40v4H42z" fill="#7fb3e0"/></svg>',
+  cuisine:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="30" ry="3.5" fill="rgba(20,30,45,.08)"/><rect x="14" y="66" width="72" height="14" rx="4" fill="#4a5568"/><rect x="14" y="66" width="72" height="4" rx="2" fill="#6b7683"/><path d="M30 42h40v16a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#cfd8e3"/><rect x="24" y="37" width="52" height="7" rx="3.5" fill="#b9c2cc"/><path d="M20 40h4M76 40h4" stroke="#b9c2cc" stroke-width="5" stroke-linecap="round"/><path d="M42 30c0-5 6-5 6-10M56 30c0-5 6-5 6-10" stroke="#e2d8c3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  etoile:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26L13 39l26-3z" fill="#f2b23e" stroke="#c68a1c" stroke-width="3" stroke-linejoin="round"/></svg>',
+  ciseaux:'<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#9aa5b1" stroke-width="7" stroke-linecap="round"><path d="M44 36 70 66"/><path d="M44 64 70 34"/></g><circle cx="36" cy="26" r="11" fill="none" stroke="#f5c451" stroke-width="6"/><circle cx="36" cy="74" r="11" fill="none" stroke="#f5c451" stroke-width="6"/><circle cx="68" cy="50" r="3.5" fill="#8b97a3"/></svg>',
+  tele:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="22" width="80" height="48" rx="5" fill="#3d4653"/><rect x="15" y="27" width="70" height="38" rx="3" fill="#7fc3ea"/><rect x="44" y="70" width="12" height="7" fill="#3d4653"/><rect x="30" y="77" width="40" height="6" rx="3" fill="#3d4653"/></svg>'
+};
+function art(nom, cls){ return '<div class="art ' + (cls || '') + '">' + (ART[nom] || '') + '</div>'; }
+
+/* ---------- TEXTES DE LECTURE (extraits du document) ---------- */
+var T_HELENE = "Ma maison est jolie, grande, blanche avec des fleurs rouges. Dans ma maison, il y a beaucoup de pièces. Au rez-de-chaussée, il y a un salon avec une table et quatre chaises pour accueillir mes amis et un piano, une salle à manger, une salle de bain et une cuisine, ma pièce préférée, où je cuisine des gâteaux. J’ai aussi un garage pour ma voiture et pour mon vélo. Au premier étage, il y a trois chambres et une salle de séjour, où mon chat aime rester sur le canapé devant la télévision, la chambre de mes parents et ma chambre, avec vue sur mon jardin. Elle se situe derrière la salle de séjour. Dans ma chambre, il y a un bureau, un lit, une table de nuit, une armoire et une chaise. Le bureau est grand : sur le bureau, il y a des ciseaux, des crayons, des stylos, une règle et une gomme. Les murs sont jaunes ; sur les murs, il y a beaucoup de photos de ma famille. À gauche, c’est ma salle de bain. J’aime ma maison !";
+var T_SELINE = "Ma famille et moi, nous habitons dans une maison en banlieue. La maison a deux étages. Il y a l’entrée, le salon, la salle de séjour, la cuisine et la salle à manger. Il y a trois chambres : la chambre de mes parents, la chambre de mon frère et ma chambre. Il y a aussi la salle de bains et les deux toilettes. Nous avons une cave et un grenier. Nous n’avons pas de garage.";
+
+var VF = ["Vrai", "Faux"];
+
+/* ---------- ÉTAPES ---------- */
+var ETAPES = [
+  { n:1, nom:"Devant la maison", court:"Maison",   picto:"maison",  couleur:"#2f6fb2" },
+  { n:2, nom:"Le salon",         court:"Salon",    picto:"salon",   couleur:"#3f9b6a" },
+  { n:3, nom:"Les chambres",     court:"Chambre",  picto:"chambre", couleur:"#8a6fb0" },
+  { n:4, nom:"La cuisine",       court:"Cuisine",   picto:"cuisine", couleur:"#c2543f" },
+  { n:5, nom:"Le grand défi",    court:"Défi",      picto:"etoile",  couleur:"#b8791b" }
+];
+
+/* ---------- BANQUE DE QUESTIONS ---------- */
+var BANQUE = {};
+
+/* ===== ÉTAPE 1 : devant la maison ===== */
+BANQUE[1] = [
+  { t:"Lecture", texte:T_HELENE, q:"Hélène a une maison :", o:["Grande","Jaune","Mauvaise"], r:"Grande",
+    e:"Le texte dit : « Ma maison est jolie, grande, blanche avec des fleurs rouges. »" },
+  { t:"Lecture", texte:T_HELENE, q:"Ma maison est blanche avec des fleurs ...", o:["Rouges","Jaunes","Bleues"], r:"Rouges",
+    e:"Le texte dit : « blanche avec des fleurs rouges »." },
+  { t:"Le logement", q:"Dans la ville, il y a des appartements dans les ...", o:["Immeubles","Chalets","Fermes"], r:"Immeubles",
+    e:"Dans la ville, les appartements se trouvent dans les immeubles : ce sont de grands bâtiments à plusieurs étages." },
+  { t:"Le logement", q:"Versailles est le ... le plus célèbre en France.", o:["Château","Chalet","Grenier"], r:"Château",
+    e:"Versailles est le château le plus célèbre de France." },
+  { t:"Le logement", q:"En Hurghada, ma tante habite dans un ... sur la plage.", o:["Chalet","Immeuble","Cave"], r:"Chalet",
+    e:"Un chalet est une petite maison, souvent en bois, près de la mer ou à la montagne." },
+  { t:"Le logement", q:"Dans la campagne française, il y a beaucoup de vieux ...", o:["Châteaux","Appartements","Garages"], r:"Châteaux",
+    e:"Dans la campagne française, il y a beaucoup de vieux châteaux." },
+  { t:"Le logement", q:"J’habite dans une petite ... londonienne.", o:["Banlieue","Ferme","Cuisine"], r:"Banlieue",
+    e:"La banlieue, c’est la partie d’une ville autour du centre. On dit « une » banlieue." },
+  { t:"Le logement", q:"En Mansoura, mes grands-parents habitent dans une ancienne ...", o:["Ferme","Banlieue","Cave"], r:"Ferme",
+    e:"Une ferme est une maison de la campagne, avec la terre pour les animaux et les cultures." },
+  { t:"Le logement", q:"Mon ami habite dans un grand ... à Paris.", o:["Appartement","Château","Grenier"], r:"Appartement",
+    e:"Un appartement se trouve dans un immeuble, en ville. On dit « un » appartement." },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Hélène a un vélo.", o:VF, r:"Vrai",
+    e:"Vrai : le texte dit « J’ai aussi un garage pour ma voiture et pour mon vélo. »" },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"La maison d’Hélène est jolie.", o:VF, r:"Vrai",
+    e:"Vrai : le texte commence par « Ma maison est jolie, grande, blanche avec des fleurs rouges. »" }
+];
+
+/* ===== ÉTAPE 2 : le salon (la maison d'Hélène) ===== */
+BANQUE[2] = [
+  { t:"Lecture", texte:T_HELENE, q:"Hélène met la voiture ...", o:["Au garage","Dans la salle de séjour","Au bureau"], r:"Au garage",
+    e:"Le texte dit : « J’ai aussi un garage pour ma voiture et pour mon vélo. »" },
+  { t:"Lecture", texte:T_HELENE, q:"Hélène invite ses amis dans ...", o:["Le salon","La cuisine","Sa chambre"], r:"Le salon",
+    e:"Le texte dit : « un salon avec une table et quatre chaises pour accueillir mes amis »." },
+  { t:"Lecture", texte:T_HELENE, q:"Hélène cuisine ...", o:["Des gâteaux","Des photos","Des murs"], r:"Des gâteaux",
+    e:"Le texte dit : « une cuisine, ma pièce préférée, où je cuisine des gâteaux »." },
+  { t:"Lecture", texte:T_HELENE, q:"La chambre d’Hélène est de couleur ...", o:["Jaune","Rouge","Blanche avec des fleurs rouges"], r:"Jaune",
+    e:"Le texte dit : « Les murs sont jaunes. » La maison est blanche avec des fleurs rouges, mais les murs de la chambre sont jaunes." },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Il n’y a pas de garage chez Hélène.", o:VF, r:"Faux",
+    e:"Faux : Hélène a un garage pour sa voiture et pour son vélo." },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Hélène déteste sa maison.", o:VF, r:"Faux",
+    e:"Faux : elle termine son texte par « J’aime ma maison ! »" },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Au premier étage, il y a quatre chambres.", o:VF, r:"Faux",
+    e:"Faux : le texte dit « Au premier étage, il y a trois chambres »." },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Hélène a un animal à la maison.", o:VF, r:"Vrai",
+    e:"Vrai : son chat aime rester sur le canapé devant la télévision." },
+  { t:"Vrai ou faux", type:"vf", texte:T_HELENE, q:"Dans la chambre d’Hélène, les murs sont couverts de photos de sa famille.", o:VF, r:"Vrai",
+    e:"Vrai : le texte dit « sur les murs, il y a beaucoup de photos de ma famille »." },
+  { t:"Qu’est-ce que c’est ?", type:"image", art:"ciseaux", q:"Sur le bureau d’Hélène, il y a ...", o:["Des ciseaux","Un piano","Une télévision"], r:"Des ciseaux",
+    e:"Le texte dit : « sur le bureau, il y a des ciseaux, des crayons, des stylos, une règle et une gomme »." },
+  { t:"Dégage du texte", type:"associe", q:"Dans le texte d’Hélène, associe chaque mot à sa classe.",
+    p:[["blanche","Adjectif"],["la","Article défini"],["je cuisine","Verbe du premier groupe"]],
+    e:"« blanche » est un adjectif, « la » est un article défini et « je cuisine » est un verbe du premier groupe." },
+  { t:"Associe", type:"associe", q:"Associe chaque pièce à ce qu’on y fait chez Hélène.",
+    p:[["Le salon","Pour recevoir mes amis"],["La cuisine","Pour cuisiner des gâteaux"],["Le garage","Pour ma voiture et mon vélo"]],
+    e:"Hélène reçoit ses amis dans le salon, elle cuisine des gâteaux dans la cuisine et elle range sa voiture et son vélo dans le garage." }
+];
+
+/* ===== ÉTAPE 3 : les chambres (la maison de Séline) ===== */
+BANQUE[3] = [
+  { t:"Lecture", texte:T_SELINE, q:"Où habite Séline ?", o:["Dans une maison en banlieue","Dans un appartement à Paris","Dans un chalet sur la plage"], r:"Dans une maison en banlieue",
+    e:"Le texte dit : « Ma famille et moi, nous habitons dans une maison en banlieue. »" },
+  { t:"Lecture", texte:T_SELINE, q:"Combien de chambres y a-t-il chez Séline ?", o:["Trois","Deux","Quatre"], r:"Trois",
+    e:"Le texte dit : « Il y a trois chambres : la chambre de mes parents, la chambre de mon frère et ma chambre. »" },
+  { t:"Lecture", texte:T_SELINE, q:"Combien de toilettes y a-t-il chez Séline ?", o:["Deux","Une","Trois"], r:"Deux",
+    e:"Le texte dit : « Il y a aussi la salle de bains et les deux toilettes. »" },
+  { t:"Lecture", texte:T_SELINE, q:"Combien d’étages a la maison de Séline ?", o:["Deux","Trois","Un"], r:"Deux",
+    e:"Le texte dit : « La maison a deux étages. »" },
+  { t:"Vrai ou faux", type:"vf", texte:T_SELINE, q:"Séline a un garage.", o:VF, r:"Faux",
+    e:"Faux : le texte dit « Nous n’avons pas de garage. »" },
+  { t:"Vrai ou faux", type:"vf", texte:T_SELINE, q:"La maison de Séline a une cave et un grenier.", o:VF, r:"Vrai",
+    e:"Vrai : le texte dit « Nous avons une cave et un grenier. »" },
+  { t:"Vrai ou faux", type:"vf", texte:T_SELINE, q:"La maison de Séline se trouve au centre-ville.", o:VF, r:"Faux",
+    e:"Faux : la maison est en banlieue, autour du centre-ville." },
+  { t:"Remets la phrase en ordre", type:"ordre", q:"Touche les mots dans l’ordre du texte.",
+    mots:["Nous","avons","une","cave","et","un","grenier"], r:"Nous avons une cave et un grenier.",
+    e:"La phrase du texte est : « Nous avons une cave et un grenier. »" },
+  { t:"Remets la phrase en ordre", type:"ordre", q:"Touche les mots dans l’ordre du texte.",
+    mots:["La","maison","a","deux","étages"], r:"La maison a deux étages.",
+    e:"La phrase du texte est : « La maison a deux étages. »" },
+  { t:"Dégage du texte", type:"associe", q:"Dans le texte de Séline, associe chaque mot à sa classe.",
+    p:[["une","Article indéfini"],["la","Article défini"],["nous avons","Verbe avoir"]],
+    e:"« une » est un article indéfini, « la » est un article défini et « nous avons » est le verbe avoir." }
+];
+
+/* ===== ÉTAPE 4 : la cuisine (les pièces, les articles, les prépositions) ===== */
+BANQUE[4] = [
+  { t:"Associe", type:"associe", q:"Associe chaque action à la pièce qui va avec.",
+    p:[["Ma mère prépare le repas","La cuisine"],["Mon père gare sa voiture","Le garage"],["Nous mangeons","La salle à manger"]],
+    e:"On prépare le repas dans la cuisine, on gare la voiture dans le garage et on mange dans la salle à manger." },
+  { t:"Les pièces", q:"Nous regardons la télévision dans la ...", o:["Salle de séjour","Cave","Cuisine"], r:"Salle de séjour",
+    e:"On regarde la télévision dans la salle de séjour, sur le canapé." },
+  { t:"Les pièces", q:"Je me douche dans ...", o:["La salle de bains","Le jardin","La cuisine"], r:"La salle de bains",
+    e:"On se douche dans la salle de bains." },
+  { t:"Les pièces", q:"Mon frère fait ses devoirs dans ...", o:["Le bureau","La cave","La cuisine"], r:"Le bureau",
+    e:"On fait ses devoirs dans le bureau, sur le grand bureau." },
+  { t:"Les pièces", q:"Tu arroses les fleurs ...", o:["Au jardin","Le bureau","La salle à manger"], r:"Au jardin",
+    e:"On arrose les fleurs au jardin." },
+  { t:"Les pièces", q:"Maman range les vieilles affaires dans ...", o:["La cave","Le garage","La cuisine"], r:"La cave",
+    e:"On range les vieilles affaires dans la cave." },
+  { t:"Les pièces", q:"Papa range ses outils dans ...", o:["La cave","La cuisine","La salle de séjour"], r:"La cave",
+    e:"On range les outils dans la cave." },
+  { t:"Les articles", q:"Complète : ___ lampe.", o:["La","Le","Les"], r:"La",
+    e:"« Lampe » est un mot féminin singulier : la lampe." },
+  { t:"Les articles", q:"Complète : ___ banlieue.", o:["Une","Un","Des"], r:"Une",
+    e:"« Banlieue » est un mot féminin singulier : une banlieue." },
+  { t:"Les articles", q:"Complète : ___ châteaux.", o:["Des","Un","Une"], r:"Des",
+    e:"« Châteaux » est au pluriel : des châteaux." },
+  { t:"Les articles", q:"Complète : ___ photos.", o:["Les","La","L’"], r:"Les",
+    e:"« Photos » est au pluriel : les photos." },
+  { t:"Les articles", q:"Complète : ___ autobus.", o:["L’","La","Les"], r:"L’",
+    e:"Devant une voyelle, l’article devient « l’ » : l’autobus." },
+  { t:"Les articles", q:"Complète : ___ tableau.", o:["Le","La","L’"], r:"Le",
+    e:"« Tableau » est un mot masculin singulier : le tableau." },
+  { t:"Les articles", q:"Complète : ___ enfant.", o:["L’","Le","Les"], r:"L’",
+    e:"Devant une voyelle, on écrit « l’ » : l’enfant." },
+  { t:"Les articles", q:"De la fenêtre, je vois ___ parc.", o:["Un","Une","Des"], r:"Un",
+    e:"« Parc » est un mot masculin singulier : un parc." },
+  { t:"Les articles", q:"Complète : ___ chambre.", o:["Une","Un","Des"], r:"Une",
+    e:"« Chambre » est un mot féminin singulier : une chambre." },
+  { t:"Les articles", q:"Complète : ___ ami au jardin.", o:["L’","Le","La"], r:"L’",
+    e:"Devant une voyelle, l’article devient « l’ » : l’ami au jardin." },
+  { t:"Les prépositions", q:"Les élèves sont ___ le tableau.", o:["Devant","Dans","Entre"], r:"Devant",
+    e:"Les élèves sont devant le tableau : ils le regardent." },
+  { t:"Les prépositions", q:"L’ordinateur est ___ la table.", o:["Sur","Dans","Derrière"], r:"Sur",
+    e:"L’ordinateur est posé sur la table." },
+  { t:"Les prépositions", q:"Les vêtements sont ___ l’armoire.", o:["Dans","Sur","Devant"], r:"Dans",
+    e:"On range les vêtements dans l’armoire." },
+  { t:"Les prépositions", q:"L’enfant est ___ sa mère et son père.", o:["Entre","Sur","Devant"], r:"Entre",
+    e:"L’enfant est entre sa mère et son père." },
+  { t:"Les prépositions", q:"Le chien est ___ la porte.", o:["Derrière","Dans","Entre"], r:"Derrière",
+    e:"Le chien est derrière la porte." },
+  { t:"Qu’est-ce que c’est ?", type:"image", art:"tele", q:"Le chat d’Hélène aime rester devant ...", o:["La télévision","La cuisine","Le garage"], r:"La télévision",
+    e:"Le texte dit : « mon chat aime rester sur le canapé devant la télévision »." }
+];
+
+/* ===== ÉTAPE 5 : le grand défi ===== */
+BANQUE[5] = [
+  { t:"Le verbe voir", q:"Complète : Je ___ la lampe.", o:["Vois","Voyons","Voir"], r:"Vois",
+    e:"Avec « je », le verbe voir s’écrit « vois » : je vois la lampe." },
+  { t:"Le verbe voir", q:"Complète : Les élèves ___ le tableau.", o:["Voient","Vois","Voyons"], r:"Voient",
+    e:"Avec « les élèves » (ils), on écrit « voient » : les élèves voient le tableau." },
+  { t:"Le verbe voir", q:"Complète : Nous ___ les fleurs.", o:["Voyons","Voient","Vois"], r:"Voyons",
+    e:"Avec « nous », on écrit « voyons » : nous voyons les fleurs." },
+  { t:"Le verbe voir", q:"Complète : Vous ___ les professeurs.", o:["Voyez","Voient","Vois"], r:"Voyez",
+    e:"Avec « vous », on écrit « voyez » : vous voyez les professeurs." },
+  { t:"Le verbe voir", q:"Complète : Tu ___ le film.", o:["Vois","Voit","Voyons"], r:"Vois",
+    e:"Avec « tu », on écrit « vois » : tu vois le film." },
+  { t:"Le verbe voir", q:"Complète : Il ___ un autobus.", o:["Voit","Vois","Voyons"], r:"Voit",
+    e:"Avec « il », on écrit « voit » : il voit un autobus." },
+  { t:"Le verbe voir", q:"Complète : Elles ___ l’éléphant.", o:["Voient","Vois","Voyons"], r:"Voient",
+    e:"Avec « elles », on écrit « voient » : elles voient l’éléphant." },
+  { t:"Les adjectifs", q:"Complète : Ton jardin est ...", o:["Grand","Grands","Grande"], r:"Grand",
+    e:"« Jardin » est un mot masculin singulier : ton jardin est grand." },
+  { t:"Les adjectifs", q:"Complète : J’ai une ___ table de nuit.", o:["Petite","Petit","Petites"], r:"Petite",
+    e:"« Table » est un mot féminin singulier : une petite table de nuit." },
+  { t:"Les adjectifs", q:"Complète : ___ chambre est confortable.", o:["Ma","Mon","Mes"], r:"Ma",
+    e:"« Chambre » est un mot féminin : ma chambre est confortable." },
+  { t:"Les adjectifs", q:"Complète : Mon ___ amie va à la piscine.", o:["Gentille","Gentil","Gentils"], r:"Gentille",
+    e:"« Amie » est un mot féminin : l’adjectif s’accorde au féminin et prend un e, « gentille ». On écrit « mon amie » parce que le mot commence par une voyelle." },
+  { t:"Les adjectifs", q:"Complète : Ce jardin est ...", o:["Public","Publique","Publics"], r:"Public",
+    e:"« Jardin » est masculin singulier : ce jardin est public." },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : sur le mur.", o:["Où","Combien de"], r:"Où",
+    e:"On demande le lieu avec « où » : « Où se trouve la photo ? »" },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : l’élève.", o:["Qui","Où"], r:"Qui",
+    e:"On demande la personne avec « qui » : « Qui a fait le devoir ? »" },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : dans l’armoire.", o:["Où","Comment"], r:"Où",
+    e:"La réponse indique un lieu : « Où mets-tu les vêtements ? »" },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : il y a quatre chaises.", o:["Combien de","Qui"], r:"Combien de",
+    e:"On demande la quantité avec « combien de » : « Combien de chaises as-tu dans la salle à manger ? »" },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : le grenier.", o:["Quelle","Qui"], r:"Quelle",
+    e:"On demande quelle pièce : « Quelle pièce se trouve en haut de la maison ? »" },
+  { t:"Les mots interrogatifs", q:"Complète la question. Réponse : elle est grande et jolie.", o:["Comment","Qui"], r:"Comment",
+    e:"On demande la description avec « comment » : « Comment est ta chambre ? »" },
+  { t:"Remets la phrase en ordre", type:"ordre", q:"Touche les mots dans l’ordre du texte.",
+    mots:["Ma","maison","est","jolie"], r:"Ma maison est jolie",
+    e:"Le texte commence par : « Ma maison est jolie, grande, blanche avec des fleurs rouges. »" }
+];
+
+var VIES_MAX = 6, PAR_ETAPE = 5;
+
+var G = {
+  score:0, vies:VIES_MAX, serie:0, meilleure:0,
+  questions:[], idx:0, juste:0, pose:0,
+  repondu:false, erreurs:[], son:false,
+  duree:40, reste:40, timerId:null, choix:[], bloque:false, assoc:null
+};
+
+function el(id){ return document.getElementById(id); }
+function melange(t){
+  var a = t.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; }
+  return a;
+}
+function normalise(s){
+  return String(s).toLowerCase().replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
+}
+
+/* ---------- SON ---------- */
+var actx = null;
+function bip(type){
+  if(!G.son) return;
+  try{
+    if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+    if(actx.state === "suspended"){ actx.resume(); }
+    var t = actx.currentTime;
+    var seq = type==="ok" ? [[660,0,.10],[880,.10,.14]]
+            : type==="ko" ? [[240,0,.16],[180,.14,.20]]
+            : [[523,0,.10],[659,.10,.10],[784,.20,.16]];
+    for(var i=0;i<seq.length;i++){
+      var f=seq[i][0], d=seq[i][1], l=seq[i][2];
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t+d);
+      g.gain.exponentialRampToValueAtTime(0.16, t+d+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+d+l);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t+d); o.stop(t+d+l+0.03);
+    }
+  }catch(e){}
+}
+function basculerSon(){
+  G.son = !G.son;
+  var b1 = el("btn-son-accueil"), b2 = el("btn-son-jeu");
+  if(b1){ b1.textContent = "Son : " + (G.son?"oui":"non"); b1.setAttribute("aria-pressed", G.son?"true":"false"); }
+  if(b2){ b2.textContent = "Son : " + (G.son?"oui":"non"); b2.setAttribute("aria-pressed", G.son?"true":"false"); }
+  if(G.son) bip("ok");
+}
+
+/* ---------- ÉCRANS ---------- */
+function montrer(id){
+  var tous = document.querySelectorAll(".ecran");
+  for(var i=0;i<tous.length;i++){ tous[i].classList.remove("actif"); }
+  el(id).classList.add("actif");
+  window.scrollTo(0,0);
+}
+
+/* ---------- HUD ET CHEMIN ---------- */
+function majHud(){
+  el("hud-score").textContent = G.score;
+  el("hud-serie").textContent = G.serie;
+  el("jauge-serie").classList.toggle("chaud", G.serie >= 3);
+  var h = "";
+  for(var i=0;i<VIES_MAX;i++){
+    h += '<svg viewBox="0 0 100 100" class="' + (i < G.vies ? "" : "perdue") + '" aria-hidden="true">' +
+         '<path d="M50 84C24 66 16 50 22 36c6-13 24-14 28-2 4-12 22-11 28 2 6 14-2 30-28 48z" fill="#f2a2b0" stroke="#cf4f4a" stroke-width="7"/></svg>';
+  }
+  el("hud-vies").innerHTML = h;
+  el("hud-vies").setAttribute("aria-label", G.vies + " vies sur " + VIES_MAX);
+}
+function dessineChemin(){
+  var courant = G.questions[G.idx] ? G.questions[G.idx].etape : 6;
+  var h = "";
+  for(var i=0;i<5;i++){
+    var et = ETAPES[i], n = i+1;
+    var cls = n < courant ? "fini" : (n === courant ? "actif" : "");
+    h += '<div class="noeud ' + cls + '">' +
+         '<div class="rond">' + ART[et.picto] + '</div>' +
+         '<svg class="etoile-noeud" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26L13 39l26-3z" fill="#fff" stroke="#2a7a52" stroke-width="7" stroke-linejoin="round"/></svg>' +
+         '<span class="nom">' + et.court + '</span></div>';
+  }
+  el("chemin").innerHTML = h;
+}
+
+/* ---------- CHRONOMÈTRE ---------- */
+function arretChrono(){ if(G.timerId){ clearInterval(G.timerId); G.timerId = null; } }
+function lanceChrono(duree){
+  arretChrono();
+  G.duree = duree; G.reste = duree;
+  var barre = el("barre"), num = el("chrono-num");
+  if(barre){ barre.style.width = "100%"; barre.className = "barre"; }
+  if(num) num.textContent = duree;
+  var debut = Date.now();
+  G.timerId = setInterval(function(){
+    var reste = duree - (Date.now() - debut)/1000;
+    if(reste < 0) reste = 0;
+    G.reste = reste;
+    if(barre){
+      var p = reste/duree;
+      barre.style.width = (100*p) + "%";
+      barre.className = "barre" + (p < 0.25 ? " bas" : (p < 0.55 ? " moyen" : ""));
+    }
+    if(num) num.textContent = Math.ceil(reste);
+    if(reste <= 0){ arretChrono(); tempsEcoule(); }
+  }, 200);
+}
+function dureePour(q){
+  if(q.type === "associe") return 75;
+  if(q.type === "ordre") return 60;
+  if(q.texte) return 60;
+  return 40;
+}
+
+/* ---------- PARTIE ---------- */
+function nouvellePartie(){
+  var liste = [];
+  for(var e=1;e<=5;e++){
+    var tirage = melange(BANQUE[e]).slice(0, PAR_ETAPE);
+    for(var k=0;k<tirage.length;k++){ liste.push({ etape:e, q:tirage[k] }); }
+  }
+  G.score = 0; G.vies = VIES_MAX; G.serie = 0; G.meilleure = 0;
+  G.questions = liste; G.idx = 0; G.juste = 0; G.pose = 0;
+  G.erreurs = []; G.repondu = false; G.choix = []; G.bloque = false; G.assoc = null;
+  montrer("ecran-jeu");
+  majHud();
+  afficheEtape();
+}
+
+function afficheEtape(){
+  var et = ETAPES[G.questions[G.idx].etape - 1];
+  dessineChemin();
+  el("zone-question").innerHTML =
+    '<div class="carte transition">' +
+      art(et.picto) +
+      '<span class="compte">Étape ' + et.n + ' sur 5</span>' +
+      '<h2>' + et.nom + '</h2>' +
+      '<p>' + INTRO[et.n] + '</p>' +
+      '<button class="bouton" id="btn-etape">C’est parti</button>' +
+    '</div>';
+  el("btn-etape").addEventListener("click", function(){ bip("ok"); afficheQuestion(); });
+}
+
+var INTRO = {
+  1:"On arrive devant la maison d’Hélène : les fleurs, le jardin et les mots du logement.",
+  2:"Au rez-de-chaussée, on entre dans le salon. Relis bien le texte avant de répondre.",
+  3:"Au premier étage, Séline nous décrit sa maison : les chambres, la cave et le grenier.",
+  4:"Dans la cuisine et dans les autres pièces : les articles, les prépositions et les mots de la maison.",
+  5:"Le grand défi : le verbe voir, les adjectifs et les mots interrogatifs."
+};
+
+function numDansEtape(){
+  var e = G.questions[G.idx].etape, n = 0;
+  for(var i=0;i<=G.idx;i++){ if(G.questions[i].etape === e) n++; }
+  return n;
+}
+
+/* ---------- AFFICHAGE D'UNE QUESTION ---------- */
+function afficheQuestion(){
+  var item = G.questions[G.idx], q = item.q;
+  G.repondu = false; G.choix = []; G.assoc = null;
+  var duree = dureePour(q);
+  dessineChemin();
+  majHud();
+
+  var h = '<div class="carte" id="carte-q">';
+  h += '<div class="entete-q"><span class="etape-tag">Étape ' + item.etape + ' / 5</span>' +
+       '<span class="etape-tag q-num">Question ' + numDansEtape() + ' / ' + PAR_ETAPE + '</span></div>' +
+       '<div class="chrono-wrap"><div class="chrono"><div class="barre" id="barre"></div></div>' +
+       '<span class="chrono-num" id="chrono-num">' + duree + '</span></div>';
+
+  if(q.texte){ h += '<div class="lecture"><span class="titre-txt">Lis le texte</span><div class="lecture-corps">' + q.texte + '</div></div>'; }
+  h += '<h2 class="consigne">' + q.q + '</h2>';
+
+  if(q.type === "image"){ h += '<div class="zone-image">' + art(q.art) + '</div>'; }
+
+  if(q.type === "ordre"){
+    h += '<div class="ligne-reponse vide" id="ligne-reponse"></div>' +
+         '<div class="chips" id="chips"></div>' +
+         '<div class="pied-q"><button class="bouton discret" id="btn-verifier" disabled>Vérifier</button></div>';
+  } else if(q.type === "associe"){
+    h += '<div class="assoc-liste" id="assoc-liste">';
+    for(var a=0;a<q.p.length;a++){
+      h += '<button class="assoc-ligne" type="button" data-i="' + a + '">' +
+           '<span class="assoc-txt">' + q.p[a][0] + '</span>' +
+           '<span class="assoc-slot" id="slot-' + a + '">Touche ici</span></button>';
+    }
+    h += '</div><div class="assoc-pool" id="pool">';
+    var vals = melange(q.p.map(function(pr){ return pr[1]; }));
+    for(var v=0;v<vals.length;v++){
+      h += '<button class="chip" type="button" data-val="' + vals[v].replace(/"/g,"&quot;") + '">' + vals[v] + '</button>';
+    }
+    h += '</div>';
+  } else {
+    var opts = (q.type === "vf") ? q.o.slice() : melange(q.o.slice());
+    h += '<div class="options" id="options">';
+    for(var i=0;i<opts.length;i++){
+      var vv = opts[i];
+      h += '<button class="opt" type="button" data-val="' + vv.replace(/"/g,"&quot;") + '">' +
+           '<span class="num">' + (i+1) + '</span><span class="txt">' + vv + '</span></button>';
+    }
+    h += '</div>';
+  }
+
+  h += '<div class="retour" id="retour"></div></div>';
+  el("zone-question").innerHTML = h;
+
+  if(q.type === "ordre"){
+    var mots = melange(q.mots.map(function(m,i){ return { m:m, i:i }; }));
+    var ch = el("chips");
+    for(var k=0;k<mots.length;k++){
+      var b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.textContent = mots[k].m; b.setAttribute("data-i", mots[k].i);
+      b.addEventListener("click", poseMot);
+      ch.appendChild(b);
+    }
+    el("btn-verifier").addEventListener("click", function(){
+      if(G.repondu) return;
+      var phrase = G.choix.map(function(x){ return x.m; }).join(" ");
+      valider(phrase, null, el("ligne-reponse"));
+    });
+  } else if(q.type === "associe"){
+    G.assoc = { placed:[], selLigne:-1, selChip:null };
+    var lignes = el("assoc-liste").querySelectorAll(".assoc-ligne");
+    for(var L=0;L<lignes.length;L++){
+      (function(b){ b.addEventListener("click", function(){ clicLigne(b); }); })(lignes[L]);
+    }
+    var puces = el("pool").querySelectorAll(".chip");
+    for(var C=0;C<puces.length;C++){
+      (function(c){ c.addEventListener("click", function(){ clicChip(c); }); })(puces[C]);
+    }
+  } else {
+    var boutons = el("options").querySelectorAll(".opt");
+    for(var j=0;j<boutons.length;j++){
+      (function(b){
+        b.addEventListener("click", function(){ if(!G.repondu) valider(b.getAttribute("data-val"), b, null); });
+      })(boutons[j]);
+    }
+  }
+  lanceChrono(duree);
+}
+
+/* ---------- PHRASE À REMETTRE EN ORDRE ---------- */
+function poseMot(ev){
+  if(G.repondu) return;
+  var b = ev.currentTarget;
+  var i = parseInt(b.getAttribute("data-i"), 10);
+  G.choix.push({ i:i, m:b.textContent });
+  majLigne();
+}
+function majLigne(){
+  var ligne = el("ligne-reponse");
+  if(!ligne) return;
+  ligne.innerHTML = "";
+  for(var k=0;k<G.choix.length;k++){
+    (function(pos){
+      var c = document.createElement("button");
+      c.className = "chip pose"; c.type = "button";
+      c.textContent = G.choix[pos].m;
+      c.addEventListener("click", function(){
+        if(G.repondu) return;
+        G.choix.splice(pos,1); majLigne();
+      });
+      ligne.appendChild(c);
+    })(k);
+  }
+  ligne.classList.toggle("vide", G.choix.length === 0);
+  var chips = el("chips").querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++){
+    var idx = parseInt(chips[i].getAttribute("data-i"), 10);
+    var pris = false;
+    for(var j=0;j<G.choix.length;j++){ if(G.choix[j].i === idx) pris = true; }
+    chips[i].disabled = pris || G.repondu;
+    chips[i].classList.toggle("pose", pris);
+  }
+  var total = G.questions[G.idx].q.mots.length;
+  el("btn-verifier").disabled = (G.choix.length < total) || G.repondu;
+}
+
+/* ---------- ASSOCIE ---------- */
+function clicLigne(b){
+  if(G.repondu || !G.assoc) return;
+  var i = parseInt(b.getAttribute("data-i"), 10);
+  if(G.assoc.placed[i]) return;
+  if(G.assoc.selChip){ placer(i, G.assoc.selChip); return; }
+  G.assoc.selLigne = (G.assoc.selLigne === i) ? -1 : i;
+  majAssoc();
+}
+function clicChip(c){
+  if(G.repondu || !G.assoc || c.disabled) return;
+  if(G.assoc.selLigne >= 0){ placer(G.assoc.selLigne, c); return; }
+  G.assoc.selChip = (G.assoc.selChip === c) ? null : c;
+  majAssoc();
+}
+function majAssoc(){
+  if(!G.assoc) return;
+  var lignes = el("assoc-liste").querySelectorAll(".assoc-ligne");
+  for(var i=0;i<lignes.length;i++){
+    var n = parseInt(lignes[i].getAttribute("data-i"),10);
+    lignes[i].classList.toggle("actif", G.assoc.selLigne === n && !G.assoc.placed[n]);
+  }
+  var puces = el("pool").querySelectorAll(".chip");
+  for(var j=0;j<puces.length;j++){
+    puces[j].classList.toggle("actif", puces[j] === G.assoc.selChip && !puces[j].disabled);
+  }
+}
+function placer(i, chipEl){
+  var q = G.questions[G.idx].q;
+  var val = chipEl.getAttribute("data-val");
+  var ligne = document.querySelector('.assoc-ligne[data-i="' + i + '"]');
+  var slot = el("slot-" + i);
+  G.assoc.placed[i] = val;
+  G.assoc.selLigne = -1; G.assoc.selChip = null;
+  chipEl.disabled = true;
+  chipEl.classList.add("pose");
+  slot.textContent = val;
+  slot.classList.add("plein");
+  if(val === q.p[i][1]){
+    ligne.classList.add("ok");
+    bip("ok");
+    majAssoc();
+    var tous = true;
+    for(var k=0;k<q.p.length;k++){ if(!G.assoc.placed[k]) tous = false; }
+    if(tous){ valider(null, null, null, true); }
+  } else {
+    ligne.classList.add("ko");
+    revelerAssocie();
+    valider(null, null, null, false);
+  }
+}
+function revelerAssocie(){
+  var q = G.questions[G.idx].q;
+  for(var i=0;i<q.p.length;i++){
+    var ligne = document.querySelector('.assoc-ligne[data-i="' + i + '"]');
+    var slot = el("slot-" + i);
+    if(!ligne || !slot) continue;
+    slot.textContent = q.p[i][1];
+    slot.classList.add("plein");
+    if(!ligne.classList.contains("ko")){ ligne.classList.add("ok"); }
+    ligne.disabled = true;
+  }
+  var puces = el("pool") ? el("pool").querySelectorAll(".chip") : [];
+  for(var j=0;j<puces.length;j++){ puces[j].disabled = true; puces[j].classList.remove("actif"); }
+}
+
+/* ---------- VALIDATION ---------- */
+function desactiverTout(){
+  var b = document.querySelectorAll(".opt");
+  for(var i=0;i<b.length;i++){ b[i].disabled = true; }
+  var c = document.querySelectorAll(".chip");
+  for(var j=0;j<c.length;j++){ c[j].disabled = true; }
+  var a = document.querySelectorAll(".assoc-ligne");
+  for(var k=0;k<a.length;k++){ a[k].disabled = true; a[k].classList.remove("actif"); }
+  var v = el("btn-verifier"); if(v) v.disabled = true;
+}
+
+function valider(donnee, bouton, ligne, force){
+  if(G.repondu) return;
+  G.repondu = true;
+  G.pose++;
+  arretChrono();
+  var q = G.questions[G.idx].q;
+  var ok = (typeof force === "boolean") ? force : (normalise(donnee) === normalise(q.r));
+
+  if(q.type === "ordre"){
+    if(ligne){
+      ligne.style.borderStyle = "solid";
+      ligne.style.borderColor = ok ? "#3f9b6a" : "#cf4f4a";
+      ligne.style.background = ok ? "#e7f5ec" : "#fdecea";
+    }
+  } else if(q.type !== "associe"){
+    var boutons = document.querySelectorAll(".opt");
+    for(var i=0;i<boutons.length;i++){
+      var val = boutons[i].getAttribute("data-val");
+      if(val === q.r){ boutons[i].classList.add("juste"); }
+      else if(boutons[i] === bouton){ boutons[i].classList.add("faux"); }
+      else { boutons[i].classList.add("estompe"); }
+    }
+  }
+  desactiverTout();
+
+  var gagne = 0;
+  if(ok){
+    var bonus = Math.round(40 * (G.reste / G.duree));
+    var mult = G.serie >= 4 ? 3 : (G.serie >= 2 ? 2 : 1);
+    gagne = (100 + bonus) * mult;
+    G.score += gagne;
+    G.juste++;
+    G.serie++;
+    if(G.serie > G.meilleure) G.meilleure = G.serie;
+    bip("ok");
+  } else {
+    G.serie = 0;
+    G.vies--;
+    G.erreurs.push({ lab: q.q.replace(/<[^>]+>/g,""), r: q.type === "associe" ? q.p.map(function(pr){ return pr[0] + " : " + pr[1]; }).join(" · ") : q.r, e: q.e });
+    bip("ko");
+  }
+  majHud();
+  montrerRetour(ok, gagne, false);
+}
+
+function tempsEcoule(){
+  if(G.repondu) return;
+  G.repondu = true;
+  G.pose++;
+  var q = G.questions[G.idx].q;
+  if(q.type === "associe"){ revelerAssocie(); }
+  desactiverTout();
+  if(q.type !== "associe"){
+    var boutons = document.querySelectorAll(".opt");
+    for(var i=0;i<boutons.length;i++){
+      if(boutons[i].getAttribute("data-val") === q.r){ boutons[i].classList.add("juste"); }
+    }
+  }
+  var ligne = el("ligne-reponse");
+  if(ligne){ ligne.style.borderStyle = "solid"; ligne.style.borderColor = "#3f9b6a"; ligne.style.background = "#e7f5ec"; }
+  G.serie = 0;
+  G.vies--;
+  G.erreurs.push({ lab: q.q.replace(/<[^>]+>/g,""), r: q.type === "associe" ? q.p.map(function(pr){ return pr[0] + " : " + pr[1]; }).join(" · ") : q.r, e: q.e });
+  majHud();
+  bip("ko");
+  montrerRetour(false, 0, true);
+}
+
+function montrerRetour(ok, gagne, expire){
+  var q = G.questions[G.idx].q;
+  var r = el("retour");
+  if(!r) return;
+  r.className = "retour voir " + (ok ? "ok" : "ko");
+  var icone = ok
+    ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#3f9b6a"/><path d="M27 52l16 16 30-34" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#cf4f4a"/><path d="M34 34l32 32M66 34L34 66" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>';
+  var titre = ok ? "Bonne réponse !" : (expire ? "Trop tard !" : "Presque !");
+  var h = '<div class="titre-r">' + icone + '<span>' + titre + '</span>';
+  if(ok) h += '<span class="gagne">+' + gagne + ' points</span>';
+  h += '</div>';
+  if(!ok && q.type !== "associe") h += '<p>La bonne réponse est : <span class="reponse">' + q.r + '</span>.</p>';
+  h += '<p>' + q.e + '</p>';
+  h += '<div class="pied-q"><button class="bouton" id="btn-continuer">' +
+       (G.vies <= 0 ? "Voir mon résultat" : "Continuer") + '</button></div>';
+  r.innerHTML = h;
+  el("btn-continuer").addEventListener("click", suite);
+  el("btn-continuer").focus({ preventScroll:true });
+  r.scrollIntoView({ block:"nearest", behavior:"smooth" });
+}
+
+function suite(){
+  if(G.vies <= 0){ fin("vies"); return; }
+  var prec = G.questions[G.idx].etape;
+  G.idx++;
+  if(G.idx >= G.questions.length){ fin("fini"); return; }
+  if(G.questions[G.idx].etape !== prec){ afficheEtape(); }
+  else { afficheQuestion(); }
+}
+
+/* ---------- FIN ---------- */
+function fin(motif){
+  arretChrono();
+  var total = G.questions.length;
+  var fait = G.pose;
+  var p = fait ? G.juste / fait : 0;
+  var etoiles = p >= 0.9 ? 3 : (p >= 0.7 ? 2 : (p >= 0.5 ? 1 : 0));
+  var badges = [
+    { n:"Petit curieux", s:"Chaque partie t’apprend des mots nouveaux." },
+    { n:"Bon élève", s:"Tu connais déjà beaucoup de mots de la maison." },
+    { n:"Grand explorateur", s:"Très bien ! Tu lis et tu réponds avec soin." },
+    { n:"Maître des mots", s:"Excellent ! Le français n’a plus de secret pour toi." }
+  ];
+  var b = badges[etoiles];
+  var or = etoiles === 3 ? "#f2b23e" : (etoiles === 2 ? "#9fb8cd" : (etoiles === 1 ? "#c9915c" : "#cfc4ad"));
+  var sous = motif === "vies"
+    ? "Tes vies sont épuisées. Tu as répondu à " + fait + " question" + (fait>1?"s":"") + " sur " + total + "."
+    : "Tu as terminé les 5 étapes. Bravo !";
+
+  var h = '<svg class="medaille" viewBox="0 0 200 200" aria-hidden="true">' +
+    '<circle cx="100" cy="100" r="88" fill="' + or + '" opacity=".18"/>' +
+    '<circle cx="100" cy="100" r="74" fill="' + or + '"/>' +
+    '<circle cx="100" cy="100" r="62" fill="#fffdf8"/>' +
+    '<path d="M100 52l14 30 33 4-24 23 6 33-29-17-29 17 6-33-24-23 33-4z" fill="' + or + '"/>' +
+    '</svg>';
+  h += '<p class="badge-nom">' + b.n + '</p>';
+  h += '<p class="badge-sub">' + b.s + '</p>';
+  h += '<div class="etoiles">';
+  for(var i=0;i<3;i++){
+    h += '<svg viewBox="0 0 100 100" class="' + (i<etoiles?"":"vide") + '" aria-hidden="true"><path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26L13 39l26-3z" fill="' + (i<etoiles?or:"#d8cdb8") + '" stroke="' + (i<etoiles?"#b98a1c":"#c9bda4") + '" stroke-width="4" stroke-linejoin="round"/></svg>';
+  }
+  h += '</div>';
+  h += '<p class="badge-sub" style="max-width:34ch">' + sous + '</p>';
+  h += '<div class="grille-stats">' +
+       '<div class="stat"><span class="lab">Points</span><span class="val">' + G.score + '</span></div>' +
+       '<div class="stat"><span class="lab">Bonnes réponses</span><span class="val">' + G.juste + ' / ' + fait + '</span></div>' +
+       '<div class="stat"><span class="lab">Meilleure série</span><span class="val">' + G.meilleure + '</span></div>' +
+       '<div class="stat"><span class="lab">Vies restantes</span><span class="val">' + Math.max(0,G.vies) + ' / ' + VIES_MAX + '</span></div>' +
+       '</div>';
+
+  if(G.erreurs.length){
+    h += '<details class="revoir"><summary>Revoir mes ' + G.erreurs.length + ' erreur' + (G.erreurs.length>1?"s":"") + '</summary><ul>';
+    for(var k=0;k<G.erreurs.length;k++){
+      h += '<li><span class="q-err">' + G.erreurs[k].lab + '</span> Réponse : <b>' + G.erreurs[k].r + '</b>.<br>' + G.erreurs[k].e + '</li>';
+    }
+    h += '</ul></details>';
+  }
+
+  h += '<button class="bouton jaune" id="btn-rejouer">Rejouer</button>';
+  h += '<p class="signature">Mohamed Arafa &middot; Professeur de français</p>';
+  el("ecran-fin").innerHTML = h;
+  el("btn-rejouer").addEventListener("click", nouvellePartie);
+  montrer("ecran-fin");
+  bip("bravo");
+}
+
+/* ---------- CLAVIER ---------- */
+document.addEventListener("keydown", function(ev){
+  if(!el("ecran-jeu").classList.contains("actif")) return;
+  if(ev.key >= "1" && ev.key <= "4"){
+    var b = document.querySelectorAll(".opt");
+    var i = parseInt(ev.key,10) - 1;
+    if(b[i] && !b[i].disabled){ b[i].click(); }
+  }
+  if(ev.key === "Enter"){
+    var c = el("btn-continuer");
+    if(c){ ev.preventDefault(); c.click(); }
+  }
+});
+
+/* ---------- DÉMARRAGE ---------- */
+el("btn-jouer").addEventListener("click", function(){ bip("ok"); nouvellePartie(); });
+el("btn-son-accueil").addEventListener("click", basculerSon);
+el("btn-son-jeu").addEventListener("click", basculerSon);
+</script>
+</body>
+</html>
