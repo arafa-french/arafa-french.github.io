@@ -108,9 +108,7 @@ h1{margin:0;font-size:clamp(26px,7.2vw,40px);line-height:1.1;letter-spacing:-.4p
 .lecture .titre-txt{display:block;font-size:10.5px;font-weight:800;letter-spacing:.9px;
   text-transform:uppercase;color:#a2947c;margin-bottom:5px}
 .lecture-corps{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,4vw,17.5px);line-height:1.52;
-  color:#3b3222;max-height:34vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:3px}
-.lecture::after{content:"";position:absolute;left:4px;right:0;bottom:0;height:24px;pointer-events:none;
-  background:linear-gradient(rgba(253,243,217,0),var(--jaune-clair));border-radius:0 0 12px 12px}
+  color:#3b3222;padding-right:3px}
 .consigne{margin:0;font-size:clamp(18px,4.9vw,24px);line-height:1.3;font-weight:750;letter-spacing:-.2px}
 .consigne b{color:var(--bleu);text-decoration:underline;text-decoration-color:rgba(47,111,178,.35);text-underline-offset:3px}
 .aide{margin:6px 0 0;color:var(--encre2);font-size:clamp(14px,3.8vw,16px);font-weight:600}
@@ -545,7 +543,7 @@ var G = {
   score:0, vies:VIES_MAX, serie:0, meilleure:0,
   questions:[], idx:0, juste:0, pose:0,
   repondu:false, erreurs:[], son:false,
-  duree:40, reste:40, timerId:null, choix:[], bloque:false, assoc:null
+  duree:60, reste:60, timerId:null, choix:[], bloque:false, assoc:null
 };
 
 function el(id){ return document.getElementById(id); }
@@ -646,12 +644,8 @@ function lanceChrono(duree){
     if(reste <= 0){ arretChrono(); tempsEcoule(); }
   }, 200);
 }
-function dureePour(q){
-  if(q.type === "associe") return 75;
-  if(q.type === "ordre") return 60;
-  if(q.texte) return 60;
-  return 40;
-}
+var DUREE_QUESTION = 60; /* même chronomètre pour toutes les questions */
+function dureePour(q){ return DUREE_QUESTION; }
 
 /* ---------- PARTIE ---------- */
 function nouvellePartie(){
