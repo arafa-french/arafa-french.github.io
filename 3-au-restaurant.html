@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>Au restaurant - Français, Grade 9</title>
+<style>
+:root{
+  --encre:#22303f; --encre2:#5d6e80; --creme:#fbf6ec; --carte:#fffdf8;
+  --bleu:#2f6fb2; --bleu-clair:#e8f1fa; --jaune:#f2b23e; --jaune-clair:#fdf3d9;
+  --vert:#3f9b6a; --vert-clair:#e7f5ec; --rouge:#cf4f4a; --rouge-clair:#fdecea;
+  --violet:#7b4fa8; --violet-clair:#f1e9fb; --rose:#d9548a;
+  --bord:#e8dfcd; --bord2:#d6c9ae;
+  --ombre:0 10px 28px rgba(34,48,63,.10), 0 2px 6px rgba(34,48,63,.05);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--encre);
+  background:
+    radial-gradient(circle at 10% 6%, #fff7e2 0%, rgba(255,247,226,0) 46%),
+    radial-gradient(circle at 90% 94%, #e6f0fa 0%, rgba(230,240,250,0) 46%),
+    var(--creme);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.42;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+#app{max-width:960px;margin:0 auto;padding:14px 14px 26px;min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+.ecran{display:none;flex:1;flex-direction:column;gap:14px}
+.ecran.actif{display:flex}
+.carte{background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);padding:18px 16px;border:1px solid rgba(232,223,205,.7)}
+
+/* ---------- ACCUEIL ---------- */
+.accueil{justify-content:center;align-items:center;text-align:center;gap:14px;padding-top:4px}
+.pastille{display:inline-block;background:var(--violet-clair);color:var(--violet);font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid #e2d3f5}
+h1{margin:0;font-size:clamp(30px,8.4vw,46px);line-height:1.06;letter-spacing:-.6px}
+.sous-titre{margin:0;color:var(--encre2);font-size:clamp(14px,3.9vw,18px);font-weight:600}
+.regles{display:flex;flex-direction:column;gap:10px;width:100%;max-width:470px;margin-top:2px}
+.regle{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:16px;padding:10px 14px;text-align:left;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.regle .ic{flex:0 0 40px;height:40px;display:grid;place-items:center;font-size:24px}
+.regle p{margin:0;font-size:clamp(14.5px,4vw,17px);font-weight:800;color:var(--encre)}
+.regle p span{display:block;font-weight:600;color:var(--encre2);font-size:.86em}
+.boutons-accueil{display:flex;flex-direction:column;gap:12px;width:100%;max-width:470px}
+.bouton{appearance:none;border:0;cursor:pointer;font-weight:800;letter-spacing:.3px;
+  background:var(--bleu);color:#fff;border-radius:18px;padding:0 26px;min-height:62px;
+  font-size:clamp(18px,4.9vw,22px);box-shadow:0 8px 0 #23538a, 0 12px 22px rgba(47,111,178,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.bouton:active{transform:translateY(4px);box-shadow:0 4px 0 #23538a, 0 6px 14px rgba(47,111,178,.28)}
+.bouton.jaune{background:var(--jaune);color:#3a2a06;box-shadow:0 8px 0 #c68a1c, 0 12px 22px rgba(242,178,62,.3)}
+.bouton.jaune:active{box-shadow:0 4px 0 #c68a1c, 0 6px 14px rgba(242,178,62,.3)}
+.bouton.violet{background:var(--violet);color:#fff;box-shadow:0 8px 0 #57367c, 0 12px 22px rgba(123,79,168,.28)}
+.bouton.violet:active{box-shadow:0 4px 0 #57367c, 0 6px 14px rgba(123,79,168,.28)}
+.bouton.discret{background:#fff;color:var(--bleu);box-shadow:0 4px 0 #d9e3ee;font-size:clamp(15px,4vw,17px);
+  min-height:52px;padding:0 22px;font-weight:800;border:1px solid var(--bord)}
+.bouton.discret:active{box-shadow:0 2px 0 #d9e3ee}
+.bouton:focus-visible,.son-btn:focus-visible,.retour:focus-visible,.zone:focus-visible,.pad-btn:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.hint{margin:0;color:#8d7f68;font-size:clamp(12px,3.3vw,13.5px);font-weight:600;font-style:italic;line-height:1.35}
+.signature{color:#9a8b74;font-size:12.5px;font-weight:600;letter-spacing:.4px;margin:2px 0 0}
+.son-ligne{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.son-btn{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;color:var(--encre2);
+  border-radius:999px;min-height:44px;padding:0 14px;font-size:13.5px;font-weight:800}
+.son-btn[aria-pressed="true"]{border-color:var(--bleu);color:var(--bleu);background:var(--bleu-clair)}
+
+/* ---------- HUD ---------- */
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jauge{display:flex;flex-direction:column;gap:1px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:14px;padding:5px 11px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.jauge .lab{font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#9a8b74}
+.jauge .val{font-size:clamp(15px,4.2vw,19px);font-weight:800;line-height:1.1}
+.jauge.score .val{color:var(--violet)}
+.retour{appearance:none;cursor:pointer;background:#fff;border:2px solid var(--bord2);color:var(--encre);
+  border-radius:999px;min-height:44px;padding:0 14px;font-size:14px;font-weight:800}
+.hud .pousse{margin-left:auto}
+
+/* ---------- CONSIGNE ---------- */
+.consigne{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:18px;padding:12px 14px;box-shadow:var(--ombre);flex-wrap:wrap}
+.consigne .txt{flex:1 1 220px;min-width:0}
+.phrase{margin:0;font-size:clamp(19px,5vw,26px);font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.ecouter{appearance:none;cursor:pointer;background:var(--violet-clair);border:2px solid #e2d3f5;color:var(--violet);
+  border-radius:16px;min-height:52px;min-width:56px;padding:0 16px;font-size:22px;font-weight:800}
+.ecouter:active{transform:translateY(2px)}
+
+/* ---------- SCÈNE (Jeu 1) ---------- */
+.scene{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;
+  border:2px solid var(--bord);box-shadow:var(--ombre);
+  background:linear-gradient(#e8f2ff 0%,#f2f9ff 58%,#dcefcf 58%,#cfe8c0 100%);
+  font-size:clamp(20px,6vw,50px);touch-action:manipulation}
+.deco{position:absolute;left:0;right:0;top:0;pointer-events:none;opacity:.85}
+.scene .sol{position:absolute;left:0;right:0;top:58%;height:2px;background:rgba(63,155,106,.25)}
+.objet{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none;pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(34,48,63,.18))}
+.zone{position:absolute;transform:translate(-50%,-50%);width:max(46px,1.9em);height:max(46px,1.9em);border-radius:50%;
+  border:3px dashed rgba(47,111,178,.6);background:rgba(255,255,255,.6);cursor:pointer;padding:0;
+  display:grid;place-items:center;font-size:.72em;font-weight:900;color:transparent;
+  transition:transform .12s, background .12s, border-color .12s;touch-action:manipulation}
+.zone:hover:not(:disabled){background:#fff;border-color:var(--bleu);transform:translate(-50%,-50%) scale(1.08)}
+.zone.bonne{border:3px solid var(--vert);background:var(--vert-clair);color:var(--vert);
+  box-shadow:0 0 0 7px rgba(63,155,106,.16);animation:pop .3s ease}
+.zone.bonne::after{content:"✓"}
+.zone.fausse{border:3px solid var(--rouge);background:var(--rouge-clair);color:var(--rouge);animation:secoue .4s}
+.zone.fausse::after{content:"✗"}
+.zone:disabled{cursor:default}
+.chat{position:absolute;transform:translate(-50%,-50%);line-height:0;z-index:8;animation:pop .32s ease;
+  filter:drop-shadow(0 4px 6px rgba(34,48,63,.2))}
+.feedback{margin:0;min-height:26px;text-align:center;font-size:clamp(15px,4vw,18px);font-weight:800}
+.feedback.ok{color:var(--vert)}
+.feedback.ko{color:var(--rouge)}
+.bas-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- GRILLE (Jeu 2) ---------- */
+.terrain{position:relative;width:100%;max-width:540px;margin:0 auto;background:#eaf4ff;
+  border:2px solid var(--bord);border-radius:20px;padding:6px;box-shadow:var(--ombre)}
+.grille{position:relative;display:grid;gap:3px;width:100%}
+.cell{border-radius:8px;background:linear-gradient(#eef8e6,#dff0cf);display:grid;place-items:center;
+  font-size:clamp(13px,3.4vw,22px);line-height:1;min-height:26px}
+.cell.mur{background:linear-gradient(#d9ecd0,#c3dfae);box-shadow:inset 0 0 0 2px rgba(63,155,106,.18)}
+.cell.but{background:linear-gradient(#fff6d9,#ffe9a8)}
+.pion{position:absolute;transform:translate(-50%,-50%);z-index:6;transition:left .18s ease, top .18s ease;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.pion .tete{font-size:16px;line-height:0;background:#fffdf8;border-radius:50%;padding:3px;
+  box-shadow:0 3px 9px rgba(34,48,63,.25);border:2px solid #f2b23e;filter:drop-shadow(0 3px 4px rgba(34,48,63,.22))}
+.pion .fleche{width:28px;height:28px;display:block;margin-top:3px;transition:transform .18s ease;background:#fffdf8;border-radius:50%;padding:3px;box-shadow:0 2px 7px rgba(34,48,63,.3);border:2px solid #2f6fb2}
+.pion.secoue{animation:secoue .4s}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:540px;margin:0 auto}
+.pad-btn{appearance:none;cursor:pointer;border:0;border-radius:18px;background:var(--violet);color:#fff;
+  min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-weight:800;font-size:clamp(16px,4.4vw,22px);letter-spacing:.2px;text-align:center;line-height:1.1;
+  box-shadow:0 7px 0 #57367c, 0 10px 18px rgba(123,79,168,.25);transition:transform .08s, box-shadow .08s;padding:6px 4px}
+.pad-btn .g{font-size:clamp(20px,5vw,26px);line-height:1}
+.pad-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #57367c}
+.pad-btn.droit{background:var(--bleu);box-shadow:0 7px 0 #23538a, 0 10px 18px rgba(47,111,178,.25)}
+.pad-btn.droit:active{box-shadow:0 3px 0 #23538a}
+
+/* ---------- CARTES DES MOTS ---------- */
+.mots-titre{grid-column:1/-1;margin:8px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--violet)}
+.mots-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mot-carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:10px;
+  box-shadow:var(--ombre);cursor:pointer;text-align:center;appearance:none;font-family:inherit;
+  display:flex;flex-direction:column;gap:6px;transition:transform .1s, box-shadow .1s}
+.mot-carte:active{transform:translateY(2px)}
+.mot-carte .ill{width:100%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(#f2f9ff,#eaf6dd);display:block}
+.mot-carte .mot{font-size:clamp(17px,4.3vw,20px);font-weight:800;color:var(--violet);letter-spacing:-.2px;line-height:1.15}
+.mot-carte .sens{font-size:13px;font-weight:700;color:var(--encre2)}
+.mot-carte .ex{font-size:12.5px;color:#8d7f68;font-weight:600;font-style:italic;line-height:1.3}
+
+/* ---------- FIN ---------- */
+.fin{align-items:center;justify-content:center;text-align:center;gap:14px}
+.etoiles{display:flex;gap:8px;justify-content:center;font-size:clamp(34px,10vw,52px);line-height:1}
+.etoiles span{filter:grayscale(1);opacity:.28;transition:filter .3s, opacity .3s, transform .3s}
+.etoiles span.gagne{filter:none;opacity:1;transform:scale(1.08)}
+.grand-score{font-size:clamp(38px,11vw,58px);font-weight:900;color:var(--violet);line-height:1;margin:0}
+
+/* ---------- CONFETTIS ---------- */
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.conf{position:absolute;width:11px;height:15px;border-radius:3px;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4)}70%{transform:translate(-50%,-50%) scale(1.14)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes secoue{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) rotate(-7deg)}75%{transform:translate(-50%,-50%) rotate(7deg)}}
+.pion.secoue{animation:secoueP .4s}
+@keyframes secoueP{0%,100%{margin-left:0}25%{margin-left:-7px}75%{margin-left:7px}}
+@keyframes flotte{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-6px)}}
+.chat.flotte{animation:flotte 2.4s ease-in-out infinite}
+
+
+/* ---------- OVERLAY (fin de niveau) ---------- */
+.overlay{position:absolute;inset:0;background:rgba(34,48,63,.34);display:grid;place-items:center;
+  border-radius:18px;z-index:30;animation:fade .2s ease}
+.ov-card{background:var(--carte);border-radius:20px;padding:18px 22px;text-align:center;
+  box-shadow:0 18px 40px rgba(34,48,63,.28);display:flex;flex-direction:column;gap:8px;align-items:center}
+.ov-titre{margin:0;font-size:clamp(20px,5.4vw,26px);font-weight:900;color:var(--vert)}
+.ov-etoiles{margin:0;font-size:clamp(26px,7.6vw,38px);line-height:1;letter-spacing:4px}
+.ov-etoiles span{opacity:.22;filter:grayscale(1)}
+.ov-etoiles span.on{opacity:1;filter:none}
+.ov-detail{margin:0;color:var(--encre2);font-weight:700;font-size:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- GRAMMAIRE ---------- */
+.bouton.vert{background:var(--vert);color:#fff;box-shadow:0 8px 0 #2f7a51, 0 12px 22px rgba(63,155,106,.28)}
+.bouton.vert:active{box-shadow:0 4px 0 #2f7a51, 0 6px 14px rgba(63,155,106,.28)}
+.gram-regles{display:grid;gap:10px}
+.gram-regle{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:12px 14px;
+  box-shadow:0 3px 8px rgba(34,48,63,.06)}
+.gram-regle .r-titre{margin:0 0 4px;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--violet)}
+.gram-regle .r-regle{margin:0;font-size:clamp(14px,3.9vw,16.5px);font-weight:700;color:var(--encre)}
+.gram-regle .r-en{margin:5px 0 0;font-size:12.5px;font-style:italic;color:#8d7f68;font-weight:600;line-height:1.35}
+.gram-regle .r-ex{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--bleu-clair);
+  border-radius:12px;padding:7px 10px;flex-wrap:wrap}
+.gram-regle .r-ex p{margin:0;flex:1 1 180px;font-size:clamp(13.5px,3.7vw,16px);font-weight:700;color:var(--bleu)}
+.gram-regle .r-ex .son-btn{min-height:38px;font-size:12.5px;padding:0 12px}
+.gram-exo{margin-top:6px}
+.gram-titre{margin:0;font-size:clamp(16px,4.4vw,20px);font-weight:800}
+.gram-num{margin:6px 0 0;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9a8b74}
+.gram-phrase{margin:8px 0 14px;font-size:clamp(19px,5.2vw,26px);font-weight:800;line-height:1.4}
+.gram-phrase .trou{display:inline-block;min-width:90px;text-align:center;border-bottom:4px solid var(--jaune);color:var(--violet)}
+.gram-choix{display:flex;flex-wrap:wrap;gap:10px}
+.gram-choix .bouton{flex:1 1 130px;min-height:56px;padding:0 16px;font-size:clamp(15px,4vw,18px)}
+.gram-choix .bouton.juste{background:var(--vert);box-shadow:0 6px 0 #2f7a51}
+.gram-choix .bouton.faux{background:var(--rouge);box-shadow:0 6px 0 #a03a36;opacity:.85}
+.gram-corrige{margin:6px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--vert);min-height:22px}
+@media(max-width:520px){
+  .hud .jauge{padding:4px 8px}
+  .pad-btn{min-height:66px}
+  .mots-titre{grid-column:1/-1;margin:8px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--violet)}
+.mots-grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- AU RESTAURANT ---------- */
+.ar{direction:rtl;unicode-bidi:embed;font-weight:600;color:#8d7f68;font-size:.88em}
+.onglets{display:flex;gap:8px;flex-wrap:wrap}
+.onglet{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;color:var(--encre);border-radius:999px;
+  min-height:44px;padding:0 14px;font-size:14px;font-weight:800}
+.onglet[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.lecon{display:none;flex-direction:column;gap:12px}
+.lecon.actif{display:flex}
+.bloc{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:12px 14px;box-shadow:0 3px 8px rgba(34,48,63,.06)}
+.bloc h3{margin:0 0 6px;font-size:clamp(16px,4.2vw,19px);color:var(--violet)}
+.bloc p{margin:4px 0}
+.ligne{display:flex;align-items:center;gap:10px;background:var(--bleu-clair);border-radius:12px;padding:7px 10px;margin-top:7px;flex-wrap:wrap}
+.ligne .t{flex:1 1 200px;font-weight:700;color:var(--bleu);font-size:clamp(14px,3.8vw,16.5px)}
+.ligne.vert{background:var(--vert-clair)}.ligne.vert .t{color:#2f7a51}
+.ligne.rouge{background:var(--rouge-clair)}.ligne.rouge .t{color:#a03a36}
+.ligne.jaune{background:var(--jaune-clair)}.ligne.jaune .t{color:#7a5410}
+.ligne .son-btn{min-height:38px;font-size:12.5px;padding:0 12px}
+.ligne .ar{flex:1 1 100%;margin-top:-3px}
+.formule{background:var(--jaune-clair);border:1px solid #efd9a0;border-radius:14px;padding:8px 12px;font-weight:800;margin:6px 0}
+.plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.plat{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:12px;box-shadow:var(--ombre);display:flex;flex-direction:column;gap:5px}
+.plat .em{font-size:44px;line-height:1}
+.plat .nom{font-weight:900;color:var(--violet);font-size:17px}
+.plat .ing{font-size:14px;font-weight:700}
+.plat .ing b{color:var(--bleu)}
+.verbes-liste{display:flex;flex-wrap:wrap;gap:8px}
+.vchip{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:14.5px;color:var(--encre);min-height:44px;text-align:left}
+.vchip[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-clair);color:var(--violet)}
+.vchip small{display:block;font-size:11px;direction:rtl;color:#8d7f68;font-weight:600}
+.conj{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.conj div{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:7px 10px;font-weight:800;font-size:clamp(14px,3.9vw,16.5px)}
+.conj div b{color:var(--violet)}
+.menu-sec{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:520px){.menu-sec{grid-template-columns:1fr}}
+.cat-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cat-btns .bouton{min-height:56px;font-size:clamp(15px,4vw,18px);padding:0 12px}
+.q-phrase{margin:8px 0 14px;font-size:clamp(18px,5vw,25px);font-weight:800;line-height:1.4}
+.q-phrase .trou{display:inline-block;min-width:90px;text-align:center;border-bottom:4px solid var(--jaune);color:var(--violet)}
+.q-consigne{margin:0;font-size:13px;font-weight:700;color:#8d7f68}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.choix{grid-template-columns:1fr}}
+.choix .bouton{min-height:56px;padding:6px 14px;font-size:clamp(15px,4vw,18px);line-height:1.2}
+.choix .bouton.juste{background:var(--vert);box-shadow:0 6px 0 #2f7a51}
+.choix .bouton.faux{background:var(--rouge);box-shadow:0 6px 0 #a03a36;opacity:.85}
+.choix .bouton:disabled{cursor:default}
+.corrige{margin:8px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--vert);min-height:22px}
+.barre{height:10px;border-radius:99px;background:#eadfca;overflow:hidden}
+.barre i{display:block;height:100%;width:100%;background:var(--vert);transition:width .2s linear,background .3s}
+.salle{background:linear-gradient(#fdf3d9,#f6e3b8);border:2px solid var(--bord2);border-radius:var(--r);padding:14px;box-shadow:var(--ombre);
+  display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.client{font-size:56px;line-height:1}
+.bulle{background:#fff;border:2px solid var(--bord2);border-radius:18px;padding:10px 14px;font-size:clamp(17px,4.8vw,23px);font-weight:800;position:relative;width:100%}
+.jeu-q{margin:0;font-size:14px;font-weight:700;color:var(--encre2)}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.cartes .bouton{min-height:78px;padding:6px 10px;font-size:clamp(15px,4vw,18px);line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cartes .bouton .em{font-size:30px;line-height:1}
+.cartes .bouton.juste{background:var(--vert);box-shadow:0 6px 0 #2f7a51}
+.cartes .bouton.faux{background:var(--rouge);box-shadow:0 6px 0 #a03a36;opacity:.85}
+.coeurs{letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ACCUEIL -->
+  <section class="ecran actif accueil" id="ecran-accueil">
+    <span class="pastille">Français · Grade 9 · Module 3</span>
+    <h1>Au restaurant</h1>
+    <p class="sous-titre">Commander, goûter, donner son avis, payer.</p>
+
+    <div class="regles">
+      <div class="regle"><span class="ic">📖</span><p>La leçon<span>Demander poliment, les plats, l'avis, l'addition. Avec l'audio.</span></p></div>
+      <div class="regle"><span class="ic">🔤</span><p>Les verbes<span>16 verbes du restaurant, conjugués et prononcés.</span></p></div>
+      <div class="regle"><span class="ic">✅</span><p>Les exercices<span>Choisis la bonne forme : correction immédiate.</span></p></div>
+      <div class="regle"><span class="ic">🍽️</span><p>Le jeu · Le service<span>Tu es serveur : écoute le client et réponds vite.</span></p></div>
+    </div>
+
+    <div class="boutons-accueil">
+      <button class="bouton violet" id="btn-lecon">La leçon</button>
+      <button class="bouton vert" id="btn-verbes">Les verbes</button>
+      <button class="bouton" id="btn-exo">Les exercices</button>
+      <button class="bouton jaune" id="btn-jeu">Le jeu · Le service</button>
+    </div>
+
+    <p class="hint">English: the lesson (polite requests, dishes and ingredients, opinions, the bill), the verbs, multiple choice exercises, and a waiter game. Touch « Écouter » to hear the French.</p>
+    <div class="son-ligne">
+      <button class="son-btn" id="btn-son-accueil" aria-pressed="true">Son : oui</button>
+    </div>
+    <p class="signature">Mohamed Arafa · Professeur de français</p>
+  </section>
+
+  <!-- LEÇON -->
+  <section class="ecran" id="ecran-lecon">
+    <div class="hud">
+      <button class="retour" data-menu>← Menu</button>
+      <button class="son-btn pousse" id="btn-son-lecon" aria-pressed="true">Son : oui</button>
+    </div>
+    <div class="consigne"><div class="txt"><p class="phrase">La leçon</p><p class="hint">Lis, écoute, répète. Touche « Écouter » sur chaque phrase.</p></div></div>
+    <div class="onglets" id="onglets" role="tablist"></div>
+    <div id="lecon-contenu"></div>
+    <div class="bas-actions">
+      <button class="bouton discret" id="btn-lecon-prec">← Précédent</button>
+      <button class="bouton discret" id="btn-lecon-suiv">Suivant →</button>
+      <button class="bouton vert" id="btn-lecon-exo">Aller aux exercices</button>
+    </div>
+  </section>
+
+  <!-- VERBES -->
+  <section class="ecran" id="ecran-verbes">
+    <div class="hud">
+      <button class="retour" data-menu>← Menu</button>
+      <button class="son-btn pousse" id="btn-son-verbes" aria-pressed="true">Son : oui</button>
+    </div>
+    <div class="consigne"><div class="txt"><p class="phrase">Les verbes du restaurant</p><p class="hint">Choisis un verbe, puis écoute chaque forme au présent.</p></div></div>
+    <div class="verbes-liste" id="verbes-liste"></div>
+    <div class="carte">
+      <p class="gram-titre" id="v-titre">…</p>
+      <p class="hint" id="v-note"></p>
+      <div class="conj" id="v-conj"></div>
+      <div class="bas-actions" style="margin-top:12px">
+        <button class="bouton discret" id="btn-v-ecouter">🔊 Écouter tout le verbe</button>
+        <button class="bouton vert" id="btn-v-exo">Exercice sur les verbes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCICES -->
+  <section class="ecran" id="ecran-exo">
+    <div class="hud">
+      <button class="retour" id="btn-exo-retour">← Menu</button>
+      <div class="jauge score"><span class="lab">Score</span><span class="val" id="exo-score">0</span></div>
+      <button class="son-btn pousse" id="btn-son-exo" aria-pressed="true">Son : oui</button>
+    </div>
+    <div id="exo-choix-cat">
+      <div class="consigne"><div class="txt"><p class="phrase">Exercices</p><p class="hint">Choisis un thème. Pour chaque phrase, touche la bonne réponse.</p></div></div>
+      <div class="cat-btns" style="margin-top:12px" id="cat-btns"></div>
+      <p class="hint" style="margin-top:12px">English: pick a topic, then tap the right form. You see and hear the correct sentence after each answer.</p>
+    </div>
+    <div class="carte" id="exo-carte" hidden>
+      <p class="gram-titre" id="exo-titre">Exercice</p>
+      <p class="gram-num" id="exo-num">Question 1/10</p>
+      <p class="q-consigne" id="exo-consigne"></p>
+      <p class="q-phrase" id="exo-phrase">…</p>
+      <div class="choix" id="exo-choix"></div>
+      <p class="feedback" id="exo-feedback"></p>
+      <p class="corrige" id="exo-corrige"></p>
+      <div class="bas-actions">
+        <button class="bouton discret" id="btn-exo-suivant" hidden>Suivant →</button>
+      </div>
+    </div>
+    <div class="carte fin" id="exo-fin" hidden>
+      <h2 id="exo-fin-titre" style="margin:0">Bravo !</h2>
+      <div class="etoiles" id="exo-etoiles"><span>★</span><span>★</span><span>★</span></div>
+      <p class="grand-score" id="exo-fin-score">0</p>
+      <p class="sous-titre" id="exo-fin-detail"></p>
+      <div class="bas-actions">
+        <button class="bouton" id="btn-exo-rejouer">Rejouer ce thème</button>
+        <button class="bouton discret" id="btn-exo-themes">Autres thèmes</button>
+        <button class="bouton discret" data-menu>Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEU -->
+  <section class="ecran" id="ecran-jeu">
+    <div class="hud">
+      <button class="retour" id="btn-jeu-retour">← Menu</button>
+      <div class="jauge score"><span class="lab">Points</span><span class="val" id="jeu-score">0</span></div>
+      <div class="jauge"><span class="lab">Vies</span><span class="val coeurs" id="jeu-vies">❤️❤️❤️</span></div>
+      <div class="jauge"><span class="lab">Client</span><span class="val" id="jeu-num">1/12</span></div>
+      <button class="son-btn pousse" id="btn-son-jeu" aria-pressed="true">Son : oui</button>
+    </div>
+    <div id="jeu-intro" class="carte" style="text-align:center">
+      <p class="phrase">Le service</p>
+      <p class="hint" style="margin:8px 0 12px">Tu es serveur ou serveuse. Chaque client te parle : écoute, lis, puis touche la bonne réponse avant la fin du temps. 12 clients, 3 vies.</p>
+      <button class="bouton jaune" id="btn-jeu-go">Ouvrir le restaurant</button>
+      <p class="hint" style="margin-top:10px">English: you are the waiter. Listen to each customer and tap the right answer before the timer runs out.</p>
+    </div>
+    <div id="jeu-table" hidden>
+      <div class="barre"><i id="jeu-barre"></i></div>
+      <div class="salle" style="margin-top:10px">
+        <div class="client" id="jeu-client">🧑‍🍳</div>
+        <div class="bulle"><span id="jeu-bulle">…</span> <button class="ecouter" id="btn-jeu-ecouter" aria-label="Écouter">🔊</button></div>
+        <p class="jeu-q" id="jeu-q">…</p>
+        <div class="cartes" id="jeu-cartes"></div>
+        <p class="feedback" id="jeu-feedback"></p>
+        <p class="corrige" id="jeu-corrige"></p>
+        <button class="bouton discret" id="btn-jeu-suivant" hidden>Suivant →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIN DU JEU -->
+  <section class="ecran fin" id="ecran-fin">
+    <span class="pastille" id="fin-pastille">Service terminé</span>
+    <h1 id="fin-titre">Bravo !</h1>
+    <div class="etoiles" id="fin-etoiles"><span>★</span><span>★</span><span>★</span></div>
+    <p class="grand-score" id="fin-score">0</p>
+    <p class="sous-titre" id="fin-detail">points</p>
+    <div class="bas-actions">
+      <button class="bouton" id="btn-rejouer">Rejouer</button>
+      <button class="bouton discret" data-menu>Menu</button>
+    </div>
+    <p class="signature">Mohamed Arafa · Professeur de français</p>
+  </section>
+
+</div>
+<div id="confetti"></div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function melange(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+var G={son:true};
+
+/* ---------- voix ---------- */
+var voixFr=null;
+function chercherVoix(){
+  if(!("speechSynthesis" in window))return;
+  var vs=window.speechSynthesis.getVoices()||[];
+  var pref=null;
+  for(var i=0;i<vs.length;i++){
+    if(/^fr/i.test(vs[i].lang)){ if(!voixFr||/fr[-_]FR/i.test(vs[i].lang)){voixFr=vs[i];} }
+  }
+}
+if("speechSynthesis" in window){chercherVoix();window.speechSynthesis.onvoiceschanged=chercherVoix;}
+function dire(txt,rate){
+  if(!G.son||!txt||!("speechSynthesis" in window))return;
+  try{
+    if(!voixFr)chercherVoix();
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang="fr-FR";if(voixFr)u.voice=voixFr;
+    u.rate=rate||0.88;u.pitch=1.03;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function taire(){if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}}
+
+/* ---------- sons ---------- */
+var actx=null;
+function bip(type){
+  if(!G.son)return;
+  try{
+    if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();}
+    var t=actx.currentTime;
+    var seq=type==="ko"?[[220,0,.16],[170,.16,.2]]:[[523,0,.10],[659,.10,.10],[784,.20,.14]];
+    seq.forEach(function(n){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type=type==="ko"?"triangle":"sine";o.frequency.value=n[0];
+      g.gain.setValueAtTime(0.0001,t+n[1]);
+      g.gain.exponentialRampToValueAtTime(0.12,t+n[1]+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+n[1]+n[2]);
+      o.connect(g);g.connect(actx.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+0.03);
+    });
+  }catch(e){}
+}
+function majSon(){
+  document.querySelectorAll(".son-btn[id^=btn-son]").forEach(function(b){
+    b.textContent="Son : "+(G.son?"oui":"non");b.setAttribute("aria-pressed",G.son?"true":"false");
+  });
+}
+function basculerSon(){G.son=!G.son;majSon();if(!G.son)taire();else bip("ok");}
+
+/* ---------- écrans ---------- */
+var timer=null;
+function arreterTimer(){if(timer){clearInterval(timer);timer=null;}}
+function montrer(id){
+  document.querySelectorAll(".ecran").forEach(function(e){e.classList.remove("actif");});
+  $(id).classList.add("actif");window.scrollTo(0,0);
+}
+function menu(){arreterTimer();taire();montrer("ecran-accueil");}
+function confettis(n){
+  var z=$("confetti"),c=["#7b4fa8","#f2b23e","#3f9b6a","#2f6fb2","#d9548a","#cf4f4a"];
+  for(var i=0;i<(n||40);i++){
+    var d=document.createElement("div");d.className="conf";
+    d.style.left=Math.random()*100+"vw";d.style.top="-20px";
+    d.style.background=c[i%c.length];
+    d.style.animationDuration=(1.8+Math.random()*1.6)+"s";
+    z.appendChild(d);(function(x){setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x);},3600);})(d);
+  }
+}
+
+/* ============ DONNÉES ============ */
+var DISHES=[
+ {em:"🍝",nom:"les lasagnes",art:"des lasagnes",ar:"لازانيا",ing:["des pâtes à lasagnes","de la viande hachée"]},
+ {em:"🥧",nom:"le hachis parmentier",art:"du hachis parmentier",ar:"طاجن بطاطس باللحمة المفرومة",ing:["de la viande hachée","des pommes de terre"]},
+ {em:"🍲",nom:"le cassoulet",art:"du cassoulet",ar:"طاجن فاصوليا باللحمة",ing:["des haricots blancs secs","de la viande"]},
+ {em:"🥔",nom:"la purée",art:"de la purée",ar:"بطاطس مهروسة",ing:["des pommes de terre","du beurre","du lait"]},
+ {em:"🐟",nom:"le gratin de poisson",art:"du gratin de poisson",ar:"طاجن سمك بالفرن",ing:["du poisson blanc","de la crème fraîche"]},
+ {em:"🍛",nom:"le poulet au curry",art:"du poulet au curry",ar:"دجاج بالكاري",ing:["du poulet en morceaux","de la poudre de curry"]},
+ {em:"🍰",nom:"le mille-feuilles",art:"un mille-feuilles",ar:"ميل فاي",ing:["de la pâte feuilletée","de la crème chantilly"]},
+ {em:"🥞",nom:"les crêpes",art:"des crêpes",ar:"كريب",ing:["de la farine","des œufs","du lait"]}
+];
+function pourFaire(d){
+  var a=d.art.replace(/^un /,"un ");
+  var liste=d.ing.length>2?d.ing.slice(0,-1).join(", ")+" et "+d.ing[d.ing.length-1]:d.ing.join(" et ");
+  return "Pour faire "+a+", il faut "+liste+".";
+}
+var RARES=["de la poudre de curry","de la pâte feuilletée","de la crème chantilly","des haricots blancs secs","du poisson blanc","de la crème fraîche"];
+
+var VERBES=[
+ {v:"coûter",ar:"يكلف",f:["coûte","coûtes","coûte","coûtons","coûtez","coûtent"],ex:"Combien coûte cette pizza ?"},
+ {v:"demander",ar:"يطلب",f:["demande","demandes","demande","demandons","demandez","demandent"],ex:"Je demande le menu au serveur."},
+ {v:"commander",ar:"يطلب / يأمر",f:["commande","commandes","commande","commandons","commandez","commandent"],ex:"Nous commandons deux pizzas."},
+ {v:"apporter",ar:"يحضر",f:["apporte","apportes","apporte","apportons","apportez","apportent"],ex:"Le serveur apporte les plats."},
+ {v:"comparer",ar:"يقارن",f:["compare","compares","compare","comparons","comparez","comparent"],ex:"Je compare les prix."},
+ {v:"comprendre",ar:"يفهم",f:["comprends","comprends","comprend","comprenons","comprenez","comprennent"],ex:"Vous comprenez le menu ?",note:"Comme prendre : je prends, nous prenons, ils prennent."},
+ {v:"servir",ar:"يقدم",f:["sers","sers","sert","servons","servez","servent"],ex:"Le serveur sert la soupe.",note:"Verbe irrégulier : je sers, il sert."},
+ {v:"désirer",ar:"يرغب",f:["désire","désires","désire","désirons","désirez","désirent"],ex:"Vous désirez un dessert ?"},
+ {v:"préparer",ar:"يجهز / يعد",f:["prépare","prépares","prépare","préparons","préparez","préparent"],ex:"Le cuisinier prépare les repas."},
+ {v:"prendre",ar:"يتناول / يأخذ",f:["prends","prends","prend","prenons","prenez","prennent"],ex:"Je prends du poisson avec du riz.",note:"Verbe irrégulier : ils prennent (deux n)."},
+ {v:"mettre",ar:"يضع",f:["mets","mets","met","mettons","mettez","mettent"],ex:"Elle met la table.",note:"Verbe irrégulier : je mets, il met."},
+ {v:"goûter",ar:"يتذوق",f:["goûte","goûtes","goûte","goûtons","goûtez","goûtent"],ex:"Je goûte la sauce."},
+ {v:"payer",ar:"يدفع",f:["paie","paies","paie","payons","payez","paient"],ex:"Nous payons par carte bancaire.",note:"Le y devient i devant un e muet : je paie, ils paient. Mais nous payons, vous payez."},
+ {v:"commencer",ar:"يبدأ",f:["commence","commences","commence","commençons","commencez","commencent"],ex:"Nous commençons à huit heures.",note:"Avec nous : ç (c cédille) pour garder le son [s] : nous commençons."},
+ {v:"manger",ar:"يأكل",f:["mange","manges","mange","mangeons","mangez","mangent"],ex:"Nous mangeons du poisson.",note:"Avec nous : on garde le e après le g : nous mangeons."},
+ {v:"offrir",ar:"يقدم / يهدي",f:["offre","offres","offre","offrons","offrez","offrent"],ex:"Ils offrent un cadeau au prof.",note:"Même terminaisons qu'un verbe en -er : j'offre, tu offres, il offre."}
+];
+var PRON=["je","tu","il / elle","nous","vous","ils / elles"];
+function pronForm(i,f){
+  if(i===0){return /^[aeiouyhéèêâîôûœ]/i.test(f)?"j'"+f:"je "+f;}
+  return PRON[i]+" "+f;
+}
+function pronDit(i,f){ // version dite à voix haute
+  if(i===2)return "il "+f;if(i===5)return "ils "+f;return pronForm(i,f);
+}
+
+var LECON=[
+ {t:"1 · Demander poliment",html:function(){
+   var h='';
+   h+='<div class="bloc"><h3>Est-ce que… ?</h3><p class="hint">English: four polite ways to ask. Always add « s\'il vous plaît ».</p>';
+   h+=ligne("Est-ce que je peux avoir une pizza 4 fromages ?","هل يمكنني الحصول على…؟","")
+    +ligne("Est-ce que je pourrais payer avec la carte bancaire ?","هل كان بإمكاني…؟","")
+    +ligne("Est-ce que vous avez des crêpes sucrées ?","هل لديكم…؟","")
+    +ligne("Est-ce qu'il y a des portions de frites ?","هل يوجد…؟","");
+   h+='</div>';
+   h+='<div class="bloc"><h3>Je voudrais…</h3><div class="formule">Je voudrais + verbe &nbsp;·&nbsp; Je voudrais + nom</div>'
+    +ligne("Je voudrais manger du poisson au four, s'il vous plaît.","أريد أن آكل…","vert")
+    +ligne("Je voudrais un hachis parmentier, s'il vous plaît.","أريد…","vert")
+    +'<p class="hint">English: « Je voudrais » (I would like) is more polite than « Je veux » (I want). Say « s\'il vous plaît » at the end.</p></div>';
+   h+='<div class="bloc"><h3>Poli ou pas poli ?</h3>'
+    +ligne("Donne-moi un café !","Pas poli.","rouge")
+    +ligne("Je veux une pizza.","Pas assez poli.","rouge")
+    +ligne("Je voudrais un café, s'il vous plaît.","Poli.","vert")
+    +ligne("Est-ce que je peux avoir un café, s'il vous plaît ?","Poli.","vert")+'</div>';
+   return h;}},
+ {t:"2 · Les plats",html:function(){
+   var h='<div class="bloc"><h3>Des plats et des ingrédients</h3><p class="hint">Touche « Écouter » pour entendre la recette. Formule : <b>Pour faire … , il faut …</b></p></div><div class="plats">';
+   DISHES.forEach(function(d,i){
+     h+='<div class="plat"><span class="em">'+d.em+'</span><span class="nom">'+esc(cap(d.art))+'</span><span class="ar">'+esc(d.ar)+'</span>'
+      +'<span class="ing"><b>Ingrédients :</b> '+esc(d.ing.join(", "))+'</span>'
+      +'<button class="son-btn" data-say="'+esc("Je voudrais "+d.art+", s'il vous plaît. "+pourFaire(d))+'">🔊 Écouter</button></div>';
+   });
+   h+='</div><div class="bloc"><h3>Attention aux articles</h3><p class="hint">English: use du / de la / des / un before a dish or an ingredient.</p>'
+    +ligne("du (masculin) : du poisson, du lait, du beurre, du cassoulet","","jaune")
+    +ligne("de la (féminin) : de la purée, de la farine, de la crème","","jaune")
+    +ligne("des (pluriel) : des crêpes, des œufs, des pommes de terre","","jaune")+'</div>';
+   return h;}},
+ {t:"3 · Donner son avis",html:function(){
+   var h='<div class="bloc"><h3>👍 Appréciation</h3>'
+    +ligne("C'est bon.","إنه جيد / لذيذ","vert")+ligne("C'est très bon !","إنه لذيذ جدا","vert")+ligne("C'est excellent !","إنه ممتاز","vert")
+    +ligne("C'est délicieux.","إنه شهي / لذيذ","vert")+ligne("J'aime.","أنا أحب","vert")+ligne("J'aime beaucoup.","أحب كثيرا","vert")+ligne("J'adore.","أنا أعشق","vert")+'</div>';
+   h+='<div class="bloc"><h3>👎 Dépréciation</h3>'
+    +ligne("C'est mauvais.","إنه سيء","rouge")+ligne("C'est très mauvais !","إنه سيء جدا","rouge")+ligne("C'est horrible !","إنه فظيع","rouge")
+    +ligne("Je n'aime pas.","لا أحب","rouge")+ligne("Je n'aime pas du tout.","لا أحب على الإطلاق","rouge")+ligne("Je déteste.","أنا أكره","rouge")+'</div>';
+   h+='<div class="bloc"><h3>💬 Justification</h3><p class="hint">English: give a reason with « car » (because) or « parce que ». Too much = « trop », not enough = « pas assez ».</p>'
+    +ligne("C'est trop chaud !","ساخن زيادة عن اللزوم","jaune")+ligne("Ce n'est pas assez chaud.","ليس ساخنا بالقدر الكافي","jaune")
+    +ligne("C'est trop froid !","بارد زيادة","jaune")+ligne("C'est trop salé !","مالح زيادة","jaune")+ligne("Ce n'est pas assez salé.","ليس مالحا بالقدر الكافي","jaune")
+    +ligne("C'est trop sucré !","حلو زيادة","jaune")+ligne("Ce n'est pas assez sucré.","ليس حلوا بالقدر الكافي","jaune")
+    +ligne("C'est trop épicé !","متبل زيادة","jaune")+ligne("C'est trop cuit !","مطهو زيادة","jaune")+ligne("Ce n'est pas assez cuit.","ليس مطهوا بالقدر الكافي","jaune")+'</div>';
+   h+='<div class="bloc"><h3>Exemple complet</h3>'
+    +ligne("Je n'aime pas ce plat, car c'est trop épicé.","","")
+    +ligne("J'adore les lasagnes, car c'est délicieux !","","")+'</div>';
+   return h;}},
+ {t:"4 · L'addition",html:function(){
+   var h='<div class="bloc"><h3>Demander l\'addition</h3>'
+    +ligne("Je voudrais l'addition, s'il vous plaît !","أريد الفاتورة لو سمحت","")
+    +ligne("Je voudrais payer, c'est combien ?","أريد أن أدفع، كم الحساب؟","")
+    +ligne("Je prends …, combien coûte ça ?","كم يكلف هذا؟","")
+    +ligne("Je peux payer par carte bancaire ?","هل يمكنني الدفع بالبطاقة البنكية؟","")
+    +ligne("Vous pouvez m'apporter l'addition, s'il vous plaît ?","هل يمكنك أن تحضر لي الفاتورة؟","")+'</div>';
+   h+='<div class="bloc"><h3>Pour payer</h3><p class="hint">English: « en » for cash and currencies, « par » or « avec » for the card.</p>'
+    +ligne("A · En espèces / cash / en argent liquide 💵","ادفع نقدا","vert")
+    +ligne("B · Par carte bancaire / avec la carte bancaire / avec la carte MasterCard 💳","الدفع بالبطاقة البنكية","vert")
+    +ligne("en euro (€) · en dollar ($) · en livre égyptienne (£E)","","jaune")+'</div>';
+   h+='<div class="bloc"><h3>Qui est dans le restaurant ? Qu\'est-ce qu\'il fait ?</h3>'
+    +ligne("1. Le serveur : il apporte le menu, il apporte les plats, il apporte l'addition, il place les clients. 🍽️","","")
+    +ligne("2. Le cuisinier : il prépare les repas. 🧑‍🍳","","")
+    +ligne("3. Le caissier : il prépare l'addition. 🧾","","")
+    +ligne("4. Le client : il commande. Il paie l'addition. 🙋","","")+'</div>';
+   return h;}}
+];
+function ligne(fr,ar,cls){
+  return '<div class="ligne '+(cls||"")+'"><span class="t">'+esc(fr)+'</span>'
+   +'<button class="son-btn" data-say="'+esc(fr)+'">🔊 Écouter</button>'
+   +(ar?'<span class="ar">'+esc(ar)+'</span>':'')+'</div>';
+}
+
+/* ============ LEÇON ============ */
+var leconIdx=0;
+function afficherLecon(i){
+  leconIdx=Math.max(0,Math.min(LECON.length-1,i));
+  var o=$("onglets");o.innerHTML="";
+  LECON.forEach(function(s,k){
+    var b=document.createElement("button");b.className="onglet";b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",k===leconIdx?"true":"false");b.textContent=s.t;
+    b.addEventListener("click",function(){taire();afficherLecon(k);});o.appendChild(b);
+  });
+  $("lecon-contenu").innerHTML=LECON[leconIdx].html();
+  $("btn-lecon-prec").hidden=leconIdx===0;
+  $("btn-lecon-suiv").hidden=leconIdx===LECON.length-1;
+  $("btn-lecon-exo").hidden=leconIdx!==LECON.length-1;
+  window.scrollTo(0,0);
+}
+
+/* ============ VERBES ============ */
+var verbeIdx=0;
+function afficherVerbes(){
+  var l=$("verbes-liste");l.innerHTML="";
+  VERBES.forEach(function(v,i){
+    var b=document.createElement("button");b.className="vchip";b.setAttribute("aria-pressed",i===verbeIdx?"true":"false");
+    b.innerHTML=esc(v.v)+"<small>"+esc(v.ar)+"</small>";
+    b.addEventListener("click",function(){verbeIdx=i;afficherVerbes();dire(v.v+". "+v.ex);});
+    l.appendChild(b);
+  });
+  var v=VERBES[verbeIdx];
+  $("v-titre").textContent=v.v+" — "+v.ar;
+  $("v-note").textContent=(v.note||"")+(v.note?" ":"")+"Exemple : "+v.ex;
+  var c=$("v-conj");c.innerHTML="";
+  // ordre : colonne gauche je/tu/il ; colonne droite nous/vous/ils
+  [0,3,1,4,2,5].forEach(function(i){
+    var d=document.createElement("div");
+    var p=pronForm(i,v.f[i]);
+    var m=p.match(/^(j'|je |tu |il \/ elle |nous |vous |ils \/ elles )(.*)$/);
+    d.innerHTML=esc(m[1])+"<b>"+esc(m[2])+"</b>";
+    d.style.cursor="pointer";d.setAttribute("role","button");d.tabIndex=0;
+    d.addEventListener("click",function(){dire(pronDit(i,v.f[i]),0.8);});
+    c.appendChild(d);
+  });
+}
+function ecouterVerbe(){
+  var v=VERBES[verbeIdx];
+  var t=v.f.map(function(f,i){return pronDit(i,f);}).join(". ");
+  dire(v.v+". "+t,0.8);
+}
+
+/* ============ EXERCICES ============ */
+var CATS=[
+ {id:"pol",nom:"Demander poliment",em:"🙏"},
+ {id:"plat",nom:"Plats et articles",em:"🍽️"},
+ {id:"avis",nom:"Avis et justification",em:"👍"},
+ {id:"add",nom:"L'addition",em:"💳"},
+ {id:"verb",nom:"Les verbes",em:"🔤"},
+ {id:"mix",nom:"Mélange (12 questions)",em:"🎲"}
+];
+// ch[0] = bonne réponse
+var Q=[
+ {c:"pol",k:"Choisis la forme polie.",p:"___ un café, s'il vous plaît.",ch:["Je voudrais","Je veux","Donne-moi","Tu as"]},
+ {c:"pol",k:"Choisis la bonne forme.",p:"Est-ce que je ___ avoir une pizza 4 fromages ?",ch:["peux","peut","peuvent","pouvons"]},
+ {c:"pol",k:"Choisis la bonne forme.",p:"Est-ce que je ___ payer avec la carte bancaire ?",ch:["pourrais","pourrait","pouvais","pourrons"]},
+ {c:"pol",k:"Choisis la bonne forme.",p:"Est-ce que vous ___ des crêpes sucrées ?",ch:["avez","as","ai","ont"]},
+ {c:"pol",k:"Choisis le bon article.",p:"Est-ce qu'il y a ___ portions de frites ?",ch:["des","du","de la","au"]},
+ {c:"pol",k:"Tu es client. Choisis la phrase la plus polie.",p:"___",ch:["Je voudrais une pizza, s'il vous plaît.","Je veux une pizza.","Donne-moi une pizza !","Une pizza, vite !"]},
+ {c:"pol",k:"Je voudrais + verbe.",p:"Je voudrais ___ du poisson au four, s'il vous plaît.",ch:["manger","mange","mangeons","mangé"]},
+ {c:"pol",k:"Choisis la phrase polie pour demander à payer.",p:"___",ch:["Je voudrais payer, c'est combien ?","Je paie vite !","Donne l'addition !","Tu paies maintenant."]},
+
+ {c:"plat",k:"Choisis le bon article.",p:"Pour faire ___ crêpes, il faut de la farine, des œufs et du lait.",ch:["des","du","de la","un"]},
+ {c:"plat",k:"Choisis le bon article.",p:"Pour faire ___ purée, il faut des pommes de terre, du beurre et du lait.",ch:["de la","du","des","un"]},
+ {c:"plat",k:"Choisis l'ingrédient.",p:"Pour faire du hachis parmentier, il faut de la viande hachée et des ___.",ch:["pommes de terre","haricots blancs secs","pâte feuilletée","poudre de curry"]},
+ {c:"plat",k:"Choisis l'ingrédient.",p:"Le cassoulet, c'est de la viande avec des ___ blancs secs.",ch:["haricots","pommes","œufs","crêpes"]},
+ {c:"plat",k:"Choisis le bon article.",p:"Je voudrais ___ poulet au curry, s'il vous plaît.",ch:["du","de la","des","une"]},
+ {c:"plat",k:"Choisis le bon mot.",p:"Pour le gratin de poisson, il faut du poisson blanc et de la ___ fraîche.",ch:["crème","farine","poudre","pâte"]},
+ {c:"plat",k:"Choisis le bon mot.",p:"Le mille-feuilles est fait avec de la pâte feuilletée et de la crème ___.",ch:["chantilly","hachée","feuilletée","cuite"]},
+ {c:"plat",k:"Choisis le bon article.",p:"Je voudrais ___ lasagnes, s'il vous plaît.",ch:["des","du","de la","un"]},
+
+ {c:"avis",k:"Tu adores les lasagnes. Que dis-tu ?",p:"___",ch:["C'est délicieux !","C'est horrible !","Je déteste ça.","Ce n'est pas bon."]},
+ {c:"avis",k:"Classe la phrase.",p:"« Je n'aime pas du tout le poisson. » C'est une ___.",ch:["dépréciation","appréciation","justification"]},
+ {c:"avis",k:"Classe la phrase.",p:"« Car c'est trop salé ! » C'est une ___.",ch:["justification","appréciation","dépréciation"]},
+ {c:"avis",k:"Classe la phrase.",p:"« J'aime beaucoup ce plat. » C'est une ___.",ch:["appréciation","dépréciation","justification"]},
+ {c:"avis",k:"Le plat est brûlant.",p:"C'est trop ___ !",ch:["chaud","froid","salé","sucré"]},
+ {c:"avis",k:"Il n'y a presque pas de sel dans la soupe.",p:"Ce n'est pas assez ___.",ch:["salé","sucré","cuit","chaud"]},
+ {c:"avis",k:"Le poulet est encore cru.",p:"Ce n'est pas assez ___.",ch:["cuit","chaud","épicé","sucré"]},
+ {c:"avis",k:"Choisis le mot pour justifier.",p:"Je n'aime pas ce plat, ___ c'est trop épicé.",ch:["car","mais","ou","donc"]},
+ {c:"avis",k:"Choisis le verbe.",p:"Ce plat est horrible ! Je ___ ça.",ch:["déteste","adore","aime beaucoup","aime"]},
+
+ {c:"add",k:"Choisis la bonne forme.",p:"Je voudrais ___, c'est combien ?",ch:["payer","paie","payez","payons"]},
+ {c:"add",k:"Choisis la bonne préposition.",p:"Je peux payer ___ carte bancaire ?",ch:["par","en","de","à"]},
+ {c:"add",k:"Choisis la bonne préposition.",p:"Je paie ___ espèces.",ch:["en","par","sur","de"]},
+ {c:"add",k:"Accorde l'adjectif.",p:"Je paie en livre ___.",ch:["égyptienne","égyptien","égyptiens","égyptiennes"]},
+ {c:"add",k:"Choisis la bonne forme.",p:"Vous pouvez m'___ l'addition, s'il vous plaît ?",ch:["apporter","apportez","apporte","apportons"]},
+ {c:"add",k:"Qui fait quoi ?",p:"Qui prépare les repas ? ___",ch:["Le cuisinier","Le serveur","Le caissier","Le client"]},
+ {c:"add",k:"Qui fait quoi ?",p:"Qui prépare l'addition ? ___",ch:["Le caissier","Le cuisinier","Le client","Le serveur"]},
+ {c:"add",k:"Qui fait quoi ?",p:"Qui commande le repas ? ___",ch:["Le client","Le serveur","Le cuisinier","Le caissier"]},
+
+ {c:"verb",k:"Conjugue au présent : commencer.",p:"Nous ___ à huit heures.",ch:["commençons","commencons","commençez","commencent"]},
+ {c:"verb",k:"Conjugue au présent : manger.",p:"Nous ___ du poisson avec du riz.",ch:["mangeons","mangons","mangez","mangent"]},
+ {c:"verb",k:"Conjugue au présent : payer.",p:"Tu ___ combien pour ce livre ?",ch:["paies","paiez","paient","payons"]},
+ {c:"verb",k:"Conjugue au présent : offrir.",p:"Ils ___ un joli cadeau à leur prof.",ch:["offrent","offrons","offres","offre"]},
+ {c:"verb",k:"Conjugue au présent : prendre.",p:"Je ___ du poisson avec du riz.",ch:["prends","prend","prenons","prennent"]},
+ {c:"verb",k:"Conjugue au présent : comprendre.",p:"Vous ___ le menu ?",ch:["comprenez","comprends","comprennent","comprend"]},
+ {c:"verb",k:"Conjugue au présent : servir.",p:"Le serveur ___ les plats.",ch:["sert","sers","servent","servons"]},
+ {c:"verb",k:"Conjugue au présent : mettre.",p:"Elles ___ la table.",ch:["mettent","mettons","mets","met"]},
+ {c:"verb",k:"Conjugue au présent : coûter.",p:"Combien ___ cette pizza ?",ch:["coûte","coûtes","coûtent","coûtons"]},
+ {c:"verb",k:"Conjugue au présent : commander.",p:"Ils ___ deux crêpes.",ch:["commandent","commande","commandons","commandez"]},
+ {c:"verb",k:"Conjugue au présent : goûter.",p:"Je ___ le gâteau.",ch:["goûte","goûtes","goûtons","goûtent"]},
+ {c:"verb",k:"Conjugue au présent : comparer.",p:"Nous ___ les prix.",ch:["comparons","comparent","comparez","compare"]},
+ {c:"verb",k:"Conjugue au présent : apporter.",p:"Le serveur ___ le menu.",ch:["apporte","apportes","apportons","apportent"]},
+ {c:"verb",k:"Conjugue au présent : préparer.",p:"Le cuisinier ___ les repas.",ch:["prépare","prépares","préparons","préparez"]}
+];
+var E={liste:[],i:0,score:0,bon:0,cat:null,verrou:false};
+function afficherCats(){
+  $("exo-choix-cat").hidden=false;$("exo-carte").hidden=true;$("exo-fin").hidden=true;
+  var b=$("cat-btns");b.innerHTML="";
+  CATS.forEach(function(c){
+    var n=c.id==="mix"?12:Q.filter(function(q){return q.c===c.id;}).length;
+    var x=document.createElement("button");x.className="bouton"+(c.id==="mix"?" jaune":c.id==="verb"?" vert":"");
+    x.innerHTML=c.em+" "+esc(c.nom)+'<br><small style="font-weight:700;opacity:.85">'+n+' questions</small>';
+    x.addEventListener("click",function(){lancerExo(c.id);});b.appendChild(x);
+  });
+  $("exo-score").textContent="0";
+}
+function lancerExo(cat){
+  E.cat=cat;
+  var l=cat==="mix"?melange(Q).slice(0,12):melange(Q.filter(function(q){return q.c===cat;}));
+  E.liste=l;E.i=0;E.score=0;E.bon=0;
+  $("exo-choix-cat").hidden=true;$("exo-fin").hidden=true;$("exo-carte").hidden=false;
+  var c=CATS.filter(function(x){return x.id===cat;})[0];
+  $("exo-titre").textContent="Exercice · "+c.nom;
+  $("exo-score").textContent="0";
+  questionExo();
+}
+function phraseComplete(q){return q.p.replace("___",q.ch[0]);}
+function questionExo(){
+  var q=E.liste[E.i];E.verrou=false;
+  $("exo-num").textContent="Question "+(E.i+1)+"/"+E.liste.length;
+  $("exo-consigne").textContent=q.k;
+  $("exo-phrase").innerHTML=esc(q.p).replace("___",'<span class="trou">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  $("exo-feedback").textContent="";$("exo-feedback").className="feedback";
+  $("exo-corrige").textContent="";
+  $("btn-exo-suivant").hidden=true;
+  var c=$("exo-choix");c.innerHTML="";
+  melange(q.ch).forEach(function(r){
+    var b=document.createElement("button");b.className="bouton";b.textContent=r;
+    b.addEventListener("click",function(){repondreExo(b,r);});c.appendChild(b);
+  });
+}
+function repondreExo(btn,r){
+  if(E.verrou)return;E.verrou=true;
+  var q=E.liste[E.i],ok=(r===q.ch[0]);
+  var tous=$("exo-choix").querySelectorAll("button");
+  tous.forEach(function(b){b.disabled=true;if(b.textContent===q.ch[0])b.classList.add("juste");});
+  var full=phraseComplete(q);
+  $("exo-phrase").innerHTML=esc(q.p).replace("___",'<span class="trou">'+esc(q.ch[0])+'</span>');
+  if(ok){E.score+=10;E.bon++;bip("ok");$("exo-feedback").textContent="Correct !";$("exo-feedback").className="feedback ok";}
+  else{btn.classList.add("faux");bip("ko");$("exo-feedback").textContent="Pas tout à fait.";$("exo-feedback").className="feedback ko";}
+  $("exo-corrige").textContent="✔ "+full;
+  $("exo-score").textContent=E.score;
+  dire(full.replace(/^___$/,""),0.85);
+  var s=$("btn-exo-suivant");s.hidden=false;s.textContent=(E.i===E.liste.length-1)?"Voir mon résultat →":"Suivant →";
+}
+function suivantExo(){
+  taire();
+  if(E.i<E.liste.length-1){E.i++;questionExo();window.scrollTo(0,0);}
+  else finExo();
+}
+function finExo(){
+  $("exo-carte").hidden=true;$("exo-fin").hidden=false;
+  var n=E.liste.length,p=E.bon/n;
+  var et=p>=0.9?3:p>=0.7?2:p>=0.4?1:0;
+  document.querySelectorAll("#exo-etoiles span").forEach(function(s,k){s.classList.toggle("gagne",k<et);});
+  $("exo-fin-titre").textContent=p>=0.9?"Excellent !":p>=0.7?"Très bien !":p>=0.4?"Bien, continue !":"Courage, réessaie !";
+  $("exo-fin-score").textContent=E.bon+" / "+n;
+  $("exo-fin-detail").textContent=E.score+" points";
+  if(p>=0.7)confettis(40);
+}
+
+/* ============ JEU : LE SERVICE ============ */
+var J={rondes:[],i:0,score:0,vies:3,bon:0,serie:0,verrou:true,t0:0,duree:14000,ronde:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function fabrique(){
+  var R=[];
+  // plats
+  melange(DISHES).slice(0,2).forEach(function(d){
+    var ch=melange([d].concat(melange(DISHES.filter(function(x){return x!==d;})).slice(0,3)));
+    R.push({cl:"🧑",bulle:"Je voudrais "+d.art+", s'il vous plaît.",q:"Quel plat apportes-tu ?",
+      cartes:ch.map(function(x){return {em:x.em,t:cap(x.nom),ok:x===d};}),
+      corr:"Je voudrais "+d.art+", s'il vous plaît."});
+  });
+  // avis
+  var bons=["C'est délicieux !","J'adore les crêpes !","C'est excellent !","J'aime beaucoup ce plat.","C'est très bon !"];
+  var mauvais=["C'est horrible !","Je déteste le poisson.","Je n'aime pas du tout ça.","C'est très mauvais !"];
+  [true,false].forEach(function(pos){
+    var ph=pick(pos?bons:mauvais);
+    R.push({cl:pos?"😋":"😖",bulle:ph,q:"Le client aime ou n'aime pas ?",
+      cartes:melange([{em:"👍",t:"Il aime",ok:pos},{em:"👎",t:"Il n'aime pas",ok:!pos}]),
+      corr:ph+(pos?" (appréciation)":" (dépréciation)")});
+  });
+  // problèmes
+  var PB=[["C'est trop salé !","🧂","Trop de sel"],["C'est trop épicé !","🌶️","Trop d'épices"],["C'est trop sucré !","🍬","Trop de sucre"],
+          ["Ce n'est pas assez salé.","🥄","Il manque du sel"],["Ce n'est pas assez cuit.","🥩","C'est encore cru"]];
+  melange(PB).slice(0,2).forEach(function(p){
+    var ch=melange(PB.slice(0).filter(function(x){return x!==p;})).slice(0,3).concat([p]);
+    R.push({cl:"😕",bulle:p[0],q:"Quel est le problème ?",
+      cartes:melange(ch).map(function(x){return {em:x[1],t:x[2],ok:x===p};}),corr:p[0]+"  →  "+p[2]});
+  });
+  // paiement
+  var PA=[["Je peux payer par carte bancaire ?","💳","carte bancaire"],["Je paie en espèces.","💵","espèces"],["Je paie en dollar.","💲","dollar"],
+          ["Je paie en livre égyptienne.","£E","livre égyptienne"],["Je paie en euro.","€","euro"]];
+  melange(PA).slice(0,2).forEach(function(p){
+    var ch=melange(PA.filter(function(x){return x!==p;})).slice(0,3).concat([p]);
+    R.push({cl:"🧾",bulle:p[0],q:"Comment le client paie ?",
+      cartes:melange(ch).map(function(x){return {em:x[1],t:cap(x[2]),ok:x===p};}),corr:p[0]});
+  });
+  // ingrédients
+  melange(DISHES.filter(function(d){return d.ing.length>=2;})).slice(0,2).forEach(function(d){
+    var last=d.ing[d.ing.length-1],avant=d.ing.slice(0,-1).join(", ");
+    var dis=melange(RARES.filter(function(x){return d.ing.indexOf(x)<0;})).slice(0,3);
+    R.push({cl:"🧑‍🍳",bulle:"Pour faire "+d.art+", il faut "+avant+" et …",q:"Qu'est-ce qui manque ?",
+      cartes:melange([last].concat(dis)).map(function(x){return {em:"",t:x,ok:x===last};}),corr:pourFaire(d)});
+  });
+  // politesse
+  var obj=pick([["un café","un café"],["une pizza","une pizza"],["des crêpes","des crêpes"],["de l'eau","de l'eau"]]);
+  var bonne=pick(["Je voudrais "+obj[0]+", s'il vous plaît.","Est-ce que je peux avoir "+obj[0]+", s'il vous plaît ?"]);
+  R.push({cl:"🙋",bulle:"Ton tour : demande "+obj[0]+".",q:"Quelle phrase est polie ?",
+    cartes:melange([{em:"",t:bonne,ok:true},{em:"",t:"Donne-moi "+obj[0]+" !",ok:false},{em:"",t:"Je veux "+obj[0]+".",ok:false}]),corr:bonne});
+  // rôles
+  var RO=[["J'apporte le menu et les plats.","🍽️","Le serveur"],["Je prépare les repas.","🧑‍🍳","Le cuisinier"],["Je prépare l'addition.","🧾","Le caissier"],["Je commande une pizza.","🙋","Le client"]];
+  var r=pick(RO);
+  R.push({cl:r[1],bulle:r[0],q:"Qui parle ?",cartes:melange(RO).map(function(x){return {em:x[1],t:x[2],ok:x===r};}),corr:r[0]+"  →  "+r[2]});
+  return melange(R).slice(0,12);
+}
+function majVies(){var s="";for(var i=0;i<3;i++)s+=i<J.vies?"❤️":"🖤";$("jeu-vies").textContent=s;}
+function lancerJeu(){
+  J.rondes=fabrique();J.i=0;J.score=0;J.vies=3;J.bon=0;J.serie=0;
+  $("jeu-score").textContent="0";majVies();
+  $("jeu-intro").hidden=true;$("jeu-table").hidden=false;
+  rondeJeu();
+}
+function rondeJeu(){
+  var r=J.rondes[J.i];J.ronde=r;J.verrou=false;
+  $("jeu-num").textContent=(J.i+1)+"/"+J.rondes.length;
+  $("jeu-client").textContent=r.cl;
+  $("jeu-bulle").textContent="« "+r.bulle+" »";
+  $("jeu-q").textContent=r.q;
+  $("jeu-feedback").textContent="";$("jeu-feedback").className="feedback";
+  $("jeu-corrige").textContent="";$("btn-jeu-suivant").hidden=true;
+  var c=$("jeu-cartes");c.innerHTML="";
+  r.cartes.forEach(function(x){
+    var b=document.createElement("button");b.className="bouton";
+    b.innerHTML=(x.em?'<span class="em">'+esc(x.em)+'</span>':"")+"<span>"+esc(x.t)+"</span>";
+    b.addEventListener("click",function(){repondreJeu(b,x);});
+    b._ok=x.ok;c.appendChild(b);
+  });
+  var barre=$("jeu-barre");barre.style.width="100%";barre.style.background="";
+  J.t0=Date.now();arreterTimer();
+  timer=setInterval(function(){
+    var reste=J.duree-(Date.now()-J.t0);
+    barre.style.width=Math.max(0,reste/J.duree*100)+"%";
+    if(reste<4500)barre.style.background="#cf4f4a";
+    if(reste<=0){arreterTimer();finRonde(null,false,true);}
+  },100);
+  dire(r.bulle,0.9);
+}
+function repondreJeu(btn,x){
+  if(J.verrou)return;arreterTimer();
+  finRonde(btn,x.ok,false);
+}
+function finRonde(btn,ok,tempsEcoule){
+  if(J.verrou)return;J.verrou=true;
+  $("jeu-cartes").querySelectorAll("button").forEach(function(b){b.disabled=true;if(b._ok)b.classList.add("juste");});
+  var r=J.ronde;
+  if(ok){
+    var reste=Math.max(0,J.duree-(Date.now()-J.t0));
+    J.serie++;J.bon++;
+    var gain=10+Math.min(J.serie-1,5)+Math.round(reste/J.duree*5);
+    J.score+=gain;$("jeu-score").textContent=J.score;
+    $("jeu-feedback").textContent="Bien servi ! +"+gain+(J.serie>1?"  (série x"+J.serie+")":"");$("jeu-feedback").className="feedback ok";bip("ok");
+  }else{
+    if(btn)btn.classList.add("faux");
+    J.serie=0;J.vies--;majVies();
+    $("jeu-feedback").textContent=tempsEcoule?"Temps écoulé !":"Oups, ce n'est pas ça.";$("jeu-feedback").className="feedback ko";bip("ko");
+  }
+  $("jeu-corrige").textContent="✔ "+r.corr;
+  var s=$("btn-jeu-suivant");s.hidden=false;
+  s.textContent=(J.vies<=0||J.i>=J.rondes.length-1)?"Voir le résultat →":"Client suivant →";
+  if(!ok)dire(r.corr.replace("  →  "," : "),0.88);
+}
+function suivantJeu(){
+  taire();
+  if(J.vies<=0||J.i>=J.rondes.length-1){finJeu();return;}
+  J.i++;rondeJeu();window.scrollTo(0,0);
+}
+function finJeu(){
+  arreterTimer();
+  var n=J.bon,et=n>=11?3:n>=8?2:n>=5?1:0;
+  document.querySelectorAll("#fin-etoiles span").forEach(function(s,k){s.classList.toggle("gagne",k<et);});
+  $("fin-pastille").textContent=J.vies<=0?"Le restaurant ferme":"Service terminé";
+  $("fin-titre").textContent=et===3?"Service parfait !":et===2?"Très bon service !":et===1?"Bon début !":"Courage !";
+  $("fin-score").textContent=J.score;
+  $("fin-detail").textContent=n+" clients bien servis sur "+J.rondes.length+" · points";
+  montrer("ecran-fin");
+  if(et>=2)confettis(50);
+}
+
+/* ============ BRANCHEMENTS ============ */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==document){
+    if(t.getAttribute&&t.hasAttribute("data-say")){dire(t.getAttribute("data-say"),0.85);return;}
+    if(t.getAttribute&&t.hasAttribute("data-menu")){menu();return;}
+    t=t.parentNode;
+  }
+});
+document.querySelectorAll(".son-btn[id^=btn-son]").forEach(function(b){b.addEventListener("click",basculerSon);});
+$("btn-lecon").addEventListener("click",function(){afficherLecon(0);montrer("ecran-lecon");});
+$("btn-lecon-prec").addEventListener("click",function(){taire();afficherLecon(leconIdx-1);});
+$("btn-lecon-suiv").addEventListener("click",function(){taire();afficherLecon(leconIdx+1);});
+$("btn-lecon-exo").addEventListener("click",function(){taire();afficherCats();montrer("ecran-exo");});
+$("btn-verbes").addEventListener("click",function(){afficherVerbes();montrer("ecran-verbes");});
+$("btn-v-ecouter").addEventListener("click",ecouterVerbe);
+$("btn-v-exo").addEventListener("click",function(){taire();afficherCats();montrer("ecran-exo");lancerExo("verb");});
+$("btn-exo").addEventListener("click",function(){afficherCats();montrer("ecran-exo");});
+$("btn-exo-retour").addEventListener("click",menu);
+$("btn-exo-suivant").addEventListener("click",suivantExo);
+$("btn-exo-rejouer").addEventListener("click",function(){lancerExo(E.cat);});
+$("btn-exo-themes").addEventListener("click",function(){afficherCats();});
+$("btn-jeu").addEventListener("click",function(){arreterTimer();$("jeu-intro").hidden=false;$("jeu-table").hidden=true;$("jeu-score").textContent="0";J.vies=3;majVies();$("jeu-num").textContent="1/12";montrer("ecran-jeu");});
+$("btn-jeu-go").addEventListener("click",lancerJeu);
+$("btn-jeu-retour").addEventListener("click",menu);
+$("btn-jeu-suivant").addEventListener("click",suivantJeu);
+$("btn-jeu-ecouter").addEventListener("click",function(){if(J.ronde)dire(J.ronde.bulle,0.85);});
+$("btn-rejouer").addEventListener("click",function(){montrer("ecran-jeu");lancerJeu();});
+majSon();
+})();
+</script>
+</body>
+</html>
