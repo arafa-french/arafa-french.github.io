@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>Les Directions - Français, 5ème primaire</title>
+<style>
+:root{
+  --encre:#22303f; --encre2:#5d6e80; --creme:#fbf6ec; --carte:#fffdf8;
+  --bleu:#2f6fb2; --bleu-clair:#e8f1fa; --jaune:#f2b23e; --jaune-clair:#fdf3d9;
+  --vert:#3f9b6a; --vert-clair:#e7f5ec; --rouge:#cf4f4a; --rouge-clair:#fdecea;
+  --violet:#7b4fa8; --violet-clair:#f1e9fb; --rose:#d9548a;
+  --bord:#e8dfcd; --bord2:#d6c9ae;
+  --ombre:0 10px 28px rgba(34,48,63,.10), 0 2px 6px rgba(34,48,63,.05);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--encre);
+  background:
+    radial-gradient(circle at 10% 6%, #fff7e2 0%, rgba(255,247,226,0) 46%),
+    radial-gradient(circle at 90% 94%, #e6f0fa 0%, rgba(230,240,250,0) 46%),
+    var(--creme);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.42;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+#app{max-width:960px;margin:0 auto;padding:14px 14px 26px;min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+.ecran{display:none;flex:1;flex-direction:column;gap:14px}
+.ecran.actif{display:flex}
+.carte{background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);padding:18px 16px;border:1px solid rgba(232,223,205,.7)}
+
+/* ---------- ACCUEIL ---------- */
+.accueil{justify-content:center;align-items:center;text-align:center;gap:14px;padding-top:4px}
+.pastille{display:inline-block;background:var(--violet-clair);color:var(--violet);font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid #e2d3f5}
+h1{margin:0;font-size:clamp(30px,8.4vw,46px);line-height:1.06;letter-spacing:-.6px}
+.sous-titre{margin:0;color:var(--encre2);font-size:clamp(14px,3.9vw,18px);font-weight:600}
+.regles{display:flex;flex-direction:column;gap:10px;width:100%;max-width:470px;margin-top:2px}
+.regle{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:16px;padding:10px 14px;text-align:left;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.regle .ic{flex:0 0 40px;height:40px;display:grid;place-items:center;font-size:24px}
+.regle p{margin:0;font-size:clamp(14.5px,4vw,17px);font-weight:800;color:var(--encre)}
+.regle p span{display:block;font-weight:600;color:var(--encre2);font-size:.86em}
+.boutons-accueil{display:flex;flex-direction:column;gap:12px;width:100%;max-width:470px}
+.bouton{appearance:none;border:0;cursor:pointer;font-weight:800;letter-spacing:.3px;
+  background:var(--bleu);color:#fff;border-radius:18px;padding:0 26px;min-height:62px;
+  font-size:clamp(18px,4.9vw,22px);box-shadow:0 8px 0 #23538a, 0 12px 22px rgba(47,111,178,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.bouton:active{transform:translateY(4px);box-shadow:0 4px 0 #23538a, 0 6px 14px rgba(47,111,178,.28)}
+.bouton.jaune{background:var(--jaune);color:#3a2a06;box-shadow:0 8px 0 #c68a1c, 0 12px 22px rgba(242,178,62,.3)}
+.bouton.jaune:active{box-shadow:0 4px 0 #c68a1c, 0 6px 14px rgba(242,178,62,.3)}
+.bouton.violet{background:var(--violet);color:#fff;box-shadow:0 8px 0 #57367c, 0 12px 22px rgba(123,79,168,.28)}
+.bouton.violet:active{box-shadow:0 4px 0 #57367c, 0 6px 14px rgba(123,79,168,.28)}
+.bouton.discret{background:#fff;color:var(--bleu);box-shadow:0 4px 0 #d9e3ee;font-size:clamp(15px,4vw,17px);
+  min-height:52px;padding:0 22px;font-weight:800;border:1px solid var(--bord)}
+.bouton.discret:active{box-shadow:0 2px 0 #d9e3ee}
+.bouton:focus-visible,.son-btn:focus-visible,.retour:focus-visible,.zone:focus-visible,.pad-btn:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.hint{margin:0;color:#8d7f68;font-size:clamp(12px,3.3vw,13.5px);font-weight:600;font-style:italic;line-height:1.35}
+.signature{color:#9a8b74;font-size:12.5px;font-weight:600;letter-spacing:.4px;margin:2px 0 0}
+.son-ligne{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.son-btn{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;color:var(--encre2);
+  border-radius:999px;min-height:44px;padding:0 14px;font-size:13.5px;font-weight:800}
+.son-btn[aria-pressed="true"]{border-color:var(--bleu);color:var(--bleu);background:var(--bleu-clair)}
+
+/* ---------- HUD ---------- */
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jauge{display:flex;flex-direction:column;gap:1px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:14px;padding:5px 11px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.jauge .lab{font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#9a8b74}
+.jauge .val{font-size:clamp(15px,4.2vw,19px);font-weight:800;line-height:1.1}
+.jauge.score .val{color:var(--violet)}
+.retour{appearance:none;cursor:pointer;background:#fff;border:2px solid var(--bord2);color:var(--encre);
+  border-radius:999px;min-height:44px;padding:0 14px;font-size:14px;font-weight:800}
+.hud .pousse{margin-left:auto}
+
+/* ---------- CONSIGNE ---------- */
+.consigne{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:18px;padding:12px 14px;box-shadow:var(--ombre);flex-wrap:wrap}
+.consigne .txt{flex:1 1 220px;min-width:0}
+.phrase{margin:0;font-size:clamp(19px,5vw,26px);font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.ecouter{appearance:none;cursor:pointer;background:var(--violet-clair);border:2px solid #e2d3f5;color:var(--violet);
+  border-radius:16px;min-height:52px;min-width:56px;padding:0 16px;font-size:22px;font-weight:800}
+.ecouter:active{transform:translateY(2px)}
+
+/* ---------- SCÈNE (Jeu 1) ---------- */
+.scene{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;
+  border:2px solid var(--bord);box-shadow:var(--ombre);
+  background:linear-gradient(#e8f2ff 0%,#f2f9ff 58%,#dcefcf 58%,#cfe8c0 100%);
+  font-size:clamp(20px,6vw,50px);touch-action:manipulation}
+.deco{position:absolute;left:0;right:0;top:0;pointer-events:none;opacity:.85}
+.scene .sol{position:absolute;left:0;right:0;top:58%;height:2px;background:rgba(63,155,106,.25)}
+.objet{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none;pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(34,48,63,.18))}
+.zone{position:absolute;transform:translate(-50%,-50%);width:max(46px,1.9em);height:max(46px,1.9em);border-radius:50%;
+  border:3px dashed rgba(47,111,178,.6);background:rgba(255,255,255,.6);cursor:pointer;padding:0;
+  display:grid;place-items:center;font-size:.72em;font-weight:900;color:transparent;
+  transition:transform .12s, background .12s, border-color .12s;touch-action:manipulation}
+.zone:hover:not(:disabled){background:#fff;border-color:var(--bleu);transform:translate(-50%,-50%) scale(1.08)}
+.zone.bonne{border:3px solid var(--vert);background:var(--vert-clair);color:var(--vert);
+  box-shadow:0 0 0 7px rgba(63,155,106,.16);animation:pop .3s ease}
+.zone.bonne::after{content:"✓"}
+.zone.fausse{border:3px solid var(--rouge);background:var(--rouge-clair);color:var(--rouge);animation:secoue .4s}
+.zone.fausse::after{content:"✗"}
+.zone:disabled{cursor:default}
+.chat{position:absolute;transform:translate(-50%,-50%);line-height:0;z-index:8;animation:pop .32s ease;
+  filter:drop-shadow(0 4px 6px rgba(34,48,63,.2))}
+.feedback{margin:0;min-height:26px;text-align:center;font-size:clamp(15px,4vw,18px);font-weight:800}
+.feedback.ok{color:var(--vert)}
+.feedback.ko{color:var(--rouge)}
+.bas-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- GRILLE (Jeu 2) ---------- */
+.terrain{position:relative;width:100%;max-width:540px;margin:0 auto;background:#eaf4ff;
+  border:2px solid var(--bord);border-radius:20px;padding:6px;box-shadow:var(--ombre)}
+.grille{position:relative;display:grid;gap:3px}
+.cell{border-radius:8px;background:linear-gradient(#eef8e6,#dff0cf);display:grid;place-items:center;
+  font-size:clamp(13px,3.4vw,22px);line-height:1}
+.cell.mur{background:linear-gradient(#d9ecd0,#c3dfae);box-shadow:inset 0 0 0 2px rgba(63,155,106,.18)}
+.cell.but{background:linear-gradient(#fff6d9,#ffe9a8)}
+.pion{position:absolute;transform:translate(-50%,-50%);z-index:6;transition:left .18s ease, top .18s ease;
+  display:grid;place-items:center;pointer-events:none}
+.pion .tete{font-size:clamp(16px,4.2vw,30px);line-height:0;filter:drop-shadow(0 3px 4px rgba(34,48,63,.22))}
+.pion .fleche{width:1em;height:1em;display:block;transition:transform .18s ease}
+.pion.secoue{animation:secoue .4s}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:540px;margin:0 auto}
+.pad-btn{appearance:none;cursor:pointer;border:0;border-radius:18px;background:var(--violet);color:#fff;
+  min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-weight:800;font-size:clamp(12px,3.3vw,15px);letter-spacing:.3px;
+  box-shadow:0 7px 0 #57367c, 0 10px 18px rgba(123,79,168,.25);transition:transform .08s, box-shadow .08s;padding:6px 4px}
+.pad-btn .g{font-size:clamp(20px,5vw,26px);line-height:1}
+.pad-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #57367c}
+.pad-btn.droit{background:var(--bleu);box-shadow:0 7px 0 #23538a, 0 10px 18px rgba(47,111,178,.25)}
+.pad-btn.droit:active{box-shadow:0 3px 0 #23538a}
+
+/* ---------- CARTES DES MOTS ---------- */
+.mots-titre{grid-column:1/-1;margin:8px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--violet)}
+.mots-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mot-carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:10px;
+  box-shadow:var(--ombre);cursor:pointer;text-align:center;appearance:none;font-family:inherit;
+  display:flex;flex-direction:column;gap:6px;transition:transform .1s, box-shadow .1s}
+.mot-carte:active{transform:translateY(2px)}
+.mot-carte .ill{width:100%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(#f2f9ff,#eaf6dd);display:block}
+.mot-carte .mot{font-size:clamp(17px,4.3vw,20px);font-weight:800;color:var(--violet);letter-spacing:-.2px;line-height:1.15}
+.mot-carte .sens{font-size:13px;font-weight:700;color:var(--encre2)}
+.mot-carte .ex{font-size:12.5px;color:#8d7f68;font-weight:600;font-style:italic;line-height:1.3}
+
+/* ---------- FIN ---------- */
+.fin{align-items:center;justify-content:center;text-align:center;gap:14px}
+.etoiles{display:flex;gap:8px;justify-content:center;font-size:clamp(34px,10vw,52px);line-height:1}
+.etoiles span{filter:grayscale(1);opacity:.28;transition:filter .3s, opacity .3s, transform .3s}
+.etoiles span.gagne{filter:none;opacity:1;transform:scale(1.08)}
+.grand-score{font-size:clamp(38px,11vw,58px);font-weight:900;color:var(--violet);line-height:1;margin:0}
+
+/* ---------- CONFETTIS ---------- */
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.conf{position:absolute;width:11px;height:15px;border-radius:3px;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4)}70%{transform:translate(-50%,-50%) scale(1.14)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes secoue{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) rotate(-7deg)}75%{transform:translate(-50%,-50%) rotate(7deg)}}
+.pion.secoue{animation:secoueP .4s}
+@keyframes secoueP{0%,100%{margin-left:0}25%{margin-left:-7px}75%{margin-left:7px}}
+@keyframes flotte{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-6px)}}
+.chat.flotte{animation:flotte 2.4s ease-in-out infinite}
+
+
+/* ---------- OVERLAY (fin de niveau) ---------- */
+.overlay{position:absolute;inset:0;background:rgba(34,48,63,.34);display:grid;place-items:center;
+  border-radius:18px;z-index:30;animation:fade .2s ease}
+.ov-card{background:var(--carte);border-radius:20px;padding:18px 22px;text-align:center;
+  box-shadow:0 18px 40px rgba(34,48,63,.28);display:flex;flex-direction:column;gap:8px;align-items:center}
+.ov-titre{margin:0;font-size:clamp(20px,5.4vw,26px);font-weight:900;color:var(--vert)}
+.ov-etoiles{margin:0;font-size:clamp(26px,7.6vw,38px);line-height:1;letter-spacing:4px}
+.ov-etoiles span{opacity:.22;filter:grayscale(1)}
+.ov-etoiles span.on{opacity:1;filter:none}
+.ov-detail{margin:0;color:var(--encre2);font-weight:700;font-size:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+@media(max-width:520px){
+  .hud .jauge{padding:4px 8px}
+  .pad-btn{min-height:66px}
+  .mots-titre{grid-column:1/-1;margin:8px 0 0;font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--violet)}
+.mots-grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= ACCUEIL ================= -->
+  <section class="ecran actif accueil" id="ecran-accueil">
+    <span class="pastille">Français · 5ème primaire</span>
+    <h1>Les Directions</h1>
+    <p class="sous-titre">Où est le chat ? Suis le chemin !</p>
+
+    <div class="regles">
+      <div class="regle"><span class="ic"></span><p>Jeu 1 · Où est le chat ?<span>Place le chat : dans la classe et dans la ville.</span></p></div>
+      <div class="regle"><span class="ic"></span><p>Jeu 2 · Suis le chemin<span>Trouve le trésor : tout droit, à droite, à gauche.</span></p></div>
+      <div class="regle"><span class="ic"></span><p>Les mots<span>31 cartes : le mot, le dessin, un exemple.</span></p></div>
+    </div>
+
+    <div class="boutons-accueil">
+      <button class="bouton" id="btn-jeu1">Jeu 1 · Où est le chat ?</button>
+      <button class="bouton jaune" id="btn-jeu2">Jeu 2 · Suis le chemin</button>
+      <button class="bouton violet" id="btn-mots">Les mots</button>
+    </div>
+
+    <p class="hint">English: Game 1 = where is the cat? Game 2 = follow the path to the treasure. Les mots = word cards (prepositions + places in town).</p>
+    <div class="son-ligne">
+      <button class="son-btn" id="btn-son-accueil" aria-pressed="true">Son : oui</button>
+      <span class="hint">Touche « Écouter » pour entendre le français.</span>
+    </div>
+    <p class="signature">Mohamed Arafa · Professeur de français</p>
+  </section>
+
+  <!-- ================= JEU 1 ================= -->
+  <section class="ecran" id="ecran-ou">
+    <div class="hud">
+      <button class="retour" id="btn-retour-1">← Menu</button>
+      <div class="jauge score"><span class="lab">Score</span><span class="val" id="ou-score">0</span></div>
+      <div class="jauge"><span class="lab">Question</span><span class="val" id="ou-num">1/12</span></div>
+      <button class="son-btn pousse" id="btn-son-1" aria-pressed="true">Son : oui</button>
+    </div>
+
+    <div class="consigne">
+      <div class="txt">
+        <p class="phrase" id="ou-phrase">…</p>
+        <p class="hint" id="ou-hint">Tape sur le rond où le chat doit aller.</p>
+      </div>
+      <button class="ecouter" id="btn-ecouter-1" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="scene" id="scene"><div class="sol"></div></div>
+
+    <p class="feedback" id="ou-feedback"></p>
+    <div class="bas-actions">
+      <button class="bouton discret" id="btn-suivant-1" hidden>Suivant →</button>
+    </div>
+  </section>
+
+  <!-- ================= JEU 2 ================= -->
+  <section class="ecran" id="ecran-chemin">
+    <div class="hud">
+      <button class="retour" id="btn-retour-2">← Menu</button>
+      <div class="jauge score"><span class="lab">Score</span><span class="val" id="ch-score">0</span></div>
+      <div class="jauge"><span class="lab">Niveau</span><span class="val" id="ch-niveau">1/3</span></div>
+      <div class="jauge"><span class="lab">Pas</span><span class="val" id="ch-pas">0</span></div>
+      <button class="son-btn pousse" id="btn-son-2" aria-pressed="true">Son : oui</button>
+    </div>
+
+    <div class="consigne">
+      <div class="txt">
+        <p class="phrase" id="ch-phrase">Trouve le trésor !</p>
+        <p class="hint" id="ch-hint">Tout droit = avance. À droite / À gauche = tourne.</p>
+      </div>
+      <button class="ecouter" id="btn-ecouter-2" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="terrain" id="terrain">
+      <div class="grille" id="grille"></div>
+      <div class="pion" id="pion">
+        <span class="tete" id="pion-tete"></span>
+        <svg class="fleche" id="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 9h-4v11h-6V11H5z" fill="#2f6fb2"/></svg>
+      </div>
+    </div>
+
+    <div class="pad">
+      <button class="pad-btn" id="btn-gauche"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M18 21v-8a4 4 0 0 0-4-4H8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 5 8 9l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>À gauche</button>
+      <button class="pad-btn droit" id="btn-droit"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21V6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 12l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout droit</button>
+      <button class="pad-btn" id="btn-droite"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 21v-8a4 4 0 0 1 4-4h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 5l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>À droite</button>
+    </div>
+  </section>
+
+  <!-- ================= LES MOTS ================= -->
+  <section class="ecran" id="ecran-mots">
+    <div class="hud">
+      <button class="retour" id="btn-retour-mots">← Menu</button>
+      <div class="jauge"><span class="lab">Cartes</span><span class="val">31</span></div>
+      <button class="son-btn pousse" id="btn-son-mots" aria-pressed="true">Son : oui</button>
+    </div>
+    <div class="consigne">
+      <div class="txt">
+        <p class="phrase">Les mots : où ? et la ville</p>
+        <p class="hint">Touche une carte pour écouter le mot et l'exemple.</p>
+      </div>
+    </div>
+    <div class="mots-grille" id="mots-grille"></div>
+    <p class="hint">English: tap a card to hear the word and the example sentence.</p>
+  </section>
+
+  <!-- ================= FIN ================= -->
+  <section class="ecran fin" id="ecran-fin">
+    <span class="pastille" id="fin-pastille">Terminé</span>
+    <h1 id="fin-titre">Bravo !</h1>
+    <div class="etoiles" id="fin-etoiles"><span>★</span><span>★</span><span>★</span></div>
+    <p class="grand-score" id="fin-score">0</p>
+    <p class="sous-titre" id="fin-detail">points</p>
+    <div class="bas-actions">
+      <button class="bouton" id="btn-rejouer">Rejouer</button>
+      <button class="bouton discret" id="btn-fin-menu">Menu</button>
+    </div>
+    <p class="signature">Mohamed Arafa · Professeur de français</p>
+  </section>
+
+</div>
+<div id="confetti"></div>
+<script>
+(function(){
+"use strict";
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================= ÉTAT ================= */
+var G = { son:true, score:0, langue:"en" };   /* langue : "en" ou "ar" pour la ligne de sens des cartes */
+var M1 = { liste:[], i:0, bon:0, essai:1, verrou:false, scoreDebut:0 };
+var M2 = { niveau:0, c:0, r:0, dir:0, pas:0, verrou:false, scoreDebut:0, etoiles:0 };
+
+/* ================= SON ================= */
+var actx = null;
+function bip(type){
+  if(!G.son) return;
+  try{
+    if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+    if(actx.state === "suspended"){ actx.resume(); }
+    var t = actx.currentTime;
+    var seq = type === "ok"   ? [[660,0,.10],[880,.10,.14]]
+            : type === "ko"   ? [[250,0,.15],[190,.13,.19]]
+            : type === "pas"  ? [[420,0,.07]]
+            : [[523,0,.10],[659,.10,.10],[784,.20,.10],[1046,.30,.18]];
+    for(var i=0;i<seq.length;i++){
+      var f=seq[i][0], d=seq[i][1], l=seq[i][2];
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type = (type==="pas") ? "triangle" : "sine";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t+d);
+      g.gain.exponentialRampToValueAtTime(0.14, t+d+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+d+l);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t+d); o.stop(t+d+l+0.03);
+    }
+  }catch(e){}
+}
+
+/* ================= VOIX FRANÇAISE ================= */
+var voixFr = null, voixCherchees = false;
+function chercherVoix(){
+  if(!("speechSynthesis" in window)) return;
+  var vs = window.speechSynthesis.getVoices() || [];
+  for(var i=0;i<vs.length;i++){
+    if(/^fr/i.test(vs[i].lang)){ voixFr = vs[i]; voixCherchees = true; return; }
+  }
+}
+if("speechSynthesis" in window){
+  chercherVoix();
+  window.speechSynthesis.onvoiceschanged = chercherVoix;
+}
+function dire(txt, rate){
+  if(!G.son || !txt) return;
+  if(!("speechSynthesis" in window)) return;
+  try{
+    if(!voixCherchees) chercherVoix();
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = "fr-FR";
+    if(voixFr) u.voice = voixFr;
+    u.rate = rate || 0.88;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= SONS UI ================= */
+function majBoutonsSon(){
+  var liste = ["btn-son-accueil","btn-son-1","btn-son-2","btn-son-mots"];
+  for(var i=0;i<liste.length;i++){
+    var b = $(liste[i]);
+    if(!b) continue;
+    b.textContent = "Son : " + (G.son ? "oui" : "non");
+    b.setAttribute("aria-pressed", G.son ? "true" : "false");
+  }
+}
+function basculerSon(){
+  G.son = !G.son;
+  majBoutonsSon();
+  if(!G.son && "speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  if(G.son) bip("ok");
+}
+
+/* ================= ÉCRANS ================= */
+function montrer(id){
+  var tous = document.querySelectorAll(".ecran");
+  for(var i=0;i<tous.length;i++){ tous[i].classList.remove("actif"); }
+  $(id).classList.add("actif");
+  window.scrollTo(0,0);
+}
+
+/* ================= CONFETTIS ================= */
+function confettis(n){
+  var zone = $("confetti");
+  var couleurs = ["#7b4fa8","#f2b23e","#3f9b6a","#2f6fb2","#d9548a","#cf4f4a"];
+  n = n || 46;
+  for(var i=0;i<n;i++){
+    var d = document.createElement("div");
+    d.className = "conf";
+    d.style.left = (Math.random()*100) + "vw";
+    d.style.top = (-12 - Math.random()*18) + "vh";
+    d.style.background = couleurs[Math.floor(Math.random()*couleurs.length)];
+    d.style.animationDuration = (1.6 + Math.random()*1.5) + "s";
+    d.style.animationDelay = (Math.random()*0.35) + "s";
+    d.style.transform = "rotate(" + Math.floor(Math.random()*360) + "deg)";
+    zone.appendChild(d);
+    (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 4200); })(d);
+  }
+}
+
+function melange(t){
+  var a = t.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; }
+  return a;
+}
+
+/* ================= DESSINS (SVG, aucun fichier externe) ================= */
+var ICONS = {
+  chat: { vb:"0 0 100 100", d:
+    '<polygon points="20,36 28,4 50,26" fill="#f7c15a" stroke="#c68a1c" stroke-width="5" stroke-linejoin="round"/>' +
+    '<polygon points="80,36 72,4 50,26" fill="#f7c15a" stroke="#c68a1c" stroke-width="5" stroke-linejoin="round"/>' +
+    '<circle cx="50" cy="57" r="34" fill="#f7c15a" stroke="#c68a1c" stroke-width="5"/>' +
+    '<circle cx="38" cy="51" r="6" fill="#22303f"/><circle cx="62" cy="51" r="6" fill="#22303f"/>' +
+    '<path d="M44 66 q6 8 12 0" fill="none" stroke="#22303f" stroke-width="4" stroke-linecap="round"/>' +
+    '<line x1="14" y1="58" x2="33" y2="63" stroke="#c68a1c" stroke-width="3" stroke-linecap="round"/>' +
+    '<line x1="86" y1="58" x2="67" y2="63" stroke="#c68a1c" stroke-width="3" stroke-linecap="round"/>' },
+  boite: { vb:"0 0 100 70", d:
+    '<rect x="6" y="16" width="88" height="50" rx="8" fill="#e2b57f" stroke="#ad7c44" stroke-width="5"/>' +
+    '<rect x="6" y="16" width="88" height="18" rx="8" fill="#f0cb9a" stroke="#ad7c44" stroke-width="5"/>' +
+    '<line x1="50" y1="34" x2="50" y2="66" stroke="#ad7c44" stroke-width="4" opacity=".5"/>' },
+  table: { vb:"0 0 140 90", d:
+    '<rect x="4" y="6" width="132" height="18" rx="7" fill="#c98f52" stroke="#9a6a34" stroke-width="5"/>' +
+    '<rect x="22" y="22" width="15" height="62" fill="#b07f45"/>' +
+    '<rect x="103" y="22" width="15" height="62" fill="#b07f45"/>' },
+  arbre: { vb:"0 0 100 130", d:
+    '<rect x="43" y="74" width="14" height="50" rx="4" fill="#a9764a"/>' +
+    '<circle cx="50" cy="44" r="34" fill="#4aa561" stroke="#3a8a4e" stroke-width="4"/>' +
+    '<circle cx="23" cy="72" r="22" fill="#57a86b"/>' +
+    '<circle cx="77" cy="72" r="22" fill="#3f9b6a"/>' },
+  sac: { vb:"0 0 100 110", d:
+    '<path d="M34 28 q16 -20 32 0" fill="none" stroke="#55779f" stroke-width="6" stroke-linecap="round"/>' +
+    '<rect x="12" y="26" width="76" height="76" rx="20" fill="#7b9fd0" stroke="#55779f" stroke-width="5"/>' +
+    '<path d="M12 46 q38 26 76 0" fill="none" stroke="#55779f" stroke-width="5"/>' +
+    '<rect x="30" y="66" width="40" height="28" rx="9" fill="#9db7d6" stroke="#55779f" stroke-width="4"/>' },
+  maison: { vb:"0 0 120 110", d:
+    '<rect x="14" y="44" width="92" height="62" rx="4" fill="#f6e7cd" stroke="#c9b291" stroke-width="5"/>' +
+    '<polygon points="6,46 60,4 114,46" fill="#cf6b5a" stroke="#a94f42" stroke-width="5" stroke-linejoin="round"/>' +
+    '<rect x="48" y="68" width="26" height="38" rx="4" fill="#b07f45" stroke="#8a5f30" stroke-width="4"/>' +
+    '<rect x="26" y="58" width="18" height="18" rx="3" fill="#cfe3f7" stroke="#8aa9c9" stroke-width="4"/>' +
+    '<rect x="78" y="58" width="18" height="18" rx="3" fill="#cfe3f7" stroke="#8aa9c9" stroke-width="4"/>' },
+  miroir: { vb:"0 0 80 122", d:
+    '<ellipse cx="40" cy="48" rx="33" ry="45" fill="#cfe3f7" stroke="#8aa9c9" stroke-width="6"/>' +
+    '<path d="M22 74 L58 22" stroke="#ffffff" stroke-width="7" opacity=".8" stroke-linecap="round"/>' +
+    '<rect x="35" y="92" width="10" height="22" rx="4" fill="#b0bcc8"/>' +
+    '<ellipse cx="40" cy="116" rx="22" ry="6" fill="#b0bcc8"/>' },
+  tresor: { vb:"0 0 100 80", d:
+    '<path d="M8 34 q0 -26 42 -26 q42 0 42 26" fill="#e0b279" stroke="#8a5f30" stroke-width="5"/>' +
+    '<rect x="8" y="30" width="84" height="44" rx="6" fill="#c98f52" stroke="#8a5f30" stroke-width="5"/>' +
+    '<rect x="42" y="42" width="16" height="18" rx="4" fill="#f2b23e" stroke="#b8791b" stroke-width="4"/>' },
+
+  chemin: { vb:"0 0 100 100", d:
+    '<path d="M14 78 q18 -34 36 -6 q18 28 36 -4" fill="none" stroke="#2f6fb2" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 9"/>' +
+    '<path d="M76 30 l0 -20 18 6 -18 6" fill="#f2b23e" stroke="#b8791b" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="14" cy="78" r="8" fill="#3f9b6a"/>' },
+  cartes: { vb:"0 0 100 100", d:
+    '<rect x="10" y="18" width="62" height="70" rx="9" fill="#fdf3d9" stroke="#c9a24a" stroke-width="4" transform="rotate(-8 41 53)"/>' +
+    '<rect x="28" y="12" width="62" height="70" rx="9" fill="#f1e9fb" stroke="#7b4fa8" stroke-width="4"/>' +
+    '<line x1="40" y1="34" x2="78" y2="34" stroke="#7b4fa8" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
+    '<line x1="40" y1="48" x2="78" y2="48" stroke="#7b4fa8" stroke-width="4" stroke-linecap="round" opacity=".4"/>' +
+    '<line x1="40" y1="62" x2="66" y2="62" stroke="#7b4fa8" stroke-width="4" stroke-linecap="round" opacity=".4"/>' },
+
+  flecheD: { vb:"0 0 100 100", d:'<polygon points="10,40 55,40 55,16 94,50 55,84 55,60 10,60" fill="#e2566b" stroke="#b93b50" stroke-width="4" stroke-linejoin="round"/>' },
+  flecheG: { vb:"0 0 100 100", d:'<polygon points="90,40 45,40 45,16 6,50 45,84 45,60 90,60" fill="#e2566b" stroke="#b93b50" stroke-width="4" stroke-linejoin="round"/>' },
+  flecheH: { vb:"0 0 100 100", d:'<polygon points="40,92 40,47 16,47 50,8 84,47 60,47 60,92" fill="#e2566b" stroke="#b93b50" stroke-width="4" stroke-linejoin="round"/>' }
+};
+
+function def(name){
+  if(name.indexOf("b:") === 0) return batDef(name.slice(2));
+  return ICONS[name];
+}
+function ico(name, w){
+  var i = def(name);
+  return '<svg viewBox="' + i.vb + '" style="width:' + w + ';height:auto;display:block" aria-hidden="true">' + i.d + '</svg>';
+}
+function deco(){
+  return '<svg viewBox="0 0 200 90" style="width:100%;height:auto;display:block" aria-hidden="true">' +
+    '<circle cx="168" cy="20" r="13" fill="#ffe08a"/>' +
+    '<g fill="#ffffff" opacity=".9"><ellipse cx="40" cy="24" rx="20" ry="11"/><ellipse cx="55" cy="20" rx="14" ry="10"/>' +
+    '<ellipse cx="120" cy="16" rx="16" ry="9"/><ellipse cx="132" cy="19" rx="12" ry="8"/></g></svg>';
+}
+function pose(name, cx, cy, w){
+  var i = def(name), v = i.vb.split(" ");
+  var k = w / parseFloat(v[2]);
+  var h = parseFloat(v[3]) * k;
+  return '<g transform="translate(' + (cx - w / 2) + ',' + (cy - h / 2) + ') scale(' + k + ')">' + i.d + '</g>';
+}
+function solSVG(){ return '<line x1="10" y1="100" x2="150" y2="100" stroke="#c3dfae" stroke-width="5" stroke-linecap="round"/>'; }
+
+/* Illustration d'une carte des mots */
+function illus(kind){
+  var c = "";
+  if(kind === "sur"){ c = pose("boite",80,84,64) + pose("chat",80,46,32); }
+  else if(kind === "sous"){ c = pose("table",80,64,100) + pose("chat",80,90,28); }
+  else if(kind === "devant"){ c = pose("boite",80,66,56) + pose("chat",80,102,36); }
+  else if(kind === "derriere"){ c = pose("chat",80,60,30) + pose("boite",80,84,64); }
+  else if(kind === "entre"){ c = pose("arbre",32,66,42) + pose("arbre",128,66,42) + pose("chat",80,78,30); }
+  else if(kind === "dans"){
+    c = pose("boite",80,74,66) + pose("chat",80,50,28) +
+        '<rect x="47" y="72" width="66" height="26" rx="6" fill="#e2b57f" stroke="#ad7c44" stroke-width="4"/>';
+  }
+  else if(kind === "pres"){
+    c = pose("arbre",54,64,46) + pose("chat",92,90,28) +
+        '<line x1="58" y1="98" x2="92" y2="98" stroke="#8d7f68" stroke-width="2.5" stroke-dasharray="5 5"/>';
+  }
+  else if(kind === "loin"){
+    c = pose("arbre",30,60,34) + pose("chat",130,88,26) +
+        '<line x1="34" y1="98" x2="126" y2="98" stroke="#8d7f68" stroke-width="2.5" stroke-dasharray="5 5"/>';
+  }
+  else if(kind === "cote"){ c = pose("boite",56,82,52) + pose("chat",118,88,30); }
+  else if(kind === "face"){
+    c = pose("miroir",80,42,44) + pose("chat",80,92,32) +
+        '<line x1="80" y1="64" x2="80" y2="76" stroke="#8d7f68" stroke-width="2.5" stroke-dasharray="4 4"/>';
+  }
+  else if(kind === "droite"){ c = pose("arbre",54,62,44) + pose("chat",104,90,28) + pose("flecheD",130,34,34); }
+  else if(kind === "gauche"){ c = pose("arbre",106,62,44) + pose("chat",56,90,28) + pose("flecheG",30,34,34); }
+  else if(kind === "toutdroit"){
+    c = '<path d="M60 100 L60 26 L100 26 L100 100 Z" fill="#dfe7ee" stroke="#b9c6d2" stroke-width="3"/>' +
+        '<line x1="80" y1="100" x2="80" y2="26" stroke="#ffffff" stroke-width="5" stroke-dasharray="9 8"/>' +
+        pose("flecheH",80,34,32);
+  }
+  return '<svg class="ill" viewBox="0 0 160 120" aria-hidden="true">' +
+         '<rect x="0" y="0" width="160" height="120" fill="#f6fbff"/>' + solSVG() + c + '</svg>';
+}
+
+/* ================= LA VILLE : 18 LIEUX ================= */
+var EMBLEME = {
+  pain:      '<ellipse cx="12" cy="12" rx="9" ry="4.6" fill="#d9a45b" stroke="#a9762f" stroke-width="2" transform="rotate(-30 12 12)"/>',
+  viande:    '<circle cx="12" cy="12" r="8" fill="#d96b6b" stroke="#a94a4a" stroke-width="2"/><circle cx="9" cy="10" r="2.4" fill="#fff"/>',
+  croixV:    '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#2f9b5a"/>',
+  croixR:    '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#d0453f"/>',
+  croix:     '<path d="M10.5 2h3v7h6v3h-6v10h-3V12h-6V9h6z" fill="#9a8b74"/>',
+  euro:      '<text x="12" y="18" text-anchor="middle" font-size="17" font-weight="700" fill="#8a7440" font-family="system-ui,sans-serif">€</text>',
+  livre:     '<rect x="3" y="5" width="18" height="14" rx="2" fill="#fffdf8" stroke="#8a7bb8" stroke-width="2"/><line x1="12" y1="5" x2="12" y2="19" stroke="#8a7bb8" stroke-width="2"/>',
+  train:     '<rect x="4" y="3" width="16" height="13" rx="3" fill="#7fa8c9" stroke="#4f7fa0" stroke-width="2"/><rect x="7" y="6" width="10" height="5" rx="1" fill="#fff"/><circle cx="8" cy="19" r="2" fill="#4f7fa0"/><circle cx="16" cy="19" r="2" fill="#4f7fa0"/>',
+  etoile:    '<polygon points="12,2 14.8,9 22,9 16,13.6 18.4,21 12,16.6 5.6,21 8,13.6 2,9 9.2,9" fill="#e0a83c"/>',
+  route:     '<rect x="9" y="2" width="6" height="20" fill="#b0b6bd"/><line x1="12" y1="4" x2="12" y2="20" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>',
+  ballon:    '<circle cx="12" cy="12" r="9" fill="#fffdf8" stroke="#5d6e80" stroke-width="2"/><path d="M12 5l4 3-1.6 5h-4.8L8 8z" fill="#22303f"/>',
+  stade:     '<ellipse cx="12" cy="12" rx="10" ry="6" fill="none" stroke="#3f9b6a" stroke-width="3"/><ellipse cx="12" cy="12" rx="5" ry="3" fill="#8fd0a0"/>',
+  tours:     '<rect x="3" y="8" width="7" height="14" fill="#7f8fa6"/><rect x="12" y="4" width="9" height="18" fill="#9aa9bd"/>',
+  lit:       '<rect x="2" y="11" width="20" height="7" rx="2" fill="#c9a0bb"/><rect x="2" y="7" width="7" height="5" rx="2" fill="#fffdf8" stroke="#c9a0bb" stroke-width="1.6"/>',
+  croissant: '<circle cx="12" cy="12" r="9" fill="#4f9d78"/><circle cx="16" cy="9" r="7.5" fill="#fffdf8"/>',
+  marche:    '<rect x="2" y="5" width="20" height="6" rx="2" fill="#cf8b4a"/><path d="M3 11h18v9H3z" fill="#f0cb9a"/><line x1="9" y1="11" x2="9" y2="20" stroke="#cf8b4a" stroke-width="1.6"/>',
+  cart:      '<path d="M3 4h3l2 9h9l2-6H8" fill="none" stroke="#4f7fa0" stroke-width="2"/><circle cx="9" cy="18" r="2" fill="#4f7fa0"/><circle cx="16" cy="18" r="2" fill="#4f7fa0"/>',
+  colonnes:  '<rect x="2" y="4" width="20" height="3" fill="#8a7bb8"/><rect x="4" y="7" width="3" height="12" fill="#b3a8d0"/><rect x="10" y="7" width="3" height="12" fill="#b3a8d0"/><rect x="16" y="7" width="3" height="12" fill="#b3a8d0"/><rect x="2" y="19" width="20" height="3" fill="#8a7bb8"/>'
+};
+
+var BAT = {
+  marche:      { nom:"le marché",      c:"#f8e0b0", toit:"#cf8b4a", em:"marche" },
+  supermarche: { nom:"le supermarché", c:"#cfe4f5", toit:"#5f9fc9", em:"cart" },
+  musee:       { nom:"le musée",       c:"#e8e2f5", toit:"#8a7bb8", em:"colonnes" },
+  gare:        { nom:"la gare",        c:"#dbe8d4", toit:"#6f9e6a", em:"train" },
+  cinema:      { nom:"le cinéma",      c:"#f9d3dd", toit:"#c96b86", em:"etoile" },
+  rue:         { nom:"la rue",         c:"#e6e6e6", toit:"#9aa0a6", em:"route" },
+  club:        { nom:"le club",        c:"#fbe4c0", toit:"#d9a04a", em:"ballon" },
+  stade:       { nom:"le stade",       c:"#dcf0cc", toit:"#5aa36a", em:"stade" },
+  centre:      { nom:"le centre-ville",c:"#e2e9f2", toit:"#6f7f96", em:"tours" },
+  hotel:       { nom:"l'hôtel",        c:"#f6e2ec", toit:"#b07a9a", em:"lit" },
+  pharmacie:   { nom:"la pharmacie",   c:"#d9f2e3", toit:"#3f9b6a", em:"croixV" },
+  banque:      { nom:"la banque",      c:"#eee9d8", toit:"#a9925f", em:"euro" },
+  boulangerie: { nom:"la boulangerie", c:"#fbe8c8", toit:"#c98f52", em:"pain" },
+  boucherie:   { nom:"la boucherie",   c:"#fadcd8", toit:"#c26b5f", em:"viande" },
+  mosquee:     { nom:"la mosquée",     c:"#e4f2ea", toit:"#4f9d78", em:"croissant" },
+  eglise:      { nom:"l'église",       c:"#efe8db", toit:"#9a8b74", em:"croix" },
+  hopital:     { nom:"l'hôpital",      c:"#f7f7f7", toit:"#8fb8d8", em:"croixR" },
+  ecole:       { nom:"l'école",        c:"#fdf3d9", toit:"#d9a04a", em:"livre" }
+};
+
+function batDef(cle){
+  var b = BAT[cle];
+  var d = '<rect x="10" y="52" width="100" height="88" rx="4" fill="' + b.c + '" stroke="#8a7358" stroke-width="4"/>' +
+    '<polygon points="2,56 60,10 118,56" fill="' + b.toit + '" stroke="#8a7358" stroke-width="4" stroke-linejoin="round"/>' +
+    '<rect x="15" y="62" width="90" height="21" rx="6" fill="#fffdf8" stroke="#d6c9ae" stroke-width="2.5"/>' +
+    '<text x="60" y="77.5" text-anchor="middle" font-size="11" font-weight="700" fill="#22303f" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">' + b.nom + '</text>' +
+    '<circle cx="60" cy="97" r="13" fill="#fffdf8" stroke="#e8dfcd" stroke-width="2.5"/>' +
+    '<g transform="translate(48,85)">' + EMBLEME[b.em] + '</g>' +
+    '<rect x="46" y="113" width="28" height="27" rx="4" fill="#b07f45" stroke="#8a5f30" stroke-width="3"/>' +
+    '<rect x="14" y="110" width="24" height="20" rx="3" fill="#cfe3f7" stroke="#8aa9c9" stroke-width="3"/>' +
+    '<rect x="82" y="110" width="24" height="20" rx="3" fill="#cfe3f7" stroke="#8aa9c9" stroke-width="3"/>';
+  return { vb:"0 0 120 150", d:d };
+}
+
+/* Les lieux : carte des mots */
+var LIEUX = [
+  { cle:"marche",      m:"le marché",       en:"the market",       ex:"Dans ma ville, il y a le marché.", ar:"السوق" },
+  { cle:"supermarche", m:"le supermarché",  en:"the supermarket",  ex:"Dans ma ville, il y a le supermarché.", ar:"السوبر ماركت" },
+  { cle:"musee",       m:"le musée",        en:"the museum",       ex:"Dans ma ville, il y a le musée.", ar:"المتحف" },
+  { cle:"gare",        m:"la gare",         en:"the train station",ex:"Dans ma ville, il y a la gare.", ar:"محطة القطار" },
+  { cle:"cinema",      m:"le cinéma",       en:"the cinema",       ex:"Dans ma ville, il y a le cinéma.", ar:"السينما" },
+  { cle:"rue",         m:"la rue",          en:"the street",       ex:"Dans ma ville, il y a la rue.", ar:"الشارع" },
+  { cle:"club",        m:"le club",         en:"the club",         ex:"Dans ma ville, il y a le club.", ar:"النادي" },
+  { cle:"stade",       m:"le stade",        en:"the stadium",      ex:"Dans ma ville, il y a le stade.", ar:"الملعب" },
+  { cle:"centre",      m:"le centre-ville", en:"the town centre",  ex:"Dans ma ville, il y a le centre-ville.", ar:"وسط البلد" },
+  { cle:"hotel",       m:"l'hôtel",         en:"the hotel",        ex:"Dans ma ville, il y a l'hôtel.", ar:"الفندق" },
+  { cle:"pharmacie",   m:"la pharmacie",    en:"the pharmacy",     ex:"Dans ma ville, il y a la pharmacie.", ar:"الصيدلية" },
+  { cle:"banque",      m:"la banque",       en:"the bank",         ex:"Dans ma ville, il y a la banque.", ar:"البنك" },
+  { cle:"boulangerie", m:"la boulangerie",  en:"the bakery",       ex:"Dans ma ville, il y a la boulangerie.", ar:"المخبز" },
+  { cle:"boucherie",   m:"la boucherie",    en:"the butcher's",    ex:"Dans ma ville, il y a la boucherie.", ar:"الجزارة" },
+  { cle:"mosquee",     m:"la mosquée",      en:"the mosque",       ex:"Dans ma ville, il y a la mosquée.", ar:"المسجد" },
+  { cle:"eglise",      m:"l'église",        en:"the church",       ex:"Dans ma ville, il y a l'église.", ar:"الكنيسة" },
+  { cle:"hopital",     m:"l'hôpital",       en:"the hospital",     ex:"Dans ma ville, il y a l'hôpital.", ar:"المستشفى" },
+  { cle:"ecole",       m:"l'école",         en:"the school",       ex:"Dans ma ville, il y a l'école.", ar:"المدرسة" }
+];
+
+/* ================= JEU 1 : LES QUESTIONS ================= */
+function ob(k,x,y,w,z){ return { k:k, x:x, y:y, w:w, z:(z||4) }; }
+function zo(k,x,y,z){ return { k:k, x:x, y:y, z:(z||6) }; }
+
+function sceneLieu(cle, prep){
+  var cartes = {
+    devant:   [zo("devant",50,91), zo("derriere",50,42,2), zo("cote",85,86)],
+    derriere: [zo("derriere",50,42,2), zo("devant",50,91), zo("cote",15,86)],
+    cote:     [zo("cote",86,86), zo("devant",50,93), zo("derriere",50,42,2)],
+    face:     [zo("face",50,93), zo("derriere",50,40,2), zo("cote",86,86)],
+    pres:     [zo("pres",80,90), zo("loin",11,90), zo("devant",50,93)],
+    loin:     [zo("loin",11,90), zo("pres",80,90), zo("devant",50,93)],
+    droite:   [zo("droite",88,90), zo("gauche",11,90), zo("devant",50,93)],
+    gauche:   [zo("gauche",11,90), zo("droite",88,90), zo("devant",50,93)]
+  };
+  return { o:[ob("b:" + cle, 50, 58, 4.3)], z:cartes[prep] };
+}
+function qLieu(cle, prep, texte, rep, en){
+  var s = sceneLieu(cle, prep);
+  return { a:prep, q:texte, rep:rep, en:en, o:s.o, z:s.z };
+}
+function qVille(ordre, bonne, question, reponse, en){
+  var o = [], z = [], pos = [18, 50, 82];
+  for(var i=0;i<ordre.length;i++){
+    o.push(ob("b:" + ordre[i], pos[i], 58, 2.9));
+    z.push(zo(ordre[i], pos[i], 67, 7));
+  }
+  return { a:bonne, q:question, rep:reponse, en:en, o:o, z:z, sansChat:true };
+}
+
+var BANQUE = [
+  { a:"sur", q:"Mets le chat sur la boîte.", rep:"Le chat est sur la boîte.",
+    en:"Put the cat on the box.",
+    o:[ob("boite",50,71,3.9)], z:[zo("sur",50,57),zo("sous",50,93),zo("devant",17,86)] },
+
+  { a:"sous", q:"Mets le chat sous la table.", rep:"Le chat est sous la table.",
+    en:"Put the cat under the table.",
+    o:[ob("table",50,69,5.0)], z:[zo("sous",50,75),zo("sur",50,50),zo("cote",86,74)] },
+
+  { a:"dans", q:"Mets le chat dans le sac.", rep:"Le chat est dans le sac.",
+    en:"Put the cat in the bag.",
+    o:[ob("sac",50,70,3.4)], z:[zo("dans",50,62,7),zo("sur",50,44),zo("cote",85,80)] },
+
+  { a:"entre", q:"Mets le chat entre les deux arbres.", rep:"Le chat est entre les deux arbres.",
+    en:"Put the cat between the two trees.",
+    o:[ob("arbre",22,62,3.3),ob("arbre",78,62,3.3)], z:[zo("entre",50,79),zo("devant",22,97),zo("cote",93,85)] },
+
+  qLieu("boulangerie","devant","Mets le chat devant la boulangerie.","Le chat est devant la boulangerie.",
+        "Put the cat in front of the bakery."),
+  qLieu("ecole","derriere","Mets le chat derrière l'école.","Le chat est derrière l'école.",
+        "Put the cat behind the school."),
+  qLieu("pharmacie","cote","Mets le chat à côté de la pharmacie.","Le chat est à côté de la pharmacie.",
+        "Put the cat next to the pharmacy."),
+  qLieu("cinema","face","Mets le chat en face du cinéma.","Le chat est en face du cinéma.",
+        "Put the cat opposite the cinema."),
+  qLieu("banque","pres","Mets le chat près de la banque.","Le chat est près de la banque.",
+        "Put the cat near the bank."),
+  qLieu("gare","loin","Mets le chat loin de la gare.","Le chat est loin de la gare.",
+        "Put the cat far from the train station."),
+  qLieu("hotel","droite","Mets le chat à droite de l'hôtel.","Le chat est à droite de l'hôtel.",
+        "Put the cat on the right of the hotel."),
+  qLieu("mosquee","gauche","Mets le chat à gauche de la mosquée.","Le chat est à gauche de la mosquée.",
+        "Put the cat on the left of the mosque."),
+
+  qVille(["banque","pharmacie","boulangerie"], "pharmacie",
+         "Trouve la pharmacie, à côté de la banque.",
+         "La pharmacie est à côté de la banque.",
+         "Find the pharmacy, next to the bank."),
+  qVille(["musee","cinema","stade"], "cinema",
+         "Trouve le cinéma, à droite du musée.",
+         "Le cinéma est à droite du musée.",
+         "Find the cinema, on the right of the museum."),
+  qVille(["boulangerie","boucherie","hotel"], "boucherie",
+         "Trouve la boucherie, à côté de la boulangerie.",
+         "La boucherie est à côté de la boulangerie.",
+         "Find the butcher's, next to the bakery."),
+  qVille(["gare","hotel","banque"], "gare",
+         "Trouve la gare, à gauche de l'hôtel.",
+         "La gare est à gauche de l'hôtel.",
+         "Find the train station, on the left of the hotel.")
+];
+
+/* ================= LES MOTS ================= */
+var SENS = {
+  en: { sur:"on", sous:"under", devant:"in front of", derriere:"behind", entre:"between",
+        dans:"in / inside", pres:"near", loin:"far from", cote:"next to", face:"opposite, facing",
+        droite:"on the right", gauche:"on the left", toutdroit:"straight ahead" },
+  ar: { sur:"على", sous:"تحت", devant:"أمام", derriere:"خلف", entre:"بين",
+        dans:"داخل", pres:"قريب من", loin:"بعيد عن", cote:"بجانب", face:"مقابل",
+        droite:"على اليمين", gauche:"على اليسار", toutdroit:"على طول" }
+};
+
+var MOTS = [
+  { m:"sur",        ill:"sur",       ex:"Le chat est sur la boîte." },
+  { m:"sous",       ill:"sous",      ex:"Le chat est sous la table." },
+  { m:"devant",     ill:"devant",    ex:"Le chat est devant la boîte." },
+  { m:"derrière",   ill:"derriere",  ex:"Le chat est derrière la boîte." },
+  { m:"entre",      ill:"entre",     ex:"Le chat est entre les deux arbres." },
+  { m:"dans",       ill:"dans",      ex:"Le chat est dans le sac." },
+  { m:"près (de)",  ill:"pres",      ex:"Le chat est près de l'arbre." },
+  { m:"loin (de)",  ill:"loin",      ex:"Le chat est loin de l'arbre." },
+  { m:"à côté de",  ill:"cote",      ex:"Le chat est à côté de la boîte." },
+  { m:"en face de", ill:"face",      ex:"Le chat est en face du miroir." },
+  { m:"à droite",   ill:"droite",    ex:"Le chat est à droite de l'arbre." },
+  { m:"à gauche",   ill:"gauche",    ex:"Le chat est à gauche de la maison." },
+  { m:"tout droit", ill:"toutdroit", ex:"Va tout droit jusqu'au trésor." }
+];
+
+/* ================= JEU 2 : LES NIVEAUX ================= */
+var NIVEAUX = [
+  { cols:6, rows:3, par:6,  carte:["S.....","......","....G."] },
+  { cols:6, rows:5, par:9,  carte:["S..#..","...#..","......",".###..",".....G"] },
+  { cols:6, rows:6, par:10, carte:["S..#..",".#.#..",".#....",".###.#",".....#","#####G"] }
+];
+
+/* ================= SCORES ================= */
+function majScore(){
+  $("ou-score").textContent = G.score;
+  $("ch-score").textContent = G.score;
+}
+
+/* ================= JEU 1 : OÙ EST LE CHAT ? ================= */
+function demarrerM1(){
+  M1.liste = melange(BANQUE.slice()).slice(0, 12);
+  M1.i = 0; M1.bon = 0; M1.essai = 1; M1.verrou = false;
+  montrer("ecran-ou");
+  afficherQ();
+}
+
+function afficherQ(){
+  var q = M1.liste[M1.i];
+  M1.essai = 1; M1.verrou = false;
+  $("ou-num").textContent = (M1.i+1) + "/" + M1.liste.length;
+  $("ou-phrase").textContent = q.q;
+  $("ou-hint").textContent = q.en + " · Tape sur le rond.";
+  $("ou-feedback").textContent = "";
+  $("ou-feedback").className = "feedback";
+  $("btn-suivant-1").hidden = true;
+
+  var scene = $("scene");
+  scene.innerHTML = '<div class="sol"></div><div class="deco">' + deco() + '</div>';
+
+  for(var i=0;i<q.o.length;i++){
+    var o = q.o[i];
+    var el = document.createElement("div");
+    el.className = "objet";
+    el.style.left = o.x + "%";
+    el.style.top = o.y + "%";
+    el.style.zIndex = o.z;
+    el.style.fontSize = "1em";
+    el.innerHTML = ico(o.k, o.w + "em");
+    scene.appendChild(el);
+  }
+  for(var j=0;j<q.z.length;j++){
+    (function(z){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "zone";
+      b.style.left = z.x + "%";
+      b.style.top = z.y + "%";
+      b.style.zIndex = z.z;
+      b.setAttribute("data-k", z.k);
+      b.setAttribute("aria-label", "placer le chat ici");
+      b.addEventListener("click", function(){ choisir(z.k, b); });
+      scene.appendChild(b);
+    })(q.z[j]);
+  }
+  dire(q.q);
+}
+
+function placerChat(btn, k){
+  var c = document.createElement("span");
+  c.className = "chat";
+  c.innerHTML = ico("chat", "max(44px,1.5em)");
+  c.style.left = btn.style.left;
+  c.style.top = btn.style.top;
+  c.style.zIndex = (k === "derriere") ? 3 : 9;
+  $("scene").appendChild(c);
+  bip("pas");
+}
+
+function choisir(k, btn){
+  if(M1.verrou) return;
+  var q = M1.liste[M1.i];
+  if(k === q.a){
+    M1.verrou = true;
+    var zs = document.querySelectorAll("#scene .zone");
+    for(var i=0;i<zs.length;i++){ zs[i].disabled = true; }
+    btn.classList.add("bonne");
+    if(!q.sansChat) placerChat(btn, q.a);
+    G.score += (M1.essai === 1 ? 10 : 5);
+    M1.bon++;
+    majScore();
+    bip("ok");
+    confettis(38);
+    $("ou-feedback").textContent = "Bravo ! " + q.rep;
+    $("ou-feedback").className = "feedback ok";
+    dire(q.rep);
+    var b = $("btn-suivant-1");
+    b.hidden = false;
+    b.textContent = (M1.i === M1.liste.length - 1) ? "Voir mon score →" : "Suivant →";
+  } else {
+    M1.essai = 2;
+    btn.classList.add("fausse");
+    btn.disabled = true;
+    bip("ko");
+    $("ou-feedback").textContent = "Essaie encore !";
+    $("ou-feedback").className = "feedback ko";
+    dire("Essaie encore.", 0.95);
+  }
+}
+
+function suivantM1(){
+  M1.i++;
+  if(M1.i >= M1.liste.length){ finM1(); return; }
+  afficherQ();
+}
+
+function finM1(){
+  var bon = M1.bon, total = M1.liste.length;
+  var et = bon >= total - 1 ? 3 : bon >= total - 3 ? 2 : bon >= total - 6 ? 1 : 0;
+  finPartie("Bravo !", bon + " bonnes réponses sur " + total + " · Score : " + G.score + " points", et, demarrerM1);
+}
+
+/* ================= JEU 2 : SUIS LE CHEMIN ================= */
+function demarrerM2(){
+  M2.niveau = 0; M2.etoiles = 0;
+  montrer("ecran-chemin");
+  chargerNiveau();
+}
+
+function chargerNiveau(){
+  var n = NIVEAUX[M2.niveau];
+  M2.verrou = false; M2.pas = 0; M2.dir = 0;
+  var g = $("grille");
+  g.style.gridTemplateColumns = "repeat(" + n.cols + ",1fr)";
+  g.innerHTML = "";
+  for(var r=0;r<n.rows;r++){
+    for(var c=0;c<n.cols;c++){
+      var ch = n.carte[r].charAt(c);
+      var cell = document.createElement("div");
+      cell.className = "cell" + (ch === "#" ? " mur" : "") + (ch === "G" ? " but" : "");
+      cell.style.aspectRatio = "1 / 1";
+      if(ch === "#") cell.innerHTML = ico("arbre", "0.9em");
+      if(ch === "G") cell.innerHTML = ico("tresor", "1.05em");
+      g.appendChild(cell);
+      if(ch === "S"){ M2.c = c; M2.r = r; }
+    }
+  }
+  g.appendChild($("pion"));
+  $("ch-niveau").textContent = (M2.niveau+1) + "/" + NIVEAUX.length;
+  $("ch-pas").textContent = "0";
+  $("ch-phrase").textContent = "Niveau " + (M2.niveau+1) + " : trouve le trésor !";
+  $("ch-hint").textContent = "Tout droit = avance d'une case. À droite / À gauche = tourne. Objectif : " + n.par + " pas.";
+  dessinerPion();
+  dire("Niveau " + (M2.niveau+1) + ". Trouve le trésor.", 0.92);
+}
+
+function dessinerPion(){
+  var p = $("pion");
+  if(!p) return;
+  var n = NIVEAUX[M2.niveau];
+  var g = $("grille");
+  var idx = M2.r * n.cols + M2.c;
+  var cell = g.children[idx];
+  if(!cell) return;
+  p.style.left = (cell.offsetLeft + cell.offsetWidth/2) + "px";
+  p.style.top = (cell.offsetTop + cell.offsetHeight/2) + "px";
+  var rot = { 0:90, 1:180, 2:270, 3:0 }[M2.dir];
+  $("fleche").style.transform = "rotate(" + rot + "deg)";
+}
+
+function tourner(delta){
+  if(M2.verrou) return;
+  M2.dir = (M2.dir + delta + 4) % 4;
+  dessinerPion();
+  bip("pas");
+  dire(delta === 1 ? "À droite." : "À gauche.", 1.0);
+}
+
+function avancer(){
+  if(M2.verrou) return;
+  var n = NIVEAUX[M2.niveau];
+  var dc = [1,0,-1,0][M2.dir], dr = [0,1,0,-1][M2.dir];
+  var nc = M2.c + dc, nr = M2.r + dr;
+  var libre = (nc >= 0 && nc < n.cols && nr >= 0 && nr < n.rows && n.carte[nr].charAt(nc) !== "#");
+  if(!libre){
+    var p = $("pion");
+    p.classList.remove("secoue");
+    void p.offsetWidth;
+    p.classList.add("secoue");
+    bip("ko");
+    dire("Attention ! C'est fermé.", 0.95);
+    return;
+  }
+  M2.c = nc; M2.r = nr; M2.pas++;
+  $("ch-pas").textContent = M2.pas;
+  dessinerPion();
+  bip("pas");
+  if(n.carte[nr].charAt(nc) === "G"){ gagnerNiveau(); }
+}
+
+function gagnerNiveau(){
+  M2.verrou = true;
+  var n = NIVEAUX[M2.niveau];
+  var et = M2.pas <= n.par ? 3 : (M2.pas <= n.par + 2 ? 2 : 1);
+  M2.etoiles += et;
+  G.score += 40 + et * 20;
+  majScore();
+  bip("ok");
+  confettis(70);
+  dire("Bravo ! Tu as trouvé le trésor !", 0.9);
+  var dernier = (M2.niveau === NIVEAUX.length - 1);
+  var ov = document.createElement("div");
+  ov.className = "overlay";
+  ov.innerHTML = '<div class="ov-card">' +
+    '<p class="ov-titre">Bravo !</p>' +
+    '<p class="ov-etoiles">' + etoilesHTML(et) + '</p>' +
+    '<p class="ov-detail">' + M2.pas + ' pas · objectif ' + n.par + '</p>' +
+    '<button class="bouton" type="button" id="btn-ov">' + (dernier ? "Voir mon score" : "Niveau suivant") + '</button>' +
+    '</div>';
+  $("terrain").appendChild(ov);
+  $("btn-ov").addEventListener("click", function(){
+    if(ov.parentNode) ov.parentNode.removeChild(ov);
+    if(dernier){ finM2(); } else { M2.niveau++; chargerNiveau(); }
+  });
+}
+
+function etoilesHTML(n){
+  var h = "";
+  for(var i=0;i<3;i++){ h += '<span class="' + (i < n ? "on" : "") + '">★</span>'; }
+  return h;
+}
+
+function finM2(){
+  var et = M2.etoiles >= 8 ? 3 : M2.etoiles >= 6 ? 2 : M2.etoiles >= 4 ? 1 : 0;
+  finPartie("Bravo !", "3 niveaux terminés · " + M2.etoiles + " étoiles sur 9 · Score : " + G.score + " points", et, demarrerM2);
+}
+
+/* ================= LES MOTS ================= */
+function carteMot(g, ill, mot, sens, ex, audio){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "mot-carte";
+  b.innerHTML = ill +
+    '<span class="mot">' + mot + '</span>' +
+    '<span class="sens">' + sens + '</span>' +
+    '<span class="ex">' + ex + '</span>';
+  b.addEventListener("click", function(){ bip("pas"); dire(audio, 0.85); });
+  g.appendChild(b);
+}
+
+function ouvrirMots(){
+  var g = $("mots-grille");
+  g.innerHTML = "";
+
+  var t1 = document.createElement("p");
+  t1.className = "mots-titre";
+  t1.textContent = "Où ? Les prépositions";
+  g.appendChild(t1);
+
+  for(var i=0;i<MOTS.length;i++){
+    var m = MOTS[i];
+    carteMot(g, illus(m.ill), m.m, SENS[G.langue][m.ill], m.ex, m.m + ". " + m.ex);
+  }
+
+  var t2 = document.createElement("p");
+  t2.className = "mots-titre";
+  t2.textContent = "Dans ma ville, il y a…";
+  g.appendChild(t2);
+
+  for(var j=0;j<LIEUX.length;j++){
+    var l = LIEUX[j];
+    carteMot(g, ico("b:" + l.cle, "100%"), l.m, (G.langue === "ar" ? l.ar : l.en), l.ex, l.m + ". " + l.ex);
+  }
+  montrer("ecran-mots");
+}
+
+/* ================= FIN ================= */
+function finPartie(titre, detail, etoiles, rejouer){
+  $("fin-titre").textContent = titre;
+  $("fin-pastille").textContent = "Terminé";
+  var e = $("fin-etoiles").children;
+  for(var i=0;i<3;i++){ e[i].className = (i < etoiles) ? "gagne" : ""; }
+  $("fin-score").textContent = G.score;
+  $("fin-detail").textContent = detail;
+  $("btn-rejouer").onclick = rejouer;
+  montrer("ecran-fin");
+  bip("ok");
+  confettis(80);
+  dire(titre + " Ton score est de " + G.score + " points.", 0.9);
+}
+
+/* ================= BRANCHEMENTS ================= */
+$("btn-jeu1").addEventListener("click", demarrerM1);
+$("btn-jeu2").addEventListener("click", demarrerM2);
+$("btn-mots").addEventListener("click", ouvrirMots);
+$("btn-retour-1").addEventListener("click", function(){ montrer("ecran-accueil"); });
+$("btn-retour-2").addEventListener("click", function(){ montrer("ecran-accueil"); });
+$("btn-retour-mots").addEventListener("click", function(){ montrer("ecran-accueil"); });
+$("btn-fin-menu").addEventListener("click", function(){ montrer("ecran-accueil"); });
+$("btn-suivant-1").addEventListener("click", suivantM1);
+$("btn-gauche").addEventListener("click", function(){ tourner(-1); });
+$("btn-droite").addEventListener("click", function(){ tourner(1); });
+$("btn-droit").addEventListener("click", avancer);
+$("btn-ecouter-1").addEventListener("click", function(){ var q = M1.liste[M1.i]; if(q) dire(q.q, 0.82); });
+$("btn-ecouter-2").addEventListener("click", function(){
+  dire("Trouve le trésor. Utilise tout droit, à droite et à gauche.", 0.85);
+});
+$("btn-son-accueil").addEventListener("click", basculerSon);
+$("btn-son-1").addEventListener("click", basculerSon);
+$("btn-son-2").addEventListener("click", basculerSon);
+$("btn-son-mots").addEventListener("click", basculerSon);
+
+window.addEventListener("resize", function(){
+  if($("ecran-chemin").classList.contains("actif")) dessinerPion();
+});
+
+/* clavier : flèches pour le jeu 2 */
+document.addEventListener("keydown", function(ev){
+  if(!$("ecran-chemin").classList.contains("actif")) return;
+  if(ev.key === "ArrowLeft"){ tourner(-1); ev.preventDefault(); }
+  else if(ev.key === "ArrowRight"){ tourner(1); ev.preventDefault(); }
+  else if(ev.key === "ArrowUp"){ avancer(); ev.preventDefault(); }
+});
+
+/* icônes de l'accueil + pion */
+$("pion-tete").innerHTML = ico("chat", "max(34px,1.5em)");
+var ics = document.querySelectorAll(".regle .ic");
+var noms = ["chat", "chemin", "cartes"];
+for(var k=0;k<ics.length && k<noms.length;k++){ ics[k].innerHTML = ico(noms[k], "1.7em"); }
+
+majBoutonsSon();
+majScore();
+
+})();
+</script>
+</body>
+</html>
