@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Au restaurant · Parler, commander, payer</title>
+<style>
+:root{--red:#c0392b;--dark:#2d1b14;--cream:#fff8ee;--gold:#f4a21d;--green:#2e8b57;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--cream);color:var(--dark);line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 6px #0003}
+header h1{font-size:18px;margin:0;flex:1}
+.back{background:#ffffff30;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{text-align:center;padding:16px 6px}
+.hero .big{font-size:62px;line-height:1}
+.hero h2{font-size:26px;margin:6px 0 2px}
+.menu{display:grid;gap:12px;margin-top:12px}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px;cursor:pointer;color:var(--dark)}
+.btn:active{transform:scale(.98)}
+.btn b{display:block;font-size:19px}
+.btn small{color:#7a6556}
+.btn.go{background:var(--red);color:#fff;border-color:var(--red);text-align:center;font-weight:700}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box h3{margin:0 0 8px;font-size:18px;color:var(--red)}
+.ar{direction:rtl;unicode-bidi:plaintext}
+.tip{background:#fff4d6;border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:#7a6556;margin:4px 0 10px}
+.bar{height:8px;background:#eadfce;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{border:0;border-radius:20px;padding:11px 18px;font-size:16px;cursor:pointer;background:var(--gold);color:#3b2400;font-weight:700}
+.pill.alt{background:#fff;border:2px solid var(--line);color:var(--dark);font-weight:600}
+.pill:active{transform:scale(.97)}
+.q{font-size:20px;font-weight:700;margin:6px 0 12px}
+.q .num{color:var(--red);margin-right:6px}
+.dlg{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+.dlg .fn{font-size:15px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dlg .fn .ar{display:block;color:#8a5a2b;font-weight:600;font-size:14px}
+.line{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:18px}
+.line .who{flex:none;font-size:20px}
+.line .who.tag{font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--dark);border-radius:8px;padding:3px 6px;margin-top:3px}
+.line .tx{flex:1}
+.line.r .tx{color:#7a6556}
+.spk{flex:none;border:0;background:#f7f1e6;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer}
+.spk:active{background:#eadfce}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wd{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:center}
+.wd b{display:block;font-size:16px}
+.wd .ar{display:block;color:#8a5a2b;font-size:14px}
+.wd.hide .ar{visibility:hidden}
+.chip{display:inline-block;margin:4px;padding:11px 15px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
+.chip.sel{background:var(--gold);border-color:var(--gold);font-weight:700}
+.chip.used{opacity:.25;pointer-events:none}
+.slot{min-height:58px;border:2px dashed #cdb89a;border-radius:12px;padding:6px;background:#fffdf8;margin:8px 0}
+.fb{margin:12px 0;padding:11px 13px;border-radius:10px;font-size:16px}
+.fb.ok{background:#d9f3e3}
+.fb.no{background:#fbdcd8}
+.fb.mid{background:#fff4d6}
+.inp{width:100%;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit;background:#fffdf8;color:var(--dark)}
+.inp:focus{outline:0;border-color:var(--gold)}
+.grp{margin:12px 0}
+.grp h4{margin:0 0 6px;font-size:17px;color:var(--red)}
+.chips .chip{font-size:15px;padding:8px 12px;cursor:default}
+.chips .chip small{display:block;color:#8a5a2b;font-size:13px;direction:rtl}
+.score{text-align:center;padding:16px}
+.score .big{font-size:60px}
+.stars{font-size:36px;letter-spacing:4px}
+.tbl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:16px;margin-top:6px}
+.tbl .k{color:#7a6556}
+.tbl .v{font-weight:700}
+.note{font-size:13px;color:#7a6556;margin-top:18px}
+.sig{text-align:center;font-size:13px;color:#9c8574;margin-top:22px}
+</style></head><body>
+<header><button class="back" id="back" style="display:none">← Retour</button><h1>🍽️ Au restaurant</h1></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ---------- AUDIO ---------- */
+var VOICE=null;
+function pickVoice(){var vs=speechSynthesis.getVoices();var f=vs.filter(function(v){return /^fr/i.test(v.lang)});
+ VOICE=f.filter(function(v){return /fr[-_]FR/i.test(v.lang)})[0]||f[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+var SLOW=false;
+function speak(t,done){
+ if(!t)return;
+ if(!("speechSynthesis" in window)){if(done)done();return}
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(String(t).replace(/\s*\/\s*/g,", ").replace(/[«»"]/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=SLOW?0.62:0.85;
+ u.onend=function(){if(done)done()};u.onerror=function(){if(done)done()};
+ speechSynthesis.speak(u)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?;:«»"()\u2019]/g," ").replace(/'/g," ").replace(/\s+/g," ").trim()}
+
+/* ---------- DATA : p.59 ---------- */
+var DIALOGUES=[
+ {ic:"🍢",fn:"Demander ce qu'on désire manger",ar:"السؤال عمّا تودّ تناوله",q:"Que désirez-vous, monsieur ?",a:"Je voudrais du kebab."},
+ {ic:"🍛",fn:"Demander le plat préféré",ar:"السؤال عن الطبق المفضّل",q:"Quel plat préfères-tu ?",a:"Je préfère le poulet au curry."},
+ {ic:"😋",fn:"Demander l'avis",ar:"السؤال عن الرأي",q:"Comment tu trouves ce plat ?",a:"C'est délicieux !"},
+ {ic:"💵",fn:"Demander le moyen de paiement",ar:"السؤال عن طريقة الدفع",q:"Comment vous voulez payer ?",a:"Je veux payer en espèces."},
+ {ic:"🧾",fn:"Demander l'addition",ar:"طلب الفاتورة",q:"Je voudrais l'addition, s'il vous plaît !",a:"Tout de suite, monsieur."},
+ {ic:"🏷️",fn:"Demander le prix",ar:"السؤال عن السعر",q:"Un hamburger, des frites, c'est combien ?",a:"C'est 100 L.E."}
+];
+
+/* ---------- DATA : p.60 les mots ---------- */
+var MOTS=[
+ ["frit (e)","مقلي"],["rôti (e)","مشوي"],["bon (ne)","جيّد"],["mauvais (e)","سيّئ"],
+ ["sucré (e)","حلو الطعم"],["salé (e)","مالح"],["délicieux (se)","لذيذ"],["froid (e)","بارد"],
+ ["chaud (e)","ساخن"],["épicé (e)","حار / متبّل"],["cuit (e)","مطهوّ / مطبوخ"],["rapide","سريع"],
+ ["grillé (e)","مشوي على الفحم"],["spécial (e)","خاص"],["frais","طازج"],["fraîche","طازجة"],
+ ["pour + inf","لكي"],["avoir faim","يشعر بالجوع"],["avoir soif","يشعر بالعطش"],["c'est trop","أكثر من اللازم"],
+ ["c'est assez","كافٍ"],["c'est horrible","فظيع / بشع"],["c'est peu","قليل"],["avec","مع"],
+ ["beaucoup","كثير"],["nécessaire","ضروري"],["au four","في الفرن"],["à la fin","في النهاية"],
+ ["très","جدّاً"],["je voudrais + inf / nom","أنا أريد"],["je pourrais + inf","أستطيع؟"],["il faut + inf / nom","يجب / يلزم"]
+];
+
+/* ---------- DATA : p.60 ex.1 remets les mots dans l'ordre ---------- */
+var ORDRE=[
+ {words:["à","caisse","Je","la","paie"],a:"Je paie à la caisse."},
+ {words:["monsieur","désirez-vous","Que","?"],a:"Que désirez-vous monsieur ?"},
+ {words:["au curry","préfère","le poulet","Je"],a:"Je préfère le poulet au curry."},
+ {words:["s'il vous plaît","l'addition","Je","voudrais",","],a:"Je voudrais l'addition, s'il vous plaît."},
+ {words:["c'est combien","des frites","Un hamburger",","],a:"Un hamburger, des frites, c'est combien ?"}
+];
+
+/* ---------- DATA : p.61 phrases à compléter ---------- */
+var COMPLETER=[
+ {q:"Au restaurant, je mange …",a:"du poisson et des frites",v:["du poisson et des frites","du poisson","des frites"]},
+ {q:"Le serveur …",a:"apporte les boissons",v:["apporte les boissons","apporte des boissons"]},
+ {q:"Le caissier …",a:"prépare l'addition",v:["prépare l'addition","prepare la note","prépare la note"]},
+ {q:"Le cuisinier …",a:"fait les plats",v:["fait les plats","prépare les plats"]},
+ {q:"Comme boisson chaude, …",a:"je bois du café",v:["je bois du café","du café"]},
+ {q:"Comme boisson froide, …",a:"je bois du jus d'orange",v:["je bois du jus d'orange","du jus d'orange"]},
+ {q:"On va à la pizzeria …",a:"pour commander une pizza",v:["pour commander une pizza","commander une pizza"]},
+ {q:"On va à la crêperie …",a:"pour choisir des crêpes",v:["pour choisir des crêpes","choisir des crêpes"]},
+ {q:"Mon plat préféré …",a:"est le kebab",v:["est le kebab","le kebab"]}
+];
+
+/* ---------- DATA : p.62 bagage linguistique ---------- */
+var BAGAGE=[
+ ["Des restaurants","🏪",[["la pizzeria","محل بيتزا"],["la crêperie","محل كريب"],["le fast-food","مطعم وجبات سريعة"],["la cafétéria","كافيتيريا"]]],
+ ["Les plats","🍽️",[["une salade","سلطة"],["un poisson","سمكة"],["une pizza","بيتزا"],["un poulet","دجاجة"]]],
+ ["Les fast-food","🍔",[["un hamburger","برجر"],["un sandwich","ساندويتش"],["des frites","بطاطس مقلية"],["une crêpe","كريب"]]],
+ ["Articles partitifs","🔤",[["du (poisson)","مذكّر"],["de la (salade)","مؤنّث"],["de l' (eau)","قبل حرف متحرّك"],["des (frites)","جمع"]]],
+ ["Appréciation","👍",[["J'aime","أحبّ"],["C'est délicieux","لذيذ"],["C'est excellent","ممتاز"],["C'est bon","جيّد"]]],
+ ["Dépréciation","👎",[["C'est mauvais","سيّئ"],["C'est horrible","فظيع"],["Je n'aime pas","لا أحبّ"],["Je déteste","أكره"]]],
+ ["Moyen de paiement","💳",[["En espèces","نقداً"],["cash","كاش"],["Par carte bancaire","بالبطاقة البنكية"],["Visa","فيزا"]]],
+ ["Personnes de restaurant","🍳",[["Le cuisinier","الطبّاخ"],["Le serveur","الجرسون"],["Le caissier","الكاشير"],["Le client","الزبون"]]]
+];
+var EX62=[
+ {q:"Le …………… prépare les plats au restaurant.",a:"cuisinier",v:["cuisinier","le cuisinier"]},
+ {q:"Omar voudrait manger ……………",a:"du poulet au curry",v:["kebab","poulet","pizza","sandwich","salade","poisson","frites","crepe","hamburger","viande","riz","pates","des frites","du poisson"],mid:1},
+ {q:"Sami aime le gratin de ……………",a:"poisson",v:["poisson","pommes de terre","pates","legumes"],mid:1},
+ {q:"Pour faire une omelette, tu dois ……………",a:"il faut des œufs",v:["oeuf","œuf","casser des oeufs","prendre des oeufs"],mid:1},
+ {q:"Pour prendre des pizzas, les clients ……………",a:"vont à la pizzeria",v:["vont a la pizzeria","commandent","paient","vont"],mid:1}
+];
+
+/* ---------- NAV ---------- */
+var app=document.getElementById("app"),backBtn=document.getElementById("back"),stack=[];
+function go(fn,push){if(push!==false)stack.push(fn);try{speechSynthesis.cancel()}catch(e){}window.scrollTo(0,0);
+ backBtn.style.display=stack.length>1?"":"none";fn()}
+backBtn.onclick=function(){stack.pop();var f=stack[stack.length-1];if(f){try{speechSynthesis.cancel()}catch(e){}window.scrollTo(0,0);
+ backBtn.style.display=stack.length>1?"":"none";f()}};
+function toMenu(){stack=[];go(home)}
+function menuBtn(){return '<button class="pill alt mbtn" style="margin-bottom:10px">🏠 Retour au menu principal</button>'}
+function bindMenu(){[].forEach.call(app.querySelectorAll(".mbtn"),function(b){b.onclick=toMenu})}
+function head(){return menuBtn()}
+
+/* ---------- SCORE ---------- */
+var S={ordre:0,p61:0,p62:0};
+function total(){return S.ordre+S.p61+S.p62}
+function reset(){S={ordre:0,p61:0,p62:0}}
+
+/* ---------- HOME ---------- */
+function home(){
+ app.innerHTML='<div class="hero"><div class="big">🍽️</div><h2>Au restaurant</h2>'+
+ '<div>Parler, commander, payer · pages 59 à 62</div>'+
+ '<div class="ar" style="margin-top:6px;color:#8a5a2b">تكلّم مع الأستاذ، تعلّم الكلمات، ثم تمرّن وتصحّح لنفسك</div></div>'+
+ '<div class="menu" id="m"></div>'+
+ '<p class="sig">Mohamed Arafa · Professeur de français</p>'+
+ '<p class="note">🔊 اضغط على 🔊 لسماع الكلمة بصوت فرنسي. لو مفيش صوت، تأكّد إن المتصفح فيه صوت فرنسي (Français).</p>';
+ var m=document.getElementById("m");
+ m.appendChild(nav("<b>1 · 🗣️ Parler avec le professeur</b><small><span class='ar' style='display:inline-block'>6 حوارات: تسأل، تختار، تدفع، تطلب الفاتورة</span> · p. 59</small>",dialogueScreen));
+ m.appendChild(nav("<b>2 · 📚 Les mots et les expressions</b><small><span class='ar' style='display:inline-block'>الصفات والظروف والتعبيرات، بالعربي</span> · p. 60</small>",motsScreen));
+ m.appendChild(nav("<b>3 · 🧩 Remets les mots dans l'ordre</b><small><span class='ar' style='display:inline-block'>5 جمل مبعثرة ترتّبها بنفسك</span> · p. 60</small>",ordreScreen));
+ m.appendChild(nav("<b>4 · ✏️ Phrases à compléter</b><small><span class='ar' style='display:inline-block'>9 جمل تكملها وتصحّحها</span> · p. 61</small>",p61Screen));
+ m.appendChild(nav("<b>5 · 🧠 Le bagage linguistique</b><small><span class='ar' style='display:inline-block'>مجموعات الكلمات + 5 جمل</span> · p. 62</small>",bagageScreen));
+ m.appendChild(nav("<b>6 · 🏆 Bilan</b><small><span class='ar' style='display:inline-block'>نتيجتك في التمارين الثلاثة</span></small>",bilan));
+}
+function nav(label,fn){var b=document.createElement("button");b.className="btn";b.innerHTML=label;b.onclick=function(){go(fn)};return b}
+
+/* ---------- 1. DIALOGUES ---------- */
+function dialogueScreen(){
+ app.innerHTML=head()+'<div class="box"><h3>🗣️ Parlez français avec votre professeur</h3>'+
+ '<div style="font-size:15px;color:#7a6556">اسمع السؤال، جرّب الإجابة في سرّك، ثم اضغط على السطر المخفي لتظهر الإجابة.</div></div>'+
+ '<div id="list"></div><div class="row"><button class="pill alt" id="all">🔊 Écouter tout</button></div>';
+ var l=document.getElementById("list");
+ DIALOGUES.forEach(function(d,i){
+  var c=document.createElement("div");c.className="dlg";
+  c.innerHTML='<div class="fn">'+d.ic+' '+esc(d.fn)+'<span class="ar">'+esc(d.ar)+'</span></div>'+
+   '<div class="line"><span class="who tag">Prof</span><span class="tx">'+esc(d.q)+'</span><button class="spk" data-s="'+i+'-q">🔊</button></div>'+
+   '<div class="line r" id="a'+i+'" style="cursor:pointer"><span class="who tag">Élève</span><span class="tx" style="filter:blur(5px)">'+esc(d.a)+'</span><button class="spk" data-s="'+i+'-a">🔊</button></div>';
+  l.appendChild(c);
+ });
+ [].forEach.call(app.querySelectorAll(".spk"),function(b){
+  b.onclick=function(ev){ev.stopPropagation();var p=b.dataset.s.split("-");var d=DIALOGUES[+p[0]];speak(p[1]==="q"?d.q:d.a)};
+ });
+ DIALOGUES.forEach(function(d,i){
+  var el=document.getElementById("a"+i);
+  el.onclick=function(){var t=el.querySelector(".tx");var hidden=t.style.filter!=="";t.style.filter=hidden?"":"blur(5px)"};
+ });
+ document.getElementById("all").onclick=function(){
+  var i=0;(function nxt(){if(i>=DIALOGUES.length)return;var d=DIALOGUES[i++];speak(d.q,function(){setTimeout(function(){speak(d.a,nxt)},250)})})();
+ };
+ bindMenu();
+}
+
+/* ---------- 2. LES MOTS ---------- */
+var hideAr=false;
+function motsScreen(){
+ app.innerHTML=head()+'<div class="box"><h3>📚 Adv · Adj · Expressions</h3>'+
+ '<div style="font-size:15px;color:#7a6556">اضغط على أي كلمة لسماعها. استخدم الزر لإخفاء العربي وتراجع نفسك.</div>'+
+ '<div class="row"><button class="pill alt" id="tog">'+(hideAr?"👁️ Montrer l'arabe":"🙈 Cacher l'arabe")+'</button>'+
+ '<button class="pill alt" id="rd">🔀 Mélanger</button></div></div><div class="grid2" id="g"></div>';
+ var g=document.getElementById("g");
+ var list=hideAr?shuffle(MOTS):MOTS;
+ list.forEach(function(m){
+  var d=document.createElement("div");d.className="wd";
+  d.innerHTML='<b>'+esc(m[0])+'</b><span class="ar">'+esc(m[1])+'</span>';
+  d.onclick=function(){speak(m[0]);d.style.borderColor="#f4a21d";setTimeout(function(){d.style.borderColor=""},600)};
+  g.appendChild(d);
+ });
+ document.getElementById("tog").onclick=function(){hideAr=!hideAr;motsScreen()};
+ document.getElementById("rd").onclick=function(){shuffle(MOTS);motsScreen()};
+ bindMenu();
+}
+
+/* ---------- 3. REMETS LES MOTS DANS L'ORDRE ---------- */
+function ordreScreen(){
+ var i=0;
+ function step(){
+  if(i>=ORDRE.length)return fin();
+  var it=ORDRE[i],pool=shuffle(it.words.map(function(w,k){return{w:w,k:k}})),chosen=[];
+  function draw(){
+   app.innerHTML=head()+'<div class="prog"><span>Exercice 1 · Remets les mots dans l\'ordre</span><span>'+(i+1)+' / '+ORDRE.length+'</span></div>'+
+    '<div class="bar"><i style="width:'+((i+1)/ORDRE.length*100)+'%"></i></div>'+
+    '<div class="box"><div class="q"><span class="num">'+(i+1)+'.</span>'+esc(it.words.join(" / "))+'</div>'+
+    '<div class="slot" id="sl">'+chosen.map(function(c,k){return '<span class="chip sel" data-k="'+k+'">'+esc(c.w)+'</span>'}).join("")+'</div>'+
+    '<div style="margin:8px 0">'+pool.map(function(p){return '<span class="chip'+(chosen.indexOf(p)>-1?" used":"")+'" data-i="'+p.k+'">'+esc(p.w)+'</span>'}).join("")+'</div>'+
+    '<div class="row"><button class="pill alt" id="cl">↺ Effacer</button><button class="pill" id="ck">Vérifier ✔</button></div><div id="f"></div></div>';
+   [].forEach.call(app.querySelectorAll("[data-i]"),function(e){e.onclick=function(){
+    chosen.push(pool.filter(function(p){return p.k==e.dataset.i})[0]);draw()}});
+   [].forEach.call(app.querySelectorAll("[data-k]"),function(e){e.onclick=function(){chosen.splice(+e.dataset.k,1);draw()}});
+   document.getElementById("cl").onclick=function(){chosen=[];draw()};
+   document.getElementById("ck").onclick=function(){
+    if(!chosen.length)return;
+    var s=chosen.map(function(c){return c.w}).join(" "),ok=norm(s)===norm(it.a);
+    if(ok)S.ordre++;
+    var f=document.getElementById("f");
+    f.innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✅ Bravo !":"❌ La bonne phrase : <b>"+esc(it.a)+"</b>")+'</div>';
+    document.getElementById("ck").style.display="none";
+    speak(it.a);
+    var b=document.createElement("button");b.className="btn go";b.textContent=(i<ORDRE.length-1?"Phrase suivante →":"Finir l'exercice 1 →");
+    b.onclick=function(){i++;step()};f.appendChild(b);
+   };
+   bindMenu();
+  }
+  draw();
+ }
+ function fin(){
+  app.innerHTML=head()+'<div class="score"><div class="big">🧩</div><div class="stars">'+"⭐".repeat(Math.round(S.ordre/ORDRE.length*3))+"☆".repeat(3-Math.round(S.ordre/ORDRE.length*3))+'</div>'+
+   '<h2>'+S.ordre+' / '+ORDRE.length+'</h2><p>Exercice 1 terminé</p></div>'+
+   '<div class="menu"><button class="btn go" id="n">✏️ Passer à l\'exercice 2</button><button class="btn" id="r">🔁 Refaire l\'exercice 1</button></div>';
+  document.getElementById("n").onclick=function(){go(p61Screen)};
+  document.getElementById("r").onclick=function(){S.ordre=0;go(ordreScreen)};
+  bindMenu();
+ }
+ step();
+}
+
+/* ---------- 4. PHRASES À COMPLÉTER (p.61) ---------- */
+function fillRunner(items,title,intro,key,done){
+ var i=0;
+ function step(){
+  if(i>=items.length)return done();
+  var it=items[i],answered=false;
+  app.innerHTML=head()+'<div class="prog"><span>'+title+'</span><span>'+(i+1)+' / '+items.length+'</span></div>'+
+   '<div class="bar"><i style="width:'+((i+1)/items.length*100)+'%"></i></div>'+
+   '<div class="box"><div class="q"><span class="num">'+(i+1)+'.</span>'+esc(it.q)+'</div>'+
+   '<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Écris la réponse…">'+
+   '<div class="row"><button class="pill" id="ck">Vérifier ✔</button><button class="pill alt" id="sk">Passer</button></div><div id="f"></div></div>';
+  var inp=document.getElementById("inp");inp.focus();
+  function check(){
+   if(answered)return;answered=true;
+   var v=norm(inp.value),ok=false;
+   if(v)ok=(it.v||[it.a]).some(function(x){return v.indexOf(norm(x))>-1});
+   if(ok)S[key]++;
+   var f=document.getElementById("f");
+   f.innerHTML='<div class="fb '+(ok?"ok":(it.mid?"mid":"no"))+'">'+
+    (ok?"✅ Bravo !":(it.mid?"💡 Réponse possible : <b>"+esc(it.a)+"</b>":"❌ La réponse : <b>"+esc(it.a)+"</b>"))+'</div>';
+   document.getElementById("ck").style.display="none";document.getElementById("sk").style.display="none";
+   inp.disabled=true;speak(it.a);
+   var b=document.createElement("button");b.className="btn go";b.textContent=(i<items.length-1?"Suivant →":"Finir →");
+   b.onclick=function(){i++;step()};f.appendChild(b);
+  }
+  document.getElementById("ck").onclick=check;
+  inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  document.getElementById("sk").onclick=function(){
+   if(answered)return;answered=true;
+   var f=document.getElementById("f");
+   f.innerHTML='<div class="fb mid">💡 La réponse : <b>'+esc(it.a)+'</b></div>';
+   document.getElementById("ck").style.display="none";document.getElementById("sk").style.display="none";
+   inp.disabled=true;speak(it.a);
+   var b=document.createElement("button");b.className="btn go";b.textContent=(i<items.length-1?"Suivant →":"Finir →");
+   b.onclick=function(){i++;step()};f.appendChild(b);
+  };
+  bindMenu();
+ }
+ step();
+}
+function p61Screen(){
+ fillRunner(COMPLETER,"Exercice 2 · Phrases à compléter (p. 61)","","p61",function(){
+  app.innerHTML=head()+'<div class="score"><div class="big">✏️</div><div class="stars">'+"⭐".repeat(Math.round(S.p61/COMPLETER.length*3))+"☆".repeat(3-Math.round(S.p61/COMPLETER.length*3))+'</div>'+
+   '<h2>'+S.p61+' / '+COMPLETER.length+'</h2><p>Exercice 2 terminé</p></div>'+
+   '<div class="menu"><button class="btn go" id="n">🧠 Passer au bagage linguistique</button><button class="btn" id="r">🔁 Refaire l\'exercice 2</button></div>';
+  document.getElementById("n").onclick=function(){go(bagageScreen)};
+  document.getElementById("r").onclick=function(){S.p61=0;go(p61Screen)};
+  bindMenu();
+ });
+}
+
+/* ---------- 5. LE BAGAGE LINGUISTIQUE (p.62) ---------- */
+function bagageScreen(){
+ var html=head()+'<div class="box"><h3>🧠 Des mots du même bagage linguistique</h3>'+
+  '<div style="font-size:15px;color:#7a6556">اضغط على الكلمة لسماعها.</div>'+
+  '<div style="font-size:15px;color:#7a6556;margin-top:6px">Articles partitifs : <b>du</b> poisson · <b>de la</b> salade · <b>de l\'</b> eau · <b>des</b> frites.</div></div>';
+ BAGAGE.forEach(function(g){
+  html+='<div class="grp"><h4>'+g[1]+' '+esc(g[0])+'</h4><div class="chips">'+
+   g[2].map(function(w){return '<span class="chip" data-w="'+esc(w[0])+'">'+esc(w[0])+'<small>'+esc(w[1])+'</small></span>'}).join("")+'</div></div>';
+ });
+ html+='<div class="row"><button class="pill go" id="go2" style="background:var(--green)">✍️ Faire les 5 phrases →</button></div>';
+ app.innerHTML=html;
+ [].forEach.call(app.querySelectorAll("[data-w]"),function(e){e.onclick=function(){speak(e.dataset.w)}});
+ document.getElementById("go2").onclick=function(){go(ex62Screen)};
+ bindMenu();
+}
+function ex62Screen(){
+ fillRunner(EX62,"Exercice 3 · Complète les phrases (p. 62)","","p62",function(){
+  app.innerHTML=head()+'<div class="score"><div class="big">🧠</div><div class="stars">'+"⭐".repeat(Math.round(S.p62/EX62.length*3))+"☆".repeat(3-Math.round(S.p62/EX62.length*3))+'</div>'+
+   '<h2>'+S.p62+' / '+EX62.length+'</h2><p>Exercice 3 terminé</p></div>'+
+   '<div class="menu"><button class="btn go" id="n">🏆 Voir mon bilan</button><button class="btn" id="r">🔁 Refaire l\'exercice 3</button></div>';
+  document.getElementById("n").onclick=function(){go(bilan)};
+  document.getElementById("r").onclick=function(){S.p62=0;go(ex62Screen)};
+  bindMenu();
+ });
+}
+
+/* ---------- 6. BILAN ---------- */
+function bilan(){
+ var tot=total(),max=ORDRE.length+COMPLETER.length+EX62.length,pc=tot/max,st=pc>=.9?3:pc>=.6?2:pc>=.3?1:0;
+ app.innerHTML=head()+'<div class="score"><div class="big">'+(pc>=.6?"🎉":"💪")+'</div><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div>'+
+  '<h2>'+tot+' / '+max+'</h2><p>'+(pc>=.9?"Excellent !":pc>=.6?"Bien joué !":"Encore un essai, tu vas y arriver !")+'</p></div>'+
+  '<div class="box"><h3>Détail</h3><div class="tbl">'+
+   '<div class="k">1 · Remets les mots dans l\'ordre</div><div class="v">'+S.ordre+' / '+ORDRE.length+'</div>'+
+   '<div class="k">2 · Phrases à compléter (p. 61)</div><div class="v">'+S.p61+' / '+COMPLETER.length+'</div>'+
+   '<div class="k">3 · Complète les phrases (p. 62)</div><div class="v">'+S.p62+' / '+EX62.length+'</div>'+
+  '</div></div>'+
+  '<div class="menu"><button class="btn go" id="r">🔁 Tout recommencer</button><button class="btn" id="m2">🏠 Menu principal</button></div>'+
+  '<p class="sig">Mohamed Arafa · Professeur de français</p>';
+ document.getElementById("r").onclick=function(){reset();go(home)};
+ document.getElementById("m2").onclick=toMenu;
+ bindMenu();
+}
+
+go(home);
+</script></body></html>
