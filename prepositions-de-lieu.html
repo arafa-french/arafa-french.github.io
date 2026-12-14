@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>Où est la balle ? - Les prépositions de lieu (A1.2 primaire)</title>
+<style>
+:root{
+  --encre:#22303f; --encre2:#5d6e80; --creme:#fbf6ec; --carte:#fffdf8;
+  --bleu:#2f6fb2; --bleu-clair:#e8f1fa; --jaune:#f2b23e; --jaune-clair:#fdf3d9;
+  --vert:#3f9b6a; --vert-clair:#e7f5ec; --rouge:#cf4f4a; --rouge-clair:#fdecea;
+  --bord:#e8dfcd; --bord2:#d6c9ae;
+  --ombre:0 10px 28px rgba(34,48,63,.10), 0 2px 6px rgba(34,48,63,.05);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--encre);
+  background:
+    radial-gradient(circle at 10% 6%, #fff7e2 0%, rgba(255,247,226,0) 46%),
+    radial-gradient(circle at 90% 94%, #e6f0fa 0%, rgba(230,240,250,0) 46%),
+    var(--creme);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.42;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit}
+#app{max-width:880px;margin:0 auto;padding:14px 14px 26px;min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+.ecran{display:none;flex:1;flex-direction:column;gap:14px}
+.ecran.actif{display:flex}
+.carte{background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);padding:18px 16px;border:1px solid rgba(232,223,205,.7)}
+
+/* ---------- ACCUEIL ---------- */
+.accueil{justify-content:center;align-items:center;text-align:center;gap:16px;padding-top:6px}
+.logo{width:min(58vw,230px);height:auto;display:block}
+h1{margin:0;font-size:clamp(26px,7.4vw,40px);line-height:1.1;letter-spacing:-.4px}
+.sous-titre{margin:0;color:var(--encre2);font-size:clamp(13.5px,3.8vw,16.5px);font-weight:600;letter-spacing:.2px}
+.regles{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;margin-top:2px}
+.regle{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:10px 14px;text-align:left;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.regle .ic{flex:0 0 34px;height:34px;display:grid;place-items:center}
+.regle .ic svg{width:30px;height:30px}
+.regle p{margin:0;font-size:clamp(13.5px,3.9vw,16px);font-weight:600;color:var(--encre)}
+.regle p span{display:block;font-weight:500;color:var(--encre2);font-size:.88em}
+.bouton{appearance:none;border:0;cursor:pointer;font-weight:800;letter-spacing:.3px;
+  background:var(--bleu);color:#fff;border-radius:18px;padding:0 30px;min-height:60px;
+  font-size:clamp(19px,5.2vw,23px);box-shadow:0 8px 0 #23538a, 0 12px 22px rgba(47,111,178,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.bouton:active{transform:translateY(4px);box-shadow:0 4px 0 #23538a, 0 6px 14px rgba(47,111,178,.28)}
+.bouton.jaune{background:var(--jaune);color:#3a2a06;box-shadow:0 8px 0 #c68a1c, 0 12px 22px rgba(242,178,62,.3)}
+.bouton.jaune:active{box-shadow:0 4px 0 #c68a1c, 0 6px 14px rgba(242,178,62,.3)}
+.bouton.discret{background:#fff;color:var(--bleu);box-shadow:0 4px 0 #d9e3ee;font-size:clamp(14.5px,4vw,17px);min-height:52px;padding:0 22px;font-weight:800}
+.bouton.petit{min-height:44px;font-size:14px;padding:0 16px;border-radius:14px}
+.bouton:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.signature{color:#9a8b74;font-size:12.5px;font-weight:600;letter-spacing:.4px;margin:2px 0 0}
+.son-ligne{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.son-btn{appearance:none;cursor:pointer;border:2px solid var(--bord2);background:#fff;color:var(--encre2);
+  border-radius:999px;min-height:44px;padding:0 16px;font-size:13.5px;font-weight:700}
+.son-btn[aria-pressed="true"]{border-color:var(--bleu);color:var(--bleu);background:var(--bleu-clair)}
+
+/* ---------- HUD ---------- */
+.hud{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:7px}
+.hud .son-btn{justify-self:end}
+.jauge{display:flex;flex-direction:column;gap:1px;background:var(--carte);border:1px solid var(--bord);
+  border-radius:14px;padding:5px 10px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.jauge .lab{font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#9a8b74}
+.jauge .val{font-size:clamp(16px,4.4vw,20px);font-weight:800;line-height:1.1}
+.prog{height:9px;border-radius:5px;background:#efe7d6;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--vert);border-radius:5px;transition:width .3s ease}
+
+/* ---------- QUESTION ---------- */
+.texte-lecture{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,4.1vw,17.5px);line-height:1.5;
+  background:#f3f7fb;border-left:4px solid #9db8d6;border-radius:12px;padding:10px 13px;margin:0 0 10px;color:#31404f}
+.entete-q{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.etape-tag{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#a2947c}
+.etape-tag b{color:var(--bleu)}
+.consigne{margin:0 0 8px;font-size:clamp(17px,4.6vw,21px);line-height:1.35;font-weight:700}
+.zone-image{display:grid;place-items:center;padding:2px 0 4px}
+.zone-image svg{width:min(72vw,320px);height:auto;display:block}
+.phrase{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,5.2vw,25px);line-height:1.5;
+  text-align:center;background:var(--jaune-clair);border-left:4px solid var(--jaune);border-radius:14px;
+  padding:12px 14px;margin:6px 0 0;color:#3b3222}
+.phrase .trou{display:inline-block;min-width:74px;border-bottom:3px solid #b9a06a;color:#8a6a1f;font-weight:700;text-align:center}
+.options{display:grid;gap:10px;margin-top:14px;grid-template-columns:1fr}
+.opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+  min-height:58px;padding:10px 16px;border-radius:16px;border:2px solid var(--bord);
+  background:#fff;font-size:clamp(16.5px,4.6vw,20px);font-weight:700;color:var(--encre);cursor:pointer;
+  transition:border-color .15s, background .15s, transform .1s}
+.opt .num{flex:0 0 26px;height:26px;border-radius:8px;background:#f1e9d8;color:#8d7f66;font-size:13px;font-weight:800;display:grid;place-items:center}
+.opt .txt{flex:1;min-width:0}
+.opt .ar{font-size:.82em;font-weight:600;color:#8d7f66;margin-left:8px;white-space:nowrap}
+.opt:hover:not(:disabled){border-color:var(--bord2);background:#fffdf4}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt.juste{border-color:var(--vert);background:var(--vert-clair)}
+.opt.juste .num{background:var(--vert);color:#fff}
+.opt.faux{border-color:var(--rouge);background:var(--rouge-clair)}
+.opt.faux .num{background:var(--rouge);color:#fff}
+.opt:disabled{cursor:default}
+.opt.estompe{opacity:.45}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Segoe UI","Noto Naskh Arabic",system-ui,sans-serif}
+.saisie{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.saisie input{flex:1;min-width:0;min-height:58px;border:2px solid var(--bord);border-radius:16px;background:#fff;
+  padding:0 16px;font-size:clamp(17px,4.6vw,21px);font-weight:700;color:var(--encre);font-family:inherit}
+.saisie input:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 4px rgba(47,111,178,.13)}
+.saisie input.juste{border-color:var(--vert);background:var(--vert-clair)}
+.saisie input.faux{border-color:var(--rouge);background:var(--rouge-clair)}
+.aide-saisie{margin:8px 2px 0;font-size:13px;color:var(--encre2);font-weight:600}
+
+/* ---------- RETOUR ---------- */
+.retour{margin-top:14px;border-radius:16px;padding:13px 14px;display:none;animation:monte .25s ease}
+.retour.voir{display:block}
+.retour.ok{background:var(--vert-clair);border:2px solid #b8dfc8}
+.retour.ko{background:var(--rouge-clair);border:2px solid #f0c3c0}
+.retour .titre-r{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:800;font-size:clamp(16.5px,4.5vw,20px);margin-bottom:5px}
+.retour.ok .titre-r{color:#2c7a52}
+.retour.ko .titre-r{color:#a83834}
+.retour .titre-r svg{width:24px;height:24px;flex:0 0 24px}
+.retour p{margin:0;font-size:clamp(14.5px,4vw,17px);line-height:1.45}
+.retour p+p{margin-top:5px}
+.retour .reponse{font-weight:800}
+.pied-q{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* ---------- LEXIQUE ---------- */
+.entete-ecran{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.entete-ecran h2{margin:0;font-size:clamp(19px,5vw,24px)}
+.lexique{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mot{background:var(--carte);border:1px solid var(--bord);border-radius:18px;box-shadow:0 2px 6px rgba(34,48,63,.05);
+  padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mot svg{width:100%;max-width:120px;height:auto}
+.mot .fr{font-weight:800;font-size:clamp(15px,4.2vw,18px);letter-spacing:-.2px}
+.mot .ar{font-size:clamp(13.5px,3.8vw,15.5px);color:#7d6f58;font-weight:700}
+.mot .ecoute{appearance:none;border:0;background:var(--bleu-clair);color:var(--bleu);border-radius:999px;
+  font-size:11.5px;font-weight:800;padding:4px 10px;margin-top:3px;cursor:pointer}
+
+/* ---------- FIN ---------- */
+.fin{align-items:center;text-align:center;gap:14px}
+.medaille{width:min(38vw,140px);height:min(38vw,140px)}
+.badge-nom{font-size:clamp(21px,6.2vw,30px);font-weight:800;margin:0;letter-spacing:-.3px}
+.badge-sub{color:var(--encre2);font-weight:700;margin:0;font-size:clamp(14px,3.9vw,16.5px)}
+.etoiles{display:flex;gap:8px;justify-content:center}
+.etoiles svg{width:clamp(30px,9vw,42px);height:clamp(30px,9vw,42px)}
+.etoiles .vide{opacity:.22}
+.grille-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.stat{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:9px 8px;box-shadow:0 2px 5px rgba(34,48,63,.05)}
+.stat .lab{display:block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#a2947c}
+.stat .val{font-size:clamp(19px,5.4vw,24px);font-weight:800}
+.revoir{width:100%;max-width:540px;text-align:left}
+.revoir summary{cursor:pointer;font-weight:800;font-size:clamp(14.5px,4vw,16.5px);color:var(--bleu);padding:6px 2px}
+.revoir ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.revoir li{background:#fffdf4;border:1px solid var(--bord);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.4}
+.revoir li b{color:#2c7a52}
+.revoir li .q-err{color:var(--encre2);font-weight:600}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:600px){
+  .options{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .lexique{grid-template-columns:repeat(3,1fr)}
+  .carte{padding:22px 24px}
+  #app{padding:18px 18px 30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ ACCUEIL ============ -->
+  <section id="ecran-accueil" class="ecran accueil actif" aria-labelledby="titre-jeu">
+    <svg class="logo" viewBox="0 0 200 150" aria-hidden="true">
+      <line x1="6" y1="132" x2="194" y2="132" stroke="#d8cbb0" stroke-width="3" stroke-linecap="round"/>
+      <rect x="52" y="78" width="96" height="12" rx="4" fill="#e6c893" stroke="#c9a86a" stroke-width="3"/>
+      <rect x="62" y="90" width="10" height="42" rx="3" fill="#d9b67c" stroke="#c9a86a" stroke-width="2.5"/>
+      <rect x="128" y="90" width="10" height="42" rx="3" fill="#d9b67c" stroke="#c9a86a" stroke-width="2.5"/>
+      <circle cx="100" cy="63" r="13" fill="#e2554f"/><circle cx="95" cy="58" r="4" fill="#fff" opacity=".55"/>
+      <g transform="translate(150 108)">
+        <ellipse cx="0" cy="14" rx="15" ry="8" fill="#f0a04b"/>
+        <circle cx="0" cy="0" r="10" fill="#f7b96a"/>
+        <path d="M-8 -6 -10 -15 -3 -10z" fill="#f7b96a"/><path d="M8 -6 10 -15 3 -10z" fill="#f7b96a"/>
+        <circle cx="-4" cy="-1" r="1.6" fill="#3b3222"/><circle cx="4" cy="-1" r="1.6" fill="#3b3222"/>
+        <path d="M-3 4q3 3 6 0" stroke="#3b3222" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1 id="titre-jeu">Où est la balle ?</h1>
+    <p class="sous-titre">Les prépositions de lieu &middot; Plaisir 5 &middot; DELF A1.2 prim</p>
+
+    <div class="regles">
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#e8f1fa" stroke="#2f6fb2" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-family="system-ui" font-size="34" font-weight="800" fill="#2f6fb2">12</text></svg></div>
+        <p>15 questions, 4 étapes<span>Sur, sous, dans, entre, devant, derrière&hellip; les 12 prépositions de la leçon.</span></p>
+      </div>
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="24" width="68" height="52" rx="10" fill="#fdf3d9" stroke="#f2b23e" stroke-width="5"/><circle cx="50" cy="50" r="13" fill="#e2554f"/><path d="M50 34v-8M50 66v8" stroke="#f2b23e" stroke-width="5" stroke-linecap="round"/></svg></div>
+        <p>Regarde l'image, puis choisis ou écris<span>Parfois tu cliques sur le bon mot, parfois tu l'écris au clavier.</span></p>
+      </div>
+      <div class="regle">
+        <div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40h40a16 16 0 0 1 0 32H30" stroke="#3f9b6a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 58 20 70l14 6" stroke="#3f9b6a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Chaque réponse est expliquée<span>Tu vois la bonne réponse, le sens en arabe et la règle.</span></p>
+      </div>
+    </div>
+
+    <button class="bouton" id="btn-jouer">Commencer</button>
+    <button class="bouton discret" id="btn-mots">Voir les 12 mots (&#1575;&#1604;&#1605;&#1593;&#1575;&#1606;&#1610;)</button>
+    <div class="son-ligne">
+      <button class="son-btn" id="btn-son" aria-pressed="false">Son : non</button>
+    </div>
+    <p class="signature">Mohamed Arafa &middot; Professeur de français</p>
+  </section>
+
+  <!-- ============ LEXIQUE ============ -->
+  <section id="ecran-mots" class="ecran" aria-labelledby="titre-mots">
+    <div class="entete-ecran">
+      <h2 id="titre-mots">Les 12 prépositions</h2>
+      <button class="bouton discret petit" id="btn-retour-mots">Retour</button>
+    </div>
+    <div class="lexique" id="lexique"></div>
+    <p class="signature">Mohamed Arafa &middot; Professeur de français</p>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="ecran-jeu" class="ecran" aria-live="polite">
+    <header class="hud">
+      <div class="jauge"><span class="lab">Points</span><span class="val" id="hud-score">0</span></div>
+      <div class="jauge"><span class="lab">Question</span><span class="val" id="hud-num">1/15</span></div>
+      <button class="son-btn" id="btn-mots-jeu">Les 12 mots</button>
+    </header>
+    <div class="prog"><i id="prog-bar"></i></div>
+    <div id="zone-question"></div>
+  </section>
+
+  <!-- ============ FIN ============ -->
+  <section id="ecran-fin" class="ecran fin"></section>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   Où est la balle ? - les prépositions de lieu, A1.2 primaire
+   Fichier unique, sans réseau, sans dépendance externe.
+   ============================================================ */
+
+/* ---------- DESSINS ---------- */
+var SOL = '<line x1="6" y1="132" x2="194" y2="132" stroke="#d8cbb0" stroke-width="3" stroke-linecap="round"/>';
+var TABLE = SOL +
+  '<rect x="52" y="78" width="96" height="12" rx="4" fill="#e6c893" stroke="#c9a86a" stroke-width="3"/>' +
+  '<rect x="62" y="90" width="10" height="42" rx="3" fill="#d9b67c" stroke="#c9a86a" stroke-width="2.5"/>' +
+  '<rect x="128" y="90" width="10" height="42" rx="3" fill="#d9b67c" stroke="#c9a86a" stroke-width="2.5"/>';
+function balle(x, y, r) {
+  r = r || 13;
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#e2554f"/>' +
+         '<circle cx="' + (x - r * 0.36) + '" cy="' + (y - r * 0.36) + '" r="' + (r * 0.3) + '" fill="#fff" opacity=".55"/>';
+}
+function chat(x, y, s) {
+  s = s || 1;
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<path d="M20 16q14 4 10 16" stroke="#e08f3a" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="0" cy="16" rx="21" ry="13" fill="#f0a04b"/>' +
+    '<path d="M-11 -8 -13 -20 -4 -13z" fill="#f7b96a" stroke="#e08f3a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M11 -8 13 -20 4 -13z" fill="#f7b96a" stroke="#e08f3a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="0" cy="-3" r="15" fill="#f7b96a"/>' +
+    '<circle cx="-5.5" cy="-5" r="2" fill="#3b3222"/><circle cx="5.5" cy="-5" r="2" fill="#3b3222"/>' +
+    '<path d="M-4 2q4 4 8 0" stroke="#3b3222" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-15 0h-9M-15 5h-9M15 0h9M15 5h9" stroke="#d99a5e" stroke-width="1.3" stroke-linecap="round"/>' +
+    '</g>';
+}
+var CHAISE_G = '<g fill="#e6c893" stroke="#c9a86a" stroke-width="2.5">' +
+  '<rect x="16" y="60" width="12" height="54" rx="4"/><rect x="16" y="102" width="46" height="10" rx="3"/>' +
+  '<rect x="18" y="112" width="9" height="20" rx="2"/><rect x="52" y="112" width="9" height="20" rx="2"/></g>';
+var CHAISE_D = '<g fill="#e6c893" stroke="#c9a86a" stroke-width="2.5">' +
+  '<rect x="172" y="60" width="12" height="54" rx="4"/><rect x="138" y="102" width="46" height="10" rx="3"/>' +
+  '<rect x="139" y="112" width="9" height="20" rx="2"/><rect x="173" y="112" width="9" height="20" rx="2"/></g>';
+var BOITE = '<rect x="58" y="82" width="84" height="50" rx="6" fill="#e6c893" stroke="#c9a86a" stroke-width="3"/>' +
+  '<ellipse cx="100" cy="86" rx="38" ry="9" fill="#c9a86a"/>';
+var BOITE_AVANT = '<path d="M58 100h84v26a6 6 0 0 1-6 6H64a6 6 0 0 1-6-6z" fill="#e6c893" stroke="#c9a86a" stroke-width="3"/>' +
+  '<path d="M66 108h68" stroke="#c9a86a" stroke-width="2.5" stroke-linecap="round"/>';
+
+var ART = {
+  sur:      TABLE + balle(100, 63),
+  sous:     TABLE + balle(95, 116),
+  dans:     BOITE + balle(100, 97) + BOITE_AVANT,
+  entre:    CHAISE_G + CHAISE_D + SOL + balle(100, 116),
+  devant:   TABLE + chat(100, 100, 1.15),
+  derriere: chat(100, 80) + TABLE,
+  droite:   TABLE + balle(168, 116),
+  gauche:   TABLE + balle(32, 116),
+  pres:     TABLE + balle(141, 116),
+  loin:     TABLE + balle(186, 121, 7),
+  cote:     TABLE + balle(150, 112),
+  face:     TABLE + chat(172, 106, 0.9) + '<path d="M158 96h-18" stroke="#c9a86a" stroke-width="3" stroke-linecap="round"/><path d="M140 96l7-5v10z" fill="#c9a86a"/>'
+};
+function scene(cle, cls) {
+  return '<svg viewBox="0 0 200 150" role="img" class="' + (cls || '') + '" aria-hidden="true">' + (ART[cle] || '') + '</svg>';
+}
+
+/* ---------- LES 12 MOTS ---------- */
+var MOTS = [
+  { fr: 'sur',        ar: 'على',                          art: 'sur' },
+  { fr: 'sous',       ar: 'تحت',                          art: 'sous' },
+  { fr: 'devant',     ar: 'أمام',                          art: 'devant' },
+  { fr: 'derrière',   ar: 'خلف / وراء',                    art: 'derriere' },
+  { fr: 'entre',      ar: 'بين',                           art: 'entre' },
+  { fr: 'dans',       ar: 'في / داخل',                     art: 'dans' },
+  { fr: 'près de',    ar: 'قريب من',                       art: 'pres' },
+  { fr: 'loin de',    ar: 'بعيد عن',                       art: 'loin' },
+  { fr: 'à côté de',  ar: 'بجانب',                         art: 'cote' },
+  { fr: 'en face de', ar: 'مقابل / في الجهة المقابلة',      art: 'face' },
+  { fr: 'à droite',   ar: 'على اليمين',                    art: 'droite' },
+  { fr: 'à gauche',   ar: 'على اليسار',                    art: 'gauche' }
+];
+function gloss(fr) {
+  var m = null;
+  MOTS.forEach(function (x) { if (x.fr === fr) m = x; });
+  return m ? m.ar : '';
+}
+
+/* ---------- LES 15 QUESTIONS ---------- */
+var QUESTIONS = [
+  { etape: 1, type: 'choix', art: 'sur', phrase: 'La balle est ___ la table.',
+    opts: ['sur', 'sous', 'dans'], rep: 'sur',
+    expl: 'La balle est posée sur le dessus de la table.' },
+  { etape: 1, type: 'choix', art: 'sous', phrase: 'La balle est ___ la table.',
+    opts: ['sous', 'sur', 'devant'], rep: 'sous',
+    expl: 'La balle est en dessous : elle est sous la table.' },
+  { etape: 1, type: 'choix', art: 'dans', phrase: 'La balle est ___ la boîte.',
+    opts: ['dans', 'sur', 'derrière'], rep: 'dans',
+    expl: 'La balle est à l\'intérieur de la boîte.' },
+  { etape: 1, type: 'choix', art: 'entre', phrase: 'La balle est ___ les deux chaises.',
+    opts: ['entre', 'sur', 'sous'], rep: 'entre',
+    expl: 'Elle est au milieu : entre la chaise de gauche et la chaise de droite.' },
+  { etape: 2, type: 'choix', art: 'devant', phrase: 'Le chat est ___ la table.',
+    opts: ['devant', 'derrière', 'sous', 'entre'], rep: 'devant',
+    expl: 'On voit le chat en premier : il est devant la table.' },
+  { etape: 2, type: 'choix', art: 'derriere', phrase: 'Le chat est ___ la table.',
+    opts: ['derrière', 'devant', 'dans', 'sur'], rep: 'derrière',
+    expl: 'La table cache une partie du chat : il est derrière la table.' },
+  { etape: 2, type: 'choix', art: 'droite', phrase: 'La balle est ___ de la table.',
+    opts: ['à droite', 'à gauche', 'en face de'], rep: 'à droite',
+    expl: 'Quand tu regardes l\'image, la balle est du côté droit.' },
+  { etape: 2, type: 'choix', art: 'gauche', phrase: 'La balle est ___ de la table.',
+    opts: ['à gauche', 'à droite', 'sous'], rep: 'à gauche',
+    expl: 'Quand tu regardes l\'image, la balle est du côté gauche.' },
+  { etape: 3, type: 'saisie', art: 'dans', phrase: 'La balle est ___ la boîte.',
+    rep: ['dans'], expl: 'On écrit : dans. La balle est dans la boîte.' },
+  { etape: 3, type: 'saisie', art: 'devant', phrase: 'Le chat est ___ la table.',
+    rep: ['devant'], expl: 'On écrit : devant. Le chat est devant la table.' },
+  { etape: 3, type: 'saisie', art: 'entre', phrase: 'La balle est ___ les deux chaises.',
+    rep: ['entre'], expl: 'On écrit : entre. La balle est entre les deux chaises.' },
+  { etape: 4, type: 'choix', texte: 'La balle touche presque la table. Elle est tout près.',
+    phrase: 'La balle est ___ la table.', opts: ['près de', 'loin de', 'sur'], rep: 'près de',
+    expl: '« Près de » veut dire : pas loin, tout à côté.' },
+  { etape: 4, type: 'choix', texte: 'La balle est de l\'autre côté du jardin. On la voit très petite.',
+    phrase: 'La balle est ___ la table.', opts: ['loin de', 'près de', 'dans'], rep: 'loin de',
+    expl: '« Loin de » veut dire : très éloigné, à une grande distance.' },
+  { etape: 4, type: 'choix', texte: 'La balle est à droite de la table, tout contre elle.',
+    phrase: 'La balle est ___ la table.', opts: ['à côté de', 'sur', 'sous'], rep: 'à côté de',
+    expl: '« À côté de » veut dire : juste à côté, sur le côté.' },
+  { etape: 4, type: 'choix', texte: 'La table est là. Le chat est de l\'autre côté et il regarde la table.',
+    phrase: 'Le chat est ___ la table.', opts: ['en face de', 'derrière', 'dans'], rep: 'en face de',
+    expl: '« En face de » veut dire : de l\'autre côté, devant et tourné vers.' }
+];
+
+/* ---------- ÉTAT ---------- */
+var G = { i: 0, score: 0, reponses: [], son: false };
+
+function el(id) { return document.getElementById(id); }
+function norm(s) {
+  return (s || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2019']/g, "'")
+    .replace(/[.,!?;:\u00ab\u00bb"]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function repTexte(q) { return Object.prototype.toString.call(q.rep) === '[object Array]' ? q.rep[0] : q.rep; }
+function montrer(id) {
+  ['ecran-accueil', 'ecran-mots', 'ecran-jeu', 'ecran-fin'].forEach(function (x) {
+    el(x).classList.toggle('actif', x === id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- SON ---------- */
+var VOIX = null;
+function choisirVoix() {
+  if (!('speechSynthesis' in window)) return null;
+  var vs = window.speechSynthesis.getVoices() || [];
+  for (var i = 0; i < vs.length; i++) {
+    if (/^fr([-_]|$)/i.test(vs[i].lang)) { VOIX = vs[i]; return VOIX; }
+  }
+  return null;
+}
+function dire(txt, force) {
+  if (!force && !G.son) return;
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'fr-FR';
+    u.rate = 0.85;
+    if (VOIX) u.voice = VOIX;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function basculerSon(btn) {
+  G.son = !G.son;
+  btn.setAttribute('aria-pressed', G.son ? 'true' : 'false');
+  btn.textContent = G.son ? 'Son : oui' : 'Son : non';
+  if (G.son) { choisirVoix(); dire('Bonjour !', true); }
+}
+
+/* ---------- LEXIQUE ---------- */
+function dessineLexique() {
+  el('lexique').innerHTML = MOTS.map(function (m) {
+    return '<div class="mot">' + scene(m.art) +
+      '<div class="fr">' + m.fr + '</div>' +
+      '<div class="ar">' + m.ar + '</div>' +
+      '<button class="ecoute" data-mot="' + m.fr + '">&#128264; Écouter</button></div>';
+  }).join('');
+  Array.prototype.forEach.call(el('lexique').querySelectorAll('.ecoute'), function (b) {
+    b.addEventListener('click', function () {
+      choisirVoix();
+      dire(b.getAttribute('data-mot'), true);
+    });
+  });
+}
+
+/* ---------- JEU ---------- */
+function nouvellePartie() {
+  G.i = 0; G.score = 0; G.reponses = [];
+  dessineLexique();
+  montrer('ecran-jeu');
+  afficheQuestion();
+}
+
+function afficheQuestion() {
+  var q = QUESTIONS[G.i];
+  el('hud-score').textContent = G.score;
+  el('hud-num').textContent = (G.i + 1) + '/' + QUESTIONS.length;
+  el('prog-bar').style.width = (G.i / QUESTIONS.length * 100) + '%';
+
+  var h = '<div class="carte">';
+  h += '<div class="entete-q"><span class="etape-tag">Étape <b>' + q.etape + '</b></span>' +
+       '<span class="etape-tag">Question ' + (G.i + 1) + ' / ' + QUESTIONS.length + '</span></div>';
+  h += '<p class="consigne">' + (q.type === 'saisie' ? 'Écris la bonne préposition.' : 'Choisis la bonne préposition.') + '</p>';
+  if (q.texte) h += '<div class="texte-lecture">' + q.texte + '</div>';
+  if (q.art) h += '<div class="zone-image">' + scene(q.art) + '</div>';
+  h += '<p class="phrase">' + q.phrase.replace('___', '<span class="trou">?</span>') + '</p>';
+  if (q.type === 'choix') {
+    h += '<div class="options">' + q.opts.map(function (o, k) {
+      return '<button class="opt" data-opt="' + o + '"><span class="num">' + (k + 1) + '</span>' +
+             '<span class="txt">' + o + '</span></button>';
+    }).join('') + '</div>';
+  } else {
+    h += '<div class="saisie"><input id="rep-saisie" type="text" autocomplete="off" autocapitalize="off" ' +
+         'autocorrect="off" spellcheck="false" placeholder="ta réponse…" aria-label="Ta réponse">' +
+         '<button class="bouton petit" id="btn-verif">Vérifier</button></div>';
+    h += '<p class="aide-saisie">Tu peux écrire sans les accents.</p>';
+  }
+  h += '<div class="retour" id="retour"></div><div class="pied-q" id="pied"></div></div>';
+  el('zone-question').innerHTML = h;
+
+  if (q.type === 'choix') {
+    Array.prototype.forEach.call(el('zone-question').querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () { validerChoix(b.getAttribute('data-opt')); });
+    });
+  } else {
+    var inp = el('rep-saisie');
+    el('btn-verif').addEventListener('click', validerSaisie);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') validerSaisie(); });
+    inp.focus();
+  }
+}
+
+function icone(ok) {
+  return ok
+    ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#3f9b6a"/><path d="M30 52l14 14 26-30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#cf4f4a"/><path d="M35 35l30 30M65 35 35 65" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>';
+}
+
+function montrerRetour(ok, q) {
+  var bon = repTexte(q);
+  var r = el('retour');
+  r.className = 'retour voir ' + (ok ? 'ok' : 'ko');
+  var h = '<div class="titre-r">' + icone(ok) + '<span>' + (ok ? 'Bravo !' : 'Presque…') + '</span></div>';
+  h += '<p>' + (ok ? 'Réponse : ' : 'La bonne réponse : ') +
+       '<span class="reponse">' + bon + '</span> &middot; <span class="ar">' + gloss(bon) + '</span></p>';
+  h += '<p>' + q.expl + '</p>';
+  r.innerHTML = h;
+  dire(bon, ok);
+
+  var pied = el('pied');
+  var dernier = G.i === QUESTIONS.length - 1;
+  pied.innerHTML = '<button class="bouton" id="btn-suivant">' + (dernier ? 'Voir mon résultat' : 'Suivant') + '</button>';
+  el('btn-suivant').addEventListener('click', function () {
+    if (dernier) { fin(); } else { G.i++; afficheQuestion(); }
+  });
+  el('prog-bar').style.width = ((G.i + 1) / QUESTIONS.length * 100) + '%';
+  el('hud-score').textContent = G.score;
+  var suivant = el('btn-suivant');
+  if (suivant && window.innerWidth < 600) { /* rien : on laisse l'élève lire */ }
+}
+
+function validerChoix(choix) {
+  var q = QUESTIONS[G.i];
+  if (q._fait) return;
+  q._fait = true;
+  var ok = norm(choix) === norm(repTexte(q));
+  Array.prototype.forEach.call(el('zone-question').querySelectorAll('.opt'), function (b) {
+    b.disabled = true;
+    var v = b.getAttribute('data-opt');
+    if (norm(v) === norm(repTexte(q))) b.classList.add('juste');
+    else if (v === choix) b.classList.add('faux');
+    else b.classList.add('estompe');
+  });
+  if (ok) G.score++;
+  G.reponses.push({ q: q, ok: ok, donne: choix });
+  montrerRetour(ok, q);
+}
+
+function validerSaisie() {
+  var q = QUESTIONS[G.i];
+  if (q._fait) return;
+  var inp = el('rep-saisie');
+  var v = inp.value;
+  if (!v.trim()) { inp.focus(); return; }
+  q._fait = true;
+  var ok = q.rep.some(function (x) { return norm(x) === norm(v); });
+  inp.classList.add(ok ? 'juste' : 'faux');
+  inp.disabled = true;
+  el('btn-verif').disabled = true;
+  el('btn-verif').style.opacity = '.5';
+  if (ok) G.score++;
+  G.reponses.push({ q: q, ok: ok, donne: v });
+  montrerRetour(ok, q);
+}
+
+/* ---------- FIN ---------- */
+function etoileSVG(pleine) {
+  return '<svg viewBox="0 0 100 100" class="' + (pleine ? '' : 'vide') + '" aria-hidden="true">' +
+    '<path d="M50 10l12 26 28 3-21 19 6 28-25-14-25 14 6-28L10 39l28-3z" fill="#f2b23e" stroke="#c68a1c" stroke-width="4" stroke-linejoin="round"/></svg>';
+}
+function fin() {
+  var n = QUESTIONS.length, sc = G.score, p = sc / n;
+  var nb = p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.5 ? 1 : 0;
+  var titre = p >= 0.9 ? 'Champion des prépositions !' : p >= 0.7 ? 'Très bien !' : p >= 0.5 ? 'Bien joué !' : 'Continue, tu y es presque !';
+  var h = '<svg class="medaille" viewBox="0 0 200 200" aria-hidden="true">' +
+    '<circle cx="100" cy="86" r="62" fill="#f2b23e" stroke="#c68a1c" stroke-width="8"/>' +
+    '<circle cx="100" cy="86" r="46" fill="#fdf3d9"/>' +
+    '<path d="M100 54l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z" fill="#f2b23e" stroke="#c68a1c" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M62 138l-14 52 26-12 14 14 10-46z" fill="#cf4f4a"/><path d="M138 138l14 52-26-12-14 14-10-46z" fill="#2f6fb2"/></svg>';
+  h += '<p class="badge-nom">' + titre + '</p>';
+  h += '<p class="badge-sub">Où est la balle ? &middot; Les prépositions de lieu</p>';
+  h += '<div class="etoiles">' + etoileSVG(nb > 0) + etoileSVG(nb > 1) + etoileSVG(nb > 2) + '</div>';
+  h += '<div class="grille-stats">' +
+    '<div class="stat"><span class="lab">Points</span><span class="val">' + sc + ' / ' + n + '</span></div>' +
+    '<div class="stat"><span class="lab">Note</span><span class="val">' + (Math.round(sc * 200 / n) / 10) + ' / 20</span></div></div>';
+  var errs = G.reponses.filter(function (r) { return !r.ok; });
+  if (errs.length) {
+    h += '<details class="revoir" open><summary>Les mots à revoir (' + errs.length + ')</summary><ul>' +
+      errs.map(function (r) {
+        return '<li><b>' + repTexte(r.q) + '</b> &middot; <span class="ar">' + gloss(repTexte(r.q)) + '</span><br>' +
+               '<span class="q-err">' + r.q.phrase.replace('___', repTexte(r.q)) + '</span></li>';
+      }).join('') + '</ul></details>';
+  } else {
+    h += '<p class="badge-sub">Sans faute ! Les 12 prépositions sont sues.</p>';
+  }
+  h += '<button class="bouton" id="btn-rejouer">Recommencer</button>';
+  h += '<button class="bouton discret" id="btn-fin-mots">Revoir les 12 mots</button>';
+  h += '<p class="signature">Mohamed Arafa &middot; Professeur de français</p>';
+  el('ecran-fin').innerHTML = h;
+  el('btn-rejouer').addEventListener('click', function () {
+    QUESTIONS.forEach(function (q) { delete q._fait; });
+    nouvellePartie();
+  });
+  el('btn-fin-mots').addEventListener('click', function () { montrer('ecran-mots'); });
+  montrer('ecran-fin');
+}
+
+/* ---------- DÉMARRAGE ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  dessineLexique();
+  el('btn-jouer').addEventListener('click', nouvellePartie);
+  el('btn-mots').addEventListener('click', function () { montrer('ecran-mots'); });
+  el('btn-mots-jeu').addEventListener('click', function () { montrer('ecran-mots'); });
+  el('btn-retour-mots').addEventListener('click', function () {
+    montrer(el('ecran-jeu').classList.contains('actif') || G.reponses.length ? 'ecran-jeu' : 'ecran-accueil');
+  });
+  el('btn-son').addEventListener('click', function () { basculerSon(el('btn-son')); });
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = choisirVoix;
+    choisirVoix();
+  } else {
+    el('btn-son').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
