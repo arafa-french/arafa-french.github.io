@@ -1,0 +1,16 @@
+{
+  "name": "Jeu de français — La conjugaison",
+  "short_name": "Jeu de français",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b2a6b",
+  "icons": [
+    {
+      "src": "../icon-arafa.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
