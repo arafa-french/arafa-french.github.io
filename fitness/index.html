@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Food &amp; Workout Tracker — Monsieur Mohamed</title>
+<style>
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --surface2:#e6ede6; --ink:#16211a; --muted:#5b6b60;
+  --line:#d5ded4; --brand:#177245; --brand-ink:#ffffff; --accent:#e08a00; --danger:#c0392b;
+  --protein:#177245; --carbs:#e08a00; --fat:#7c5cbf; --cal:#0e7c86;
+  --shadow:0 2px 10px rgba(20,40,25,.08); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0f1511; --surface:#1a221c; --surface2:#232e26; --ink:#e8f0e9; --muted:#9db3a4;
+    --line:#2e3d32; --brand:#2ea36a; --accent:#f0a832; --danger:#e0655a;
+    --protein:#2ea36a; --carbs:#f0a832; --fat:#a98fe0; --cal:#35b6c2;
+    --shadow:0 2px 10px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;
+  font-size:16px;line-height:1.55;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+main{max-width:880px;margin:0 auto;padding:14px 14px 8px}
+h1{font-size:1.45rem;margin:.2em 0 .1em}
+h2{font-size:1.15rem;margin:.2em 0 .6em}
+h3{font-size:1rem;margin:.8em 0 .4em}
+p{margin:.4em 0}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface2);cursor:pointer;font-weight:600}
+button:active{transform:scale(.98)}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+button.ghost{background:transparent}
+button.small-btn{min-height:40px;padding:6px 12px;font-size:.9rem}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:10px;min-height:44px;width:100%}
+input[type=file]{padding:8px}
+label{display:block;font-size:.9rem;color:var(--muted);margin:0 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.row .fixed{flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface2);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.25rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:4px 0 2px}
+.bar>i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.macro-line{margin:10px 0}
+.macro-line .head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.big-remaining{text-align:center;padding:6px 0 2px}
+.big-remaining b{font-size:2.6rem;line-height:1.1;color:var(--brand)}
+.coach{border:2px solid var(--brand)}
+.coach .who{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.coach .avatar{width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex:0 0 auto}
+.suggest{display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background:var(--surface2);border-radius:12px;padding:10px 12px;margin:8px 0}
+.meal,.entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--surface)}
+.meal img{max-width:100%;border-radius:10px;margin-top:8px}
+.chip{display:inline-block;background:var(--surface2);border-radius:99px;padding:3px 10px;
+  font-size:.84rem;margin:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+td input{padding:7px;min-height:40px}
+.table-wrap{overflow-x:auto}
+nav.tabs{position:fixed;bottom:0;right:0;left:0;z-index:50;background:var(--surface);
+  border-top:1px solid var(--line);display:flex;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.tabs button{flex:1;background:none;border:none;border-radius:0;min-height:62px;
+  font-size:.86rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+nav.tabs button .ic{font-size:1.35rem;line-height:1}
+nav.tabs button.active{color:var(--brand);font-weight:800}
+section.tab{display:none}
+section.tab.active{display:block}
+.date-nav{display:flex;align-items:center;gap:8px;margin:10px 0}
+.date-nav .d{flex:1;text-align:center;font-weight:700}
+.toast{position:fixed;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  right:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);
+  padding:11px 20px;border-radius:99px;z-index:99;font-weight:700;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.warn{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid var(--accent);
+  border-radius:12px;padding:10px 12px;margin:8px 0}
+.good{background:color-mix(in srgb,var(--brand) 14%,var(--surface));border:1px solid var(--brand);
+  border-radius:12px;padding:10px 12px;margin:8px 0}
+svg.chart{width:100%;height:auto;display:block}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.ex-row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.ex-row .grow{flex:1;min-width:130px}
+.ex-row input[type=number]{width:74px;flex:0 0 auto}
+.set-grid{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:none}
+.send-panel{border:2px solid var(--accent)}
+.send-panel textarea{min-height:280px;line-height:1.7;resize:vertical}
+.send-photo-preview{width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin-top:8px;background:var(--surface2)}
+.send-steps{margin:10px 0;padding-inline-start:22px}
+.send-steps li{margin:4px 0}
+button.big-copy{width:100%;min-height:56px;font-size:1.1rem;margin-top:10px}
+@media print{nav.tabs,.no-print{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hello, Monsieur Mohamed 💪</h1>
+  <p class="muted small">Your standalone app: food + training + weight &amp; waist + your personal coach. Your data is stored on this device only.</p>
+
+  <!-- ===== Today ===== -->
+  <section class="tab active" id="tab-home">
+    <div class="date-nav">
+      <button class="fixed" id="dayPrev" aria-label="Previous day">‹</button>
+      <div class="d" id="dayLabel"></div>
+      <button class="fixed" id="dayNext" aria-label="Next day">›</button>
+      <button class="fixed small-btn" id="dayToday">Today</button>
+    </div>
+
+    <div class="card">
+      <div class="big-remaining"><span class="muted">Left for today</span><br>
+        <b id="remKcal">—</b> <span>kcal</span></div>
+      <div id="macroBars"></div>
+      <p class="small muted" id="dayTotals"></p>
+    </div>
+
+    <div class="card coach" id="coachCard"></div>
+
+    <div class="card send-panel">
+      <h2>Send to Idris 📩</h2>
+      <p class="small muted">Take a photo of your body and the app prepares your latest details as ready-to-copy text. Paste it with the photo in your chat with Idris and he will analyse it and adjust your food and training.</p>
+      <button class="accent" style="width:100%" onclick="goSendIdris()">📸 Prepare photo &amp; details</button>
+    </div>
+
+    <div class="card">
+      <h2>Water &amp; sleep 💧😴</h2>
+      <div class="grid2">
+        <div class="stat"><b id="waterNow">0</b><span>ml of water (goal 3000)</span></div>
+        <div class="stat"><b id="sleepNow">—</b><span>hours of sleep (goal 7–9)</span></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="water250">+ Glass 250 ml</button>
+        <button id="water500">+ Bottle 500 ml</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="sleepInput">How many hours did you sleep?</label>
+          <input id="sleepInput" type="number" step="0.5" min="0" max="16" inputmode="decimal" placeholder="7.5"></div>
+        <button class="fixed primary" id="sleepSave">Save sleep</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Today's meals</h2>
+      <div id="todayMeals"></div>
+      <button class="primary" style="width:100%" onclick="goTab('food')">+ Log a meal</button>
+    </div>
+
+    <div class="card" id="weeklyCard"></div>
+  </section>
+
+  <!-- ===== Food ===== -->
+  <section class="tab" id="tab-food">
+    <div class="card">
+      <h2>Log a meal by typing ✍️</h2>
+      <p class="small muted">Type it like you speak, e.g. "chicken breast 200g and rice 150g and salad" or "2 eggs and cottage cheese 200g". You can review and edit the numbers before saving.</p>
+      <textarea id="mealText" rows="2" placeholder="Type your meal here..."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="parseBtn">Analyse meal</button>
+      </div>
+      <div id="parseResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>Meal photo 📷</h2>
+      <p class="small muted">Photograph your meal and upload it here so it is saved with the meal, and type its ingredients above or below to confirm the numbers. Automatic photo analysis needs the server-connected Muse version — this standalone version does not analyse photos.</p>
+      <input type="file" id="photoInput" accept="image/*">
+      <div id="photoPreview"></div>
+    </div>
+
+    <div class="card">
+      <h2>Manual entry</h2>
+      <div class="grid2">
+        <div><label>Meal name</label><input id="manName" placeholder="e.g. Tuna sandwich"></div>
+        <div><label>Calories (kcal)</label><input id="manKcal" type="number" inputmode="decimal"></div>
+        <div><label>Protein (g)</label><input id="manP" type="number" inputmode="decimal"></div>
+        <div><label>Carbs (g)</label><input id="manC" type="number" inputmode="decimal"></div>
+        <div><label>Fat (g)</label><input id="manF" type="number" inputmode="decimal"></div>
+      </div>
+      <button class="primary" id="manSave" style="width:100%;margin-top:10px">Save meal</button>
+    </div>
+
+    <div class="card">
+      <h2>Favourites &amp; recent ⭐</h2>
+      <div id="favMeals"></div>
+    </div>
+
+    <div class="card">
+      <h2>Meal history</h2>
+      <div id="mealHistory"></div>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <section class="tab" id="tab-body">
+    <div class="card">
+      <h2>Log your weight &amp; waist ⚖️</h2>
+      <div class="grid2">
+        <div><label>Date</label><input type="date" id="bodyDate"></div>
+        <div><label>Weight (kg)</label><input type="number" step="0.1" id="bodyWeight" inputmode="decimal" placeholder="85" aria-label="Weight in kilograms"></div>
+        <div><label>Waist circumference (cm)</label><input type="number" step="0.5" id="bodyWaist" inputmode="decimal" placeholder="97" aria-label="Waist circumference in centimetres"></div>
+      </div>
+      <button class="primary" id="bodySave" style="width:100%;margin-top:10px">Save measurement</button>
+    </div>
+    <div class="card">
+      <h2>Progress photos 📸</h2>
+      <p class="small muted">Photograph yourself every two weeks: same lighting, same pose and distance, in the morning on an empty stomach, relaxed without sucking in your stomach. Photos are compressed and stored on this device only — they are never uploaded to GitHub or any server. The app does not analyse body-fat percentage from a photo; coach adjustments come from your weight, waist and strength trends. If you want Idris to look at a photo and comment on it, use the "Send to Idris" box below the photos: it prepares the photo with your latest details as ready-to-copy text to send in your Muse chat.</p>
+      <div id="photoReminder"></div>
+      <div class="grid2">
+        <div><label>Photo date</label><input type="date" id="progDate"></div>
+        <div><label>Angle</label>
+          <select id="progView"><option value="front">Front</option>
+          <option value="side">Side</option><option value="back">Back</option></select></div>
+      </div>
+      <label style="margin-top:8px">Photo (camera or gallery)</label>
+      <input type="file" id="progInput" accept="image/*">
+      <div id="progPreview"></div>
+      <h3>Compare two dates</h3>
+      <div class="grid2">
+        <div><label>Before</label><select id="cmpA"></select></div>
+        <div><label>After</label><select id="cmpB"></select></div>
+      </div>
+      <div id="cmpArea" style="margin-top:10px"></div>
+      <h3>All photos</h3>
+      <div id="progGallery"></div>
+    </div>
+
+    <div class="card send-panel" id="sendIdrisCard">
+      <h2>Send to Idris 📩</h2>
+      <p class="small muted">Choose a body photo (a new one or from your saved progress photos) and the app automatically puts your latest details into the text below. Copy the text and paste it with the photo in your chat with Idris, and he will analyse the photo and adjust your food and training. The photo never leaves your device unless you share or send it yourself.</p>
+      <div class="grid2">
+        <div><label>New photo (camera or gallery)</label>
+          <input type="file" id="sendPhotoInput" accept="image/*" onchange="onSendPhotoFile(this)"></div>
+        <div><label>Or choose from saved progress photos</label>
+          <select id="sendSavedPhoto" onchange="onSendSavedPhoto(this.value)"></select></div>
+      </div>
+      <div id="sendPhotoPreview"></div>
+      <label style="margin-top:12px">Your latest details — ready to send (you can edit them before copying)</label>
+      <textarea id="idrisSummary" rows="14" oninput="idrisDirty=true" aria-label="Details text ready to send to Idris"></textarea>
+      <button class="primary big-copy" id="copyIdrisBtn" onclick="copyIdrisSummary()">📋 Copy details</button>
+      <div class="row" style="margin-top:10px">
+        <button class="accent" id="shareIdrisBtn" onclick="shareToIdris()">📤 Share photo + details</button>
+        <button onclick="downloadSendPhoto()">⬇️ Download photo</button>
+        <button class="ghost" onclick="refreshIdrisSummary()">🔄 Refresh details</button>
+      </div>
+      <p class="small muted" id="shareHint"></p>
+      <h3>How to send it</h3>
+      <ol class="send-steps">
+        <li>Tap "Copy details".</li>
+        <li>Open your chat with Idris in Muse.</li>
+        <li>Paste the text and attach the photo in the same message, then send.</li>
+      </ol>
+      <p class="small muted">If the share button works on your device, it sends the photo and text together in one go and you choose which app to send from.</p>
+    </div>
+
+    <div class="card" id="bodyStats"></div>
+    <div class="card"><h2>Weight progress</h2><div id="weightChart"></div></div>
+    <div class="card"><h2>Waist progress (goal ~88 cm)</h2><div id="waistChart"></div></div>
+    <div class="card"><h2>All measurements</h2><div id="bodyList"></div></div>
+  </section>
+
+  <!-- ===== Training ===== -->
+  <section class="tab" id="tab-gym">
+    <div class="card coach" id="gymCoach"></div>
+
+    <div class="card" id="sessionCard">
+      <h2>Start a workout 🏋️</h2>
+      <div id="sessionArea"></div>
+    </div>
+
+    <div class="card">
+      <h2>Cardio / steps / rest</h2>
+      <div class="grid2">
+        <div><label>Type</label>
+          <select id="cardioType"><option value="cardio">Cardio</option>
+          <option value="steps">Steps</option><option value="rest">Rest day</option></select></div>
+        <div><label>Date</label><input type="date" id="cardioDate"></div>
+        <div><label>Cardio minutes</label><input type="number" id="cardioMin" inputmode="numeric"></div>
+        <div><label>Step count</label><input type="number" id="cardioSteps" inputmode="numeric"></div>
+      </div>
+      <button class="primary" id="cardioSave" style="width:100%;margin-top:10px">Save</button>
+    </div>
+
+    <div class="card">
+      <h2>Progress on a specific exercise 📈</h2>
+      <select id="exProgressSel"></select>
+      <div id="exProgress"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your programme (Push / Pull / Legs) — edit it freely</h2>
+      <div id="programArea"></div>
+      <button id="addDay" style="width:100%">+ Add a training day</button>
+    </div>
+
+    <div class="card"><h2>Workout history</h2><div id="sessionHistory"></div></div>
+  </section>
+
+  <!-- ===== Settings ===== -->
+  <section class="tab" id="tab-settings">
+    <div class="card">
+      <h2>Your details &amp; goals 🎯</h2>
+      <div class="grid2">
+        <div><label>Age</label><input type="number" id="setAge"></div>
+        <div><label>Height (cm)</label><input type="number" id="setHeight"></div>
+        <div><label>Calorie goal (kcal)</label><input type="number" id="setKcal"></div>
+        <div><label>Protein goal (g)</label><input type="number" id="setP"></div>
+        <div><label>Carbs goal (g)</label><input type="number" id="setC"></div>
+        <div><label>Fat goal (g)</label><input type="number" id="setF"></div>
+        <div><label>Waist goal (cm)</label><input type="number" id="setWaistGoal"></div>
+        <div><label>Water goal (ml)</label><input type="number" id="setWater"></div>
+      </div>
+      <button class="primary" id="settingsSave" style="width:100%;margin-top:10px">Save goals</button>
+    </div>
+
+    <div class="card">
+      <h2>Backup &amp; moving your data 💾</h2>
+      <p class="small muted">Your data is stored in this device's browser only (localStorage) and is never sent to any server. To move it from phone to laptop or back: export a JSON backup here and import it on the other device. Make a backup every so often, because clearing browser data erases your history.</p>
+      <div class="row">
+        <button class="primary" id="exportBtn">⬇️ Export backup</button>
+      </div>
+      <label style="margin-top:12px">Import a backup (this replaces your current data)</label>
+      <input type="file" id="importInput" accept="application/json,.json">
+      <div id="importArea"></div>
+    </div>
+
+    <div class="card">
+      <h2>How to put this app on GitHub</h2>
+      <ol class="small">
+        <li>This app is a single standalone HTML file, with no external files.</li>
+        <li>Save the file as <b>index.html</b> and upload it to your GitHub repo (like you did with the French game).</li>
+        <li>Enable GitHub Pages in the repo settings and it works right away — it also works offline if you open it as a file on your device.</li>
+        <li>Your data stays separate on each device; move it with the export/import above.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Danger zone</h2>
+      <button class="danger" id="resetBtn">Delete all data and return to the starting point</button>
+      <div id="resetArea"></div>
+    </div>
+
+    <p class="small muted">This app is a training and nutrition aid, not a substitute for a doctor. If you have any health problem or persistent pain, see a specialist.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="home" class="active"><span class="ic">🏠</span>Today</button>
+  <button data-tab="food"><span class="ic">🍽️</span>Food</button>
+  <button data-tab="body"><span class="ic">⚖️</span>Body</button>
+  <button data-tab="gym"><span class="ic">🏋️</span>Training</button>
+  <button data-tab="settings"><span class="ic">⚙️</span>Settings</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ Egyptian food database: values per 100g, or per piece if unit=piece. Arabic aliases kept so Arabic input still parses; display names are English. ============ */
+var FOODS=[
+ {n:"Egg",a:["egg","eggs","بيض","بيضه","بيضة"],u:"piece",ul:"egg",k:70,p:6,c:.5,f:5},
+ {n:"Cottage cheese",a:["cottage cheese","قريش","جبنه قريش","جبنة قريش"],u:"g",k:90,p:12,c:3,f:2},
+ {n:"Yogurt",a:["yogurt","yoghurt","زبادي"],u:"g",k:63,p:3.5,c:4.7,f:3.3,def:170},
+ {n:"Greek yogurt",a:["greek yogurt","زبادي يوناني"],u:"g",k:97,p:9,c:3.6,f:5},
+ {n:"Protein shake",a:["protein shake","whey protein","whey","scoop of protein","protein scoop","شيك بروتين","واي بروتين","بروتين شيك","سكوب بروتين"],u:"piece",ul:"shake",k:130,p:30,c:3,f:1},
+ {n:"Creatine",a:["creatine","كرياتين"],u:"piece",ul:"serving",k:0,p:0,c:0,f:0},
+ {n:"Chicken breast",a:["chicken breast","grilled chicken","chicken","صدر فراخ","صدور فراخ","فراخ مشويه","فراخ مشوية","فراخ"],u:"g",k:165,p:31,c:0,f:3.6},
+ {n:"Lean beef",a:["lean beef","beef","steak","لحمه","لحمة","لحم بقري","ستيك"],u:"g",k:200,p:26,c:0,f:10},
+ {n:"Ground beef / kofta",a:["ground beef","minced meat","kofta","لحمه مفرومه","لحمة مفرومة","كفته","كفتة"],u:"g",k:220,p:24,c:2,f:13},
+ {n:"Grilled fish",a:["grilled fish","fish","سمك مشوي","سمك"],u:"g",k:140,p:24,c:0,f:4},
+ {n:"Tuna",a:["tuna","تونه","تونة"],u:"g",k:132,p:28,c:0,f:1,def:145},
+ {n:"Salmon",a:["salmon","سلمون"],u:"g",k:208,p:20,c:0,f:13},
+ {n:"Shrimp",a:["shrimp","prawns","جمبري"],u:"g",k:99,p:24,c:.2,f:.3},
+ {n:"Liver",a:["liver","كبده","كبدة"],u:"g",k:135,p:20,c:4,f:4},
+ {n:"Cooked rice",a:["cooked rice","rice","رز","ارز","أرز"],u:"g",k:130,p:2.7,c:28,f:.3},
+ {n:"Cooked pasta",a:["cooked pasta","pasta","مكرونه","مكرونة"],u:"g",k:158,p:5.8,c:31,f:.9},
+ {n:"Baladi bread",a:["baladi bread","baladi","pita bread","عيش بلدي","رغيف بلدي","عيش"],u:"piece",ul:"loaf",k:260,p:9,c:52,f:2},
+ {n:"Fino bread",a:["fino bread","fino roll","fino","عيش فينو","فينو"],u:"piece",ul:"fino roll",k:170,p:6,c:32,f:2},
+ {n:"Toast",a:["toast","توست"],u:"piece",ul:"slice",k:80,p:3,c:15,f:1},
+ {n:"Potatoes",a:["potatoes","potato","بطاطس"],u:"g",k:93,p:2,c:21,f:.1},
+ {n:"French fries",a:["french fries","fries","بطاطس محمره","بطاطس مقليه","فرايز"],u:"g",k:312,p:3.4,c:41,f:15},
+ {n:"Sweet potato",a:["sweet potato","بطاطا"],u:"g",k:90,p:2,c:21,f:.1},
+ {n:"Oats",a:["oats","oatmeal","شوفان"],u:"g",k:389,p:17,c:66,f:7},
+ {n:"Foul (fava beans)",a:["foul","fava beans","ful","فول"],u:"g",k:110,p:7,c:19,f:.5},
+ {n:"Lentils",a:["lentils","lentil soup","عدس"],u:"g",k:116,p:9,c:20,f:.4},
+ {n:"Chickpeas",a:["chickpeas","حمص"],u:"g",k:164,p:9,c:27,f:2.6},
+ {n:"Ta'ameya / falafel",a:["ta'ameya","taameya","falafel","طعميه","طعمية","فلافل"],u:"piece",ul:"piece",k:90,p:3,c:9,f:5},
+ {n:"White cheese",a:["white cheese","جبنه بيضا","جبنة بيضاء","جبنه بيضاء"],u:"g",k:260,p:14,c:4,f:21},
+ {n:"Rumi cheese",a:["rumi cheese","جبنه رومي","جبنة رومي"],u:"g",k:380,p:25,c:2,f:30},
+ {n:"Milk",a:["milk","لبن","حليب"],u:"g",k:64,p:3.3,c:5,f:3.6,def:250},
+ {n:"Coffee",a:["coffee","espresso","قهوه","قهوة","اسبريسو"],u:"piece",ul:"cup",k:5,p:.3,c:1,f:0},
+ {n:"Tea",a:["tea","شاي"],u:"piece",ul:"cup",k:2,p:0,c:.5,f:0},
+ {n:"Sugar",a:["sugar","سكر"],u:"piece",ul:"tsp",k:20,p:0,c:5,f:0},
+ {n:"Honey",a:["honey","عسل"],u:"piece",ul:"tbsp",k:64,p:.1,c:17,f:0},
+ {n:"Olive oil",a:["olive oil","oil","زيت زيتون","زيت"],u:"piece",ul:"tbsp",k:119,p:0,c:0,f:13.5},
+ {n:"Peanut butter",a:["peanut butter","زبدة فول سوداني","زبده فول سوداني"],u:"piece",ul:"tbsp",k:95,p:4,c:3,f:8},
+ {n:"Almonds",a:["almonds","لوز"],u:"g",k:579,p:21,c:22,f:50},
+ {n:"Mixed nuts",a:["mixed nuts","nuts","cashews","walnuts","مكسرات","كاجو","عين جمل"],u:"g",k:600,p:18,c:20,f:52},
+ {n:"Banana",a:["banana","موز"],u:"piece",ul:"banana",k:105,p:1.3,c:27,f:.4},
+ {n:"Apple",a:["apple","تفاح"],u:"piece",ul:"apple",k:95,p:.5,c:25,f:.3},
+ {n:"Orange",a:["orange","برتقال"],u:"piece",ul:"orange",k:62,p:1.2,c:15,f:.2},
+ {n:"Dates",a:["dates","date","تمر","بلح"],u:"piece",ul:"date",k:23,p:.2,c:6,f:0},
+ {n:"Cucumber",a:["cucumber","خيار"],u:"piece",ul:"cucumber",k:15,p:.7,c:3.6,f:.1},
+ {n:"Tomato",a:["tomato","tomatoes","طماطم"],u:"piece",ul:"tomato",k:22,p:1,c:5,f:.2},
+ {n:"Salad",a:["salad","سلطه","سلطة"],u:"g",k:25,p:1.2,c:4,f:.3,def:200},
+ {n:"Vegetables",a:["vegetables","mixed vegetables","peas","green beans","خضار","بسله","بسلة","فاصوليا خضرا"],u:"g",k:60,p:3,c:10,f:.5},
+ {n:"Molokhia",a:["molokhia","ملوخيه","ملوخية"],u:"g",k:70,p:4,c:6,f:3.5,def:250},
+ {n:"Mahshi",a:["mahshi","محشي"],u:"piece",ul:"piece",k:60,p:1.5,c:9,f:2},
+ {n:"Koshary",a:["koshary","koshari","كشري"],u:"g",k:160,p:5,c:28,f:3,def:350},
+ {n:"Hawawshi",a:["hawawshi","حواوشي"],u:"piece",ul:"loaf",k:550,p:24,c:55,f:25},
+ {n:"Chicken shawarma",a:["chicken shawarma","shawarma","شاورما"],u:"piece",ul:"sandwich",k:480,p:32,c:45,f:17},
+ {n:"Burger",a:["burger","برجر"],u:"piece",ul:"sandwich",k:550,p:26,c:40,f:30},
+ {n:"Pizza",a:["pizza","بيتزا"],u:"piece",ul:"slice",k:285,p:12,c:36,f:10},
+ {n:"Kunafa",a:["kunafa","كنافه","كنافة"],u:"g",k:380,p:6,c:55,f:15},
+ {n:"Basbousa",a:["basbousa","بسبوسه","بسبوسة"],u:"g",k:340,p:5,c:55,f:11},
+ {n:"Ice cream",a:["ice cream","ايس كريم","آيس كريم"],u:"g",k:207,p:3.5,c:24,f:11},
+ {n:"Avocado",a:["avocado","افوكادو","أفوكادو"],u:"piece",ul:"avocado",k:240,p:3,c:13,f:22},
+ {n:"Boiled egg",a:["boiled egg","boiled eggs","بيض مسلوق"],u:"piece",ul:"egg",k:70,p:6,c:.5,f:5},
+ {n:"Turkey breast",a:["turkey breast","turkey","ديك رومي","تركي"],u:"g",k:150,p:29,c:0,f:3},
+ {n:"Light yogurt",a:["light yogurt","low-fat yogurt","زبادي لايت"],u:"g",k:45,p:4,c:5,f:1,def:170},
+ {n:"Rayeb milk",a:["rayeb milk","rayeb","buttermilk","لبن رايب","رايب"],u:"g",k:45,p:3.4,c:4.5,f:1.5,def:250}
+];
+/* Coach meal suggestions */
+var SUGGESTIONS=[
+ {n:"Chicken breast 200g + rice 150g + salad",k:165*2+130*1.5+50,p:62+4+2.4,c:42+8,f:7.2+.5+.6},
+ {n:"Can of tuna + baladi bread + cucumber & tomato",k:191+260+37,p:40.6+9+1.7,c:52+8.6,f:1.5+2+.3},
+ {n:"Cottage cheese 300g + 2 eggs + cucumber",k:270+140+15,p:36+12+.7,c:9+1+3.6,f:6+10+.1},
+ {n:"Protein shake + banana",k:130+105,p:31.3,c:30,f:1.4},
+ {n:"Greek yogurt 200g + 1 tbsp honey",k:194+64,p:18.1,c:24.2,f:10},
+ {n:"Grilled fish 250g + potatoes 200g",k:350+186,p:60+4,c:42,f:10+.2},
+ {n:"Foul 250g + 1 egg + half a baladi loaf",k:275+70+130,p:17.5+6+4.5,c:47.5+.5+26,f:1.25+5+1},
+ {n:"Oats 60g + milk 250ml + protein shake",k:233+160+130,p:10.2+8.25+30,c:39.6+12.5+3,f:4.2+9+1},
+ {n:"Lean beef 200g + sweet potato 200g + salad",k:400+180+50,p:52+4+2.4,c:42+8,f:20+.2+.6},
+ {n:"3 eggs + cottage cheese 150g",k:210+135,p:18+18,c:1.5+4.5,f:15+3},
+ {n:"Turkey breast 200g + rice 200g",k:300+260,p:58+5.4,c:56,f:6+.6},
+ {n:"Yogurt 170g + protein shake (quick snack)",k:107+130,p:6+30,c:8+3,f:5.6+1}
+];
+var MOTIVATION=[
+ "A small step every day beats one day of enthusiasm, Monsieur Mohamed 💪",
+ "Muscle is built in the kitchen before the gym — keep your protein up.",
+ "Don't compare yourself to anyone else; compare yourself to yesterday.",
+ "Consistency is the secret, even on the hard days.",
+ "Every workout you log is proof you're on the right track.",
+ "Good sleep is half of recovery — get to bed early tonight.",
+ "The waist shrinks millimetre by millimetre, but it shrinks. Patience and consistency."
+];
+var LS_KEY="mohamed-tracker-v1";
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function fmt1(n){return (Math.round(n*10)/10).toString()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+
+function seedState(){
+  var d="2026-12-15";
+  function ex(n,s,a,b){return{id:uid(),name:n,sets:s,repMin:a,repMax:b}}
+  return {
+    version:1,
+    profile:{age:43,height:177,kcal:2300,protein:180,carbs:248,fat:70,waistGoal:88,waterGoal:3000},
+    meals:[{id:uid(),date:d,name:"Breakfast (estimated)",fav:true,photo:null,items:[
+      {name:"Egg",qty:2,unit:"egg",k:140,p:12,c:1,f:10},
+      {name:"Cottage cheese",qty:300,unit:"g",k:270,p:36,c:9,f:6},
+      {name:"Yogurt (medium)",qty:170,unit:"g",k:110,p:6,c:8,f:6},
+      {name:"Protein shake",qty:1,unit:"shake",k:130,p:30,c:3,f:1},
+      {name:"Creatine",qty:1,unit:"serving",k:0,p:0,c:0,f:0}],
+      totals:{k:650,p:84,c:21,f:23}}],
+    body:[{id:uid(),date:d,weight:85,waist:97}],
+    daily:{},
+    program:[
+      {id:uid(),name:"Push",exercises:[
+        ex("Barbell bench press",4,6,10),ex("Incline dumbbell press",3,8,12),ex("Dumbbell shoulder press",3,8,12),
+        ex("Lateral raises",3,12,15),ex("Cable triceps pushdown",3,10,15),ex("Overhead triceps extension",2,10,15)]},
+      {id:uid(),name:"Pull",exercises:[
+        ex("Pull-ups / lat pulldown",4,6,10),ex("Barbell row",4,8,12),ex("Seated cable row",3,10,12),
+        ex("Face pulls",3,12,15),ex("Barbell curl",3,8,12),ex("Hammer curls",2,10,12)]},
+      {id:uid(),name:"Legs",exercises:[
+        ex("Squat",4,6,10),ex("Leg press",3,10,12),ex("Romanian deadlift",3,8,12),
+        ex("Leg extension",3,12,15),ex("Leg curl",3,12,15),ex("Standing calf raises",4,12,20)]}
+    ],
+    sessions:[],
+    photos:[]
+  };
+}
+var state;
+try{
+  var raw=localStorage.getItem(LS_KEY);
+  state=raw?JSON.parse(raw):seedState();
+  if(!state||!state.profile)state=seedState();
+}catch(e){state=seedState()}
+if(!state.photos)state.photos=[];
+if(!state.daily)state.daily={};
+function save(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state))}
+  catch(e){toast("Storage is full — export a backup and delete some old photos")}
+}
+
+/* Migrate names saved by the earlier Arabic version so old data displays in English.
+   Same localStorage key and data model; only known default labels are renamed. */
+var LEGACY_EN={
+ "فطار (تقديري)":"Breakfast (estimated)","زبادي وسط":"Yogurt (medium)","وجبة يدوية":"Manual meal","وجبة":"Meal",
+ "بيض":"Egg","جبنة قريش":"Cottage cheese","زبادي":"Yogurt","زبادي يوناني":"Greek yogurt","شيك بروتين":"Protein shake",
+ "كرياتين":"Creatine","صدر فراخ":"Chicken breast","لحمة حمرا":"Lean beef","لحمة مفرومة":"Ground beef / kofta",
+ "سمك مشوي":"Grilled fish","تونة":"Tuna","سلمون":"Salmon","جمبري":"Shrimp","كبدة":"Liver","رز مطبوخ":"Cooked rice",
+ "مكرونة مطبوخة":"Cooked pasta","عيش بلدي":"Baladi bread","عيش فينو":"Fino bread","توست":"Toast","بطاطس":"Potatoes",
+ "بطاطس محمرة":"French fries","بطاطا":"Sweet potato","شوفان":"Oats","فول":"Foul (fava beans)","عدس":"Lentils",
+ "حمص":"Chickpeas","طعمية":"Ta'ameya / falafel","جبنة بيضاء":"White cheese","جبنة رومي":"Rumi cheese","لبن":"Milk",
+ "قهوة":"Coffee","شاي":"Tea","سكر":"Sugar","عسل":"Honey","زيت زيتون":"Olive oil","زبدة فول سوداني":"Peanut butter",
+ "لوز":"Almonds","مكسرات":"Mixed nuts","موز":"Banana","تفاح":"Apple","برتقال":"Orange","تمر":"Dates","خيار":"Cucumber",
+ "طماطم":"Tomato","سلطة":"Salad","خضار سوتيه":"Vegetables","ملوخية":"Molokhia","محشي":"Mahshi","كشري":"Koshary",
+ "حواوشي":"Hawawshi","شاورما فراخ":"Chicken shawarma","برجر":"Burger","بيتزا":"Pizza","كنافة":"Kunafa",
+ "بسبوسة":"Basbousa","آيس كريم":"Ice cream","أفوكادو":"Avocado","بيض مسلوق":"Boiled egg","ديك رومي":"Turkey breast",
+ "زبادي لايت":"Light yogurt","لبن رايب":"Rayeb milk",
+ "جم":"g","بيضة":"egg","قطعة":"piece","شيك":"shake","جرعة":"serving","رغيف":"loaf","رغيف فينو":"fino roll",
+ "شريحة":"slice","قرص":"piece","فنجان":"cup","كوباية":"cup","معلقة":"tbsp","موزة":"banana","تفاحة":"apple",
+ "برتقالة":"orange","تمرة":"date","خيارة":"cucumber","طماطماية":"tomato","صابع":"piece","ساندويتش":"sandwich","حبة":"piece",
+ "Push — دفع":"Push","Pull — سحب":"Pull","Legs — رجلين":"Legs","يوم جديد":"New day",
+ "بنش برس بار":"Barbell bench press","بنش مائل دمبل":"Incline dumbbell press","كتف أمامي دمبل":"Dumbbell shoulder press",
+ "رفرفة جانبي":"Lateral raises","ترايسبس كابل":"Cable triceps pushdown","ترايسبس فوق الراس":"Overhead triceps extension",
+ "عقلة / سحب علوي":"Pull-ups / lat pulldown","تجديف بار":"Barbell row","سحب أرضي كابل":"Seated cable row",
+ "فيس بول":"Face pulls","بايسبس بار":"Barbell curl","هامر كيرل":"Hammer curls","سكوات":"Squat","ليج برس":"Leg press",
+ "رومانيان ديدليفت":"Romanian deadlift","ليج إكستنشن":"Leg extension","ليج كيرل":"Leg curl","سمانة واقف":"Standing calf raises",
+ "صدر فراخ 200 جم + رز 150 جم + سلطة":"Chicken breast 200g + rice 150g + salad",
+ "علبة تونة + عيش بلدي + خيار وطماطم":"Can of tuna + baladi bread + cucumber & tomato",
+ "جبنة قريش 300 جم + بيضتين + خيار":"Cottage cheese 300g + 2 eggs + cucumber",
+ "شيك بروتين + موزة":"Protein shake + banana",
+ "زبادي يوناني 200 جم + عسل معلقة":"Greek yogurt 200g + 1 tbsp honey",
+ "سمك مشوي 250 جم + بطاطس 200 جم":"Grilled fish 250g + potatoes 200g",
+ "فول 250 جم + بيضة + نص رغيف بلدي":"Foul 250g + 1 egg + half a baladi loaf",
+ "شوفان 60 جم + لبن 250 مل + شيك بروتين":"Oats 60g + milk 250ml + protein shake",
+ "لحمة حمرا 200 جم + بطاطا 200 جم + سلطة":"Lean beef 200g + sweet potato 200g + salad",
+ "3 بيضات + جبنة قريش 150 جم":"3 eggs + cottage cheese 150g",
+ "ديك رومي 200 جم + رز 200 جم":"Turkey breast 200g + rice 200g",
+ "زبادي 170 جم + شيك بروتين (سناك سريع)":"Yogurt 170g + protein shake (quick snack)"
+};
+function legacyEn(v){return LEGACY_EN[v]||v}
+(state.meals||[]).forEach(function(m){m.name=legacyEn(m.name);
+  (m.items||[]).forEach(function(i){i.name=legacyEn(i.name);i.unit=legacyEn(i.unit)})});
+(state.program||[]).forEach(function(d){d.name=legacyEn(d.name);
+  (d.exercises||[]).forEach(function(e){e.name=legacyEn(e.name)})});
+(state.sessions||[]).forEach(function(s){if(s.dayName)s.dayName=legacyEn(s.dayName);
+  (s.entries||[]).forEach(function(e){e.exercise=legacyEn(e.exercise)})});
+
+save();
+var selectedDate=todayISO();
+var pendingPhoto=null;
+var parsedItems=null;
+var activeSession=null;
+
+function totalsOf(items){var t={k:0,p:0,c:0,f:0};items.forEach(function(i){t.k+=+i.k||0;t.p+=+i.p||0;t.c+=+i.c||0;t.f+=+i.f||0});return t}
+function dayMeals(date){return state.meals.filter(function(m){return m.date===date})}
+function dayTotals(date){var t={k:0,p:0,c:0,f:0};dayMeals(date).forEach(function(m){var x=m.totals||totalsOf(m.items||[]);t.k+=x.k;t.p+=x.p;t.c+=x.c;t.f+=x.f});return t}
+function remaining(date){var t=dayTotals(date),g=state.profile;return{k:g.kcal-t.k,p:g.protein-t.p,c:g.carbs-t.c,f:g.fat-t.f,consumed:t}}
+
+/* ============ Meal text parsing (English + Arabic input) ============ */
+function normalize(s){
+  return s.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/[ً-ٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .toLowerCase();
+}
+var WORD_QTY={"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"half":.5,"quarter":.25,"واحد":1,"واحده":1,"اتنين":2,"اثنين":2,"تلاته":3,"ثلاثه":3,"اربعه":4,"خمسه":5,"سته":6,"نص":.5,"ربع":.25,"تلت":.333};
+function parseMealText(text){
+  var norm=normalize(text);
+  var found=[]; /* {food,start,end} */
+  var aliases=[];
+  FOODS.forEach(function(f){f.a.forEach(function(a){aliases.push({a:normalize(a),f:f})})});
+  aliases.sort(function(x,y){return y.a.length-x.a.length});
+  var used=new Array(norm.length).fill(false);
+  aliases.forEach(function(al){
+    var idx=0;
+    while(true){
+      var i=norm.indexOf(al.a,idx);
+      if(i<0)break;
+      var overlap=false;
+      for(var j=i;j<i+al.a.length;j++)if(used[j]){overlap=true;break}
+      if(!overlap){
+        for(var j2=i;j2<i+al.a.length;j2++)used[j2]=true;
+        found.push({food:al.f,start:i,end:i+al.a.length});
+      }
+      idx=i+al.a.length;
+    }
+  });
+  found.sort(function(a,b){return a.start-b.start});
+  var items=found.map(function(hit,hi){
+    var f=hit.food;
+    var before=norm.slice(Math.max(0,hit.start-24),hit.start);
+    var after=norm.slice(hit.end,hit.end+24);
+    /* do not cross into the next food */
+    var nextStart=hi+1<found.length?found[hi+1].start:norm.length;
+    after=norm.slice(hit.end,Math.min(hit.end+24,nextStart));
+    var qty=null,unit=f.u==="piece"?(f.ul||"piece"):"g";
+    var ctx=before+"|"+after;
+    var m;
+    if(/كيلو|\bkg\b|kilo/.test(ctx)){m=ctx.match(/(\d+(?:\.\d+)?)\s*(?:كيلو|kg|kilo)/);qty=(m?parseFloat(m[1]):1)*1000;unit="g"}
+    else if((m=after.match(/^\s*(\d+(?:\.\d+)?)\s*(جم|جرام|غرام|grams?|g\b)/))){qty=parseFloat(m[1]);unit="g"}
+    else if((m=before.match(/(\d+(?:\.\d+)?)\s*(جم|جرام|غرام|grams?|g)?\s*$/))&&m[1]){qty=parseFloat(m[1]);if(m[2])unit="g"}
+    else if((m=after.match(/^\s*(\d+(?:\.\d+)?)/))){qty=parseFloat(m[1])}
+    if(qty===null){
+      for(var w in WORD_QTY){if(before.indexOf(w)>=0||after.indexOf(w)>=0){qty=WORD_QTY[w];break}}
+    }
+    if(/بيضتين/.test(norm.slice(Math.max(0,hit.start-2),hit.end+3)))qty=2;
+    if(qty===null||isNaN(qty))qty=f.u==="piece"?1:(f.def||100);
+    /* gram food with a small bare number = probably portions; convert to default portion */
+    if(f.u==="g"&&unit!=="g"&&qty<=10){qty=qty*(f.def||100);unit="g"}
+    if(f.u==="piece"&&unit==="g"){qty=Math.max(1,Math.round(qty/60));unit=f.ul||"piece"}
+    var factor=f.u==="piece"?qty:qty/100;
+    return{name:f.n,qty:Math.round(qty*10)/10,unit:unit,
+      k:f.k*factor,p:f.p*factor,c:f.c*factor,f:f.f*factor,
+      base:{k:f.k,p:f.p,c:f.c,f:f.f,per:f.u==="piece"?1:100}};
+  });
+  return items;
+}
+</script>
+<script>
+"use strict";
+/* ============ SVG charts ============ */
+function lineChart(points,goal,unit,color){
+  if(!points.length)return '<p class="muted">No data yet — log your first measurement.</p>';
+  var W=640,H=240,pad=44;
+  var vals=points.map(function(p){return p.v}); if(goal!=null)vals.push(goal);
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+  if(max-min<2){max+=1;min-=1}
+  var span=max-min;min-=span*.12;max+=span*.12;
+  function X(i){return points.length===1?W/2:pad+(W-2*pad)*i/(points.length-1)}
+  function Y(v){return H-34-(H-64)*(v-min)/(max-min)}
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img">';
+  s+='<line x1="'+pad+'" y1="'+(H-34)+'" x2="'+(W-pad)+'" y2="'+(H-34)+'" stroke="var(--line)"/>';
+  if(goal!=null){
+    s+='<line x1="'+pad+'" y1="'+Y(goal)+'" x2="'+(W-pad)+'" y2="'+Y(goal)+'" stroke="var(--accent)" stroke-dasharray="7 6" stroke-width="2"/>';
+    s+='<text x="'+(W-pad)+'" y="'+(Y(goal)-7)+'" text-anchor="end" fill="var(--accent)" font-size="15" font-weight="bold">Goal '+goal+' '+unit+'</text>';
+  }
+  if(points.length>1){
+    s+='<polyline fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linejoin="round" points="'+
+      points.map(function(p,i){return X(i)+","+Y(p.v)}).join(" ")+'"/>';
+  }
+  points.forEach(function(p,i){
+    s+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="6" fill="'+color+'"/>';
+    s+='<text x="'+X(i)+'" y="'+(Y(p.v)-13)+'" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="bold">'+fmt1(p.v)+'</text>';
+    s+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" fill="var(--muted)" font-size="13">'+p.d.slice(5)+'</text>';
+  });
+  return s+"</svg>";
+}
+function macroBar(label,used,goal,unit,color){
+  var pct=goal>0?Math.min(100,used/goal*100):0;
+  var left=goal-used;
+  return '<div class="macro-line"><div class="head"><span><b>'+label+'</b> '+fmt(used)+' / '+fmt(goal)+' '+unit+'</span>'+
+    '<span>'+(left>=0?'Left: <b>'+fmt(left)+'</b>':'Over by <b style="color:var(--danger)">'+fmt(-left)+'</b>')+'</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%;background:'+(left<0?'var(--danger)':color)+'"></i></div></div>';
+}
+function dateLabel(iso){
+  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var d=new Date(iso+"T12:00:00");
+  return days[d.getDay()]+" "+iso+(iso===todayISO()?" (today)":"");
+}
+
+/* ============ Coach: nutrition ============ */
+function coachHTML(){
+  var r=remaining(selectedDate),g=state.profile,t=r.consumed;
+  var hour=new Date().getHours();
+  var isToday=selectedDate===todayISO();
+  var msgs=[];
+  var dayFrac=isToday?Math.min(1,Math.max(0,(hour-7)/14)):1; /* eating day 7am-9pm */
+  if(t.k===0)msgs.push("You have not logged any food today yet, Monsieur Mohamed. Start with a high-protein meal so you are not chasing protein at the end of the day.");
+  else if(r.k<0)msgs.push("You are "+fmt(-r.k)+" kcal over your calorie goal. Not the end of the world — a light protein-only snack if you get hungry, and tomorrow we get back on track without starving to compensate.");
+  else if(r.k<250&&r.p>35)msgs.push("Calories are nearly used up and you still have "+fmt(r.p)+"g of protein left. The fix: a protein shake, cottage cheese or Greek yogurt — high protein for few calories.");
+  else if(r.p>0&&t.p<g.protein*dayFrac-25)msgs.push("Protein is behind the pace of the day: you have eaten "+fmt(t.p)+" of "+g.protein+"g. Make your next meal protein-centred (chicken / tuna / cottage cheese / eggs) and go lighter on carbs in it.");
+  else if(r.p<=0&&r.k>=0)msgs.push("Well done, you have hit your protein for today ✅ You have "+fmt(r.k)+" kcal left — eat freely within that, ideally clean carbs if you have a workout.");
+  else msgs.push("You are doing well, Monsieur Mohamed: "+fmt(r.k)+" kcal and "+fmt(Math.max(0,r.p))+"g of protein left. Spread the protein over your remaining meals (30–45g per meal).");
+  if(isToday&&hour>=20&&r.p>30)msgs.push("It is past 8pm and a lot of protein is still left — a bedtime snack like cottage cheese or Greek yogurt closes the day properly and helps recovery.");
+  if(r.f<0)msgs.push("Fat is "+fmt(-r.f)+"g over goal — keep the rest of your food low-fat (grilled and boiled instead of fried).");
+  var dl=state.daily[selectedDate]||{};
+  if(isToday&&(dl.water||0)<1500&&hour>=15)msgs.push("You have only drunk "+fmt(dl.water||0)+" ml of water so far — drink a bottle now; thirst is easily mistaken for hunger.");
+  /* suggestions that fit what is left */
+  var sugg=SUGGESTIONS.filter(function(s){return s.k<=r.k+60&&s.p>=18})
+    .sort(function(a,b){return (b.p/Math.max(1,b.k))-(a.p/Math.max(1,a.k))}).slice(0,3);
+  var h='<div class="who"><div class="avatar">🧑‍🏫</div><div><b>Your coach says</b><div class="small muted">Your personal trainer and nutrition doctor — advice based on your numbers today</div></div></div>';
+  msgs.forEach(function(m){h+="<p>"+esc(m)+"</p>"});
+  if(sugg.length&&r.k>120){
+    h+="<h3>Meals that fit what you have left:</h3>";
+    sugg.forEach(function(s){
+      h+='<div class="suggest"><div><b>'+esc(s.n)+'</b><div class="small muted">≈'+fmt(s.k)+' kcal · protein '+fmt(s.p)+'g · carbs '+fmt(s.c)+'g · fat '+fmt(s.f)+'</div></div>'+
+        '<button class="primary small-btn fixed" onclick="addSuggestion(\''+esc(s.n).replace(/'/g,"")+'\')">Add it</button></div>';
+    });
+  }
+  var mot=MOTIVATION[new Date(selectedDate+"T12:00:00").getDate()%MOTIVATION.length];
+  h+='<p class="small muted">'+esc(mot)+'</p>';
+  return h;
+}
+function addSuggestion(name){
+  var s=null;SUGGESTIONS.forEach(function(x){if(x.n===name)s=x});
+  if(!s)return;
+  state.meals.push({id:uid(),date:selectedDate,name:s.n,fav:false,photo:pendingPhoto,
+    items:[{name:s.n,qty:1,unit:"meal",k:s.k,p:s.p,c:s.c,f:s.f}],
+    totals:{k:s.k,p:s.p,c:s.c,f:s.f}});
+  pendingPhoto=null;save();renderAll();toast("Meal added ✅");
+}
+
+/* ============ Weekly review ============ */
+function avg(arr){return arr.length?arr.reduce(function(a,b){return a+b},0)/arr.length:0}
+function weeklyHTML(){
+  var g=state.profile;
+  var days=[];for(var i=6;i>=0;i--)days.push(addDays(selectedDate,-i));
+  var logged=days.filter(function(d){return dayMeals(d).length});
+  var avgK=avg(logged.map(function(d){return dayTotals(d).k}));
+  var avgP=avg(logged.map(function(d){return dayTotals(d).p}));
+  var body=state.body.slice().sort(function(a,b){return a.date<b.date?-1:1});
+  var w7=body.filter(function(b){return b.weight&&b.date>addDays(selectedDate,-7)&&b.date<=selectedDate});
+  var wPrev=body.filter(function(b){return b.weight&&b.date>addDays(selectedDate,-14)&&b.date<=addDays(selectedDate,-7)});
+  var waistFirst=body.filter(function(b){return b.waist})[0];
+  var waistLast=body.filter(function(b){return b.waist}).slice(-1)[0];
+  var h="<h2>Coach's weekly review 📋</h2>";
+  if(!logged.length)h+='<p class="muted">Log your food for a few days and your averages and the coach assessment will appear here.</p>';
+  else{
+    h+='<div class="kv"><span>Days logged (last 7)</span><b>'+logged.length+' / 7</b></div>';
+    h+='<div class="kv"><span>Average calories</span><b>'+fmt(avgK)+' / '+fmt(g.kcal)+' ('+fmt(avgK/g.kcal*100)+'%)</b></div>';
+    h+='<div class="kv"><span>Average protein</span><b>'+fmt(avgP)+' / '+g.protein+'g ('+fmt(avgP/g.protein*100)+'%)</b></div>';
+  }
+  if(w7.length)h+='<div class="kv"><span>Average weight, last 7 days</span><b>'+fmt1(avg(w7.map(function(b){return b.weight})))+' kg</b></div>';
+  if(waistFirst&&waistLast&&waistFirst!==waistLast)
+    h+='<div class="kv"><span>Waist since the start</span><b>'+fmt1(waistFirst.waist)+' → '+fmt1(waistLast.waist)+' cm ('+fmt1(waistLast.waist-waistFirst.waist)+')</b></div>';
+  /* calorie adjustment suggestion from the two-week trend */
+  if(w7.length>=2&&wPrev.length>=2){
+    var delta=avg(w7.map(function(b){return b.weight}))-avg(wPrev.map(function(b){return b.weight}));
+    h+='<div class="kv"><span>Weight trend, week to week</span><b>'+(delta>0?"+":"")+fmt1(delta)+' kg</b></div>';
+    if(delta>-0.15&&logged.length>=4){
+      h+='<div class="warn">Weight loss is slower than target ('+fmt1(delta)+' kg/week). Coach suggestion: lower your calorie goal by 125 kcal and keep protein the same. The decision is yours, Monsieur Mohamed.</div>'+
+        '<button class="accent" onclick="applyCalorieAdjust(-125)">Approve: cut 125 kcal</button>';
+    }else if(delta<-0.9){
+      h+='<div class="warn">Weight loss is too fast ('+fmt1(delta)+' kg/week) and could cost you muscle. Coach suggestion: add 125 kcal.</div>'+
+        '<button class="accent" onclick="applyCalorieAdjust(125)">Approve: add 125 kcal</button>';
+    }else h+='<div class="good">Your weight trend is in the healthy range (0.2–0.9 kg/week). Stay on the same calories, Monsieur Mohamed 👌</div>';
+  }else h+='<p class="small muted">After two weeks of logging your weight, the coach will suggest a calorie adjustment based on the real trend — and will not change anything without your approval.</p>';
+  var wkSessions=state.sessions.filter(function(s){return s.type==="gym"&&s.date>addDays(selectedDate,-7)&&s.date<=selectedDate});
+  h+='<div class="kv"><span>Workouts in the last 7 days</span><b>'+wkSessions.length+'</b></div>';
+  return h;
+}
+function applyCalorieAdjust(d){
+  state.profile.kcal+=d;
+  state.profile.carbs=Math.max(0,Math.round(state.profile.carbs+d/4));
+  save();renderAll();toast("Calorie goal adjusted to "+fmt(state.profile.kcal)+" ✅");
+}
+
+/* ============ Today dashboard ============ */
+function mealCardHTML(m,showDate){
+  var t=m.totals||totalsOf(m.items||[]);
+  var h='<div class="meal"><div class="row"><div><b>'+esc(m.name)+'</b>'+
+    (showDate?' <span class="muted small">'+m.date+'</span>':'')+
+    '<div class="small muted">'+fmt(t.k)+' kcal · protein '+fmt(t.p)+'g · carbs '+fmt(t.c)+'g · fat '+fmt(t.f)+'g'+'</div>';
+  if(m.items&&m.items.length>1)h+='<div class="small muted">'+m.items.map(function(i){return esc(i.name)+" "+fmt1(i.qty)+" "+esc(i.unit)}).join(" + ")+'</div>';
+  h+='</div><button class="fixed small-btn" onclick="toggleFav(\''+m.id+'\')" aria-label="Favourite">'+(m.fav?"⭐":"☆")+'</button>'+
+     '<button class="fixed small-btn" onclick="repeatMeal(\''+m.id+'\')">Repeat today</button>'+
+     '<button class="fixed small-btn danger" onclick="deleteMeal(\''+m.id+'\')">Delete</button></div>';
+  if(m.photo)h+='<img src="'+m.photo+'" alt="Meal photo">';
+  return h+"</div>";
+}
+function renderHome(){
+  $("dayLabel").textContent=dateLabel(selectedDate);
+  var r=remaining(selectedDate),g=state.profile,t=r.consumed;
+  $("remKcal").textContent=fmt(r.k);
+  $("remKcal").style.color=r.k<0?"var(--danger)":"var(--brand)";
+  $("macroBars").innerHTML=
+    macroBar("Calories",t.k,g.kcal,"kcal","var(--cal)")+
+    macroBar("Protein",t.p,g.protein,"g","var(--protein)")+
+    macroBar("Carbs",t.c,g.carbs,"g","var(--carbs)")+
+    macroBar("Fat",t.f,g.fat,"g","var(--fat)");
+  $("dayTotals").textContent="So far you have eaten "+fmt(t.k)+" kcal and "+fmt(t.p)+"g of protein, out of a goal of "+fmt(g.kcal)+" kcal and "+g.protein+"g of protein.";
+  $("coachCard").innerHTML=coachHTML();
+  var dl=state.daily[selectedDate]||{};
+  $("waterNow").textContent=fmt(dl.water||0);
+  $("sleepNow").textContent=dl.sleep!=null?fmt1(dl.sleep):"—";
+  var meals=dayMeals(selectedDate);
+  $("todayMeals").innerHTML=meals.length?meals.map(function(m){return mealCardHTML(m,false)}).join(""):
+    '<p class="muted">No meals logged for this day yet.</p>';
+  $("weeklyCard").innerHTML=weeklyHTML();
+}
+function toggleFav(id){state.meals.forEach(function(m){if(m.id===id)m.fav=!m.fav});save();renderAll()}
+function deleteMeal(id){state.meals=state.meals.filter(function(m){return m.id!==id});save();renderAll();toast("Meal deleted")}
+function repeatMeal(id){
+  var m=null;state.meals.forEach(function(x){if(x.id===id)m=x});
+  if(!m)return;
+  var copy=JSON.parse(JSON.stringify(m));copy.id=uid();copy.date=selectedDate;
+  state.meals.push(copy);save();renderAll();toast("Meal repeated on "+selectedDate+" ✅");
+}
+
+/* ============ Food ============ */
+function renderFood(){
+  var favs=state.meals.filter(function(m){return m.fav});
+  var recent=state.meals.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,5);
+  var seen={},quick=[];
+  favs.concat(recent).forEach(function(m){if(!seen[m.id]){seen[m.id]=1;quick.push(m)}});
+  $("favMeals").innerHTML=quick.length?quick.map(function(m){return mealCardHTML(m,true)}).join(""):
+    '<p class="muted">Star any meal and it will appear here for quick adding.</p>';
+  var hist=state.meals.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,30);
+  $("mealHistory").innerHTML=hist.length?hist.map(function(m){return mealCardHTML(m,true)}).join(""):
+    '<p class="muted">No meals yet.</p>';
+}
+function renderParsed(){
+  var box=$("parseResult");
+  if(!parsedItems){box.innerHTML="";return}
+  if(!parsedItems.length){
+    box.innerHTML='<div class="warn">I could not recognise any food in that text. Try names like: chicken, rice, eggs, cottage cheese, tuna, foul, baladi bread — or log it manually below.</div>';
+    return;
+  }
+  var t=totalsOf(parsedItems);
+  var h='<h3>Review and edit before saving (numbers are estimates)</h3><div class="table-wrap"><table>'+
+    '<tr><th>Food</th><th>Quantity</th><th>kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th><th></th></tr>';
+  parsedItems.forEach(function(it,i){
+    h+='<tr><td>'+esc(it.name)+'<div class="small muted">'+esc(it.unit)+'</div></td>'+
+      '<td><input type="number" step="any" value="'+fmt1(it.qty)+'" onchange="editParsedQty('+i+',this.value)"></td>'+
+      '<td>'+fmt(it.k)+'</td><td>'+fmt1(it.p)+'</td><td>'+fmt1(it.c)+'</td><td>'+fmt1(it.f)+'</td>'+
+      '<td><button class="small-btn danger" onclick="removeParsed('+i+')">✕</button></td></tr>';
+  });
+  h+='<tr><td><b>Total</b></td><td></td><td><b>'+fmt(t.k)+'</b></td><td><b>'+fmt1(t.p)+'</b></td><td><b>'+fmt1(t.c)+'</b></td><td><b>'+fmt1(t.f)+'</b></td><td></td></tr></table></div>';
+  h+='<label style="margin-top:8px">Meal name</label><input id="parsedName" value="'+esc(parsedItems.map(function(i){return i.name}).join(" + "))+'">';
+  h+='<label style="margin-top:8px">Meal date</label><input type="date" id="parsedDate" value="'+selectedDate+'">';
+  h+='<button class="primary" style="width:100%;margin-top:10px" onclick="saveParsed()">Save meal ✅</button>';
+  box.innerHTML=h;
+}
+function editParsedQty(i,v){
+  var it=parsedItems[i],q=parseFloat(v);
+  if(isNaN(q)||q<0)return;
+  it.qty=q;var factor=q/it.base.per;
+  it.k=it.base.k*factor;it.p=it.base.p*factor;it.c=it.base.c*factor;it.f=it.base.f*factor;
+  renderParsed();
+}
+function removeParsed(i){parsedItems.splice(i,1);renderParsed()}
+function saveParsed(){
+  if(!parsedItems||!parsedItems.length)return;
+  var items=parsedItems.map(function(it){return{name:it.name,qty:it.qty,unit:it.unit,k:it.k,p:it.p,c:it.c,f:it.f}});
+  state.meals.push({id:uid(),date:$("parsedDate").value||selectedDate,
+    name:$("parsedName").value||"Meal",fav:false,photo:pendingPhoto,
+    items:items,totals:totalsOf(items)});
+  parsedItems=null;pendingPhoto=null;$("mealText").value="";$("photoPreview").innerHTML="";
+  save();renderAll();toast("Meal saved ✅");goTab("home");
+}
+function compressPhoto(file,maxDim,quality,cb){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");
+      cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      cb(cv.toDataURL("image/jpeg",quality));
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+<script>
+"use strict";
+/* ============ Body & progress photos ============ */
+function sortedBody(){return state.body.slice().sort(function(a,b){return a.date<b.date?-1:1})}
+function bodyAt(date){
+  var best=null;
+  sortedBody().forEach(function(b){if(b.date<=date)best=b});
+  return best;
+}
+var VIEW_LABEL={front:"Front",side:"Side",back:"Back"};
+function renderBody(){
+  var body=sortedBody();
+  var w=body.filter(function(b){return b.weight}),ws=body.filter(function(b){return b.waist});
+  var last7=w.filter(function(b){return b.date>addDays(todayISO(),-7)});
+  var h="<h2>Your body summary</h2>";
+  if(w.length){
+    h+='<div class="grid4">'+
+      '<div class="stat"><b>'+fmt1(w[w.length-1].weight)+'</b><span>Latest weight (kg)</span></div>'+
+      '<div class="stat"><b>'+(last7.length?fmt1(avg(last7.map(function(b){return b.weight}))):"—")+'</b><span>7-day average</span></div>'+
+      '<div class="stat"><b>'+(w.length>1?fmt1(w[w.length-1].weight-w[0].weight):"0")+'</b><span>Change since the start</span></div>'+
+      '<div class="stat"><b>'+(ws.length?fmt1(ws[ws.length-1].waist):"—")+'</b><span>Latest waist (cm)</span></div></div>';
+    if(ws.length)h+='<p class="small muted">'+fmt1(Math.max(0,ws[ws.length-1].waist-state.profile.waistGoal))+' cm to go to your waist goal of '+state.profile.waistGoal+' cm. Weigh yourself in the morning on an empty stomach; the weekly average matters more than any single day.</p>';
+  }else h+='<p class="muted">No measurements yet.</p>';
+  $("bodyStats").innerHTML=h;
+  $("weightChart").innerHTML=lineChart(w.map(function(b){return{d:b.date,v:b.weight}}),null,"kg","var(--cal)");
+  $("waistChart").innerHTML=lineChart(ws.map(function(b){return{d:b.date,v:b.waist}}),state.profile.waistGoal,"cm","var(--protein)");
+  $("bodyList").innerHTML=body.length?body.slice().reverse().map(function(b){
+    return '<div class="kv"><span>'+b.date+'</span><span>'+(b.weight?fmt1(b.weight)+" kg":"")+
+      (b.waist?" · waist "+fmt1(b.waist)+" cm":"")+
+      ' <button class="small-btn danger" onclick="deleteBody(\''+b.id+'\')">Delete</button></span></div>';
+  }).join(""):'<p class="muted">No measurements yet.</p>';
+  renderPhotos();
+}
+function deleteBody(id){state.body=state.body.filter(function(b){return b.id!==id});save();renderAll()}
+function renderPhotos(){
+  var photos=state.photos.slice().sort(function(a,b){return a.date<b.date?-1:1});
+  var rem=$("photoReminder");
+  if(!photos.length)rem.innerHTML='<div class="warn">You have not taken progress photos yet. Take some today (front and side) as your starting point, and repeat every two weeks.</div>';
+  else{
+    var last=photos[photos.length-1].date;
+    var due=addDays(last,14);
+    rem.innerHTML=todayISO()>=due?
+      '<div class="warn">Two weeks have passed since your last photo ('+last+') — time for new progress photos, Monsieur Mohamed 📸</div>':
+      '<div class="good">Last photo '+last+'; the next one is due around '+due+'.</div>';
+  }
+  var opts=photos.map(function(p){return '<option value="'+p.id+'">'+p.date+' — '+VIEW_LABEL[p.view]+'</option>'}).join("");
+  var selA=$("cmpA"),selB=$("cmpB"),oldA=selA.value,oldB=selB.value;
+  selA.innerHTML=opts;selB.innerHTML=opts;
+  if(photos.length){selA.value=oldA||photos[0].id;selB.value=oldB||photos[photos.length-1].id}
+  renderCompare();
+  $("progGallery").innerHTML=photos.length?
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'+
+    photos.slice().reverse().map(function(p){
+      var b=bodyAt(p.date);
+      return '<div class="meal" style="margin:0"><img src="'+p.img+'" alt="Progress photo '+p.date+'" style="margin:0">'+
+        '<div class="small"><b>'+p.date+'</b> · '+VIEW_LABEL[p.view]+
+        (b?'<br>'+(b.weight?fmt1(b.weight)+" kg":"")+(b.waist?" · waist "+fmt1(b.waist)+" cm":""):"")+'</div>'+
+        '<button class="small-btn accent" onclick="sendPhotoToIdris(\''+p.id+'\')">📩 Send to Idris</button> '+
+        '<button class="small-btn danger" onclick="deletePhoto(\''+p.id+'\')">Delete photo</button></div>';
+    }).join("")+"</div>":
+    '<p class="muted">No photos yet.</p>';
+}
+function renderCompare(){
+  var a=null,b=null;
+  state.photos.forEach(function(p){if(p.id===$("cmpA").value)a=p;if(p.id===$("cmpB").value)b=p});
+  if(!a||!b){$("cmpArea").innerHTML='<p class="muted small">Add at least two photos to compare.</p>';return}
+  function side(p,label){
+    var bd=bodyAt(p.date);
+    return '<div><b>'+label+': '+p.date+'</b> ('+VIEW_LABEL[p.view]+')'+
+      '<img src="'+p.img+'" alt="'+label+' photo" style="width:100%;border-radius:12px;margin-top:6px">'+
+      '<div class="small muted">'+(bd?((bd.weight?fmt1(bd.weight)+" kg":"")+(bd.waist?" · waist "+fmt1(bd.waist)+" cm":"")):"No measurement near this date")+'</div></div>';
+  }
+  $("cmpArea").innerHTML='<div class="grid2">'+side(a,"Before")+side(b,"After")+'</div>';
+}
+function deletePhoto(id){
+  state.photos=state.photos.filter(function(p){return p.id!==id});
+  if(selectedSendPhoto&&selectedSendPhoto.id===id)selectedSendPhoto=null;
+  save();renderAll();toast("Photo deleted");
+}
+
+/* ============ Send to Idris: photo + latest details ready to copy ============ */
+var selectedSendPhoto=null; /* {id?,img,date,view} — a new photo lives in memory only unless added to progress photos */
+var idrisDirty=false;
+function signed1(n){return (n>0?"+":"")+fmt1(n)}
+function buildIdrisSummary(){
+  var g=state.profile,today=todayISO();
+  var body=sortedBody();
+  var w=body.filter(function(b){return b.weight}),ws=body.filter(function(b){return b.waist});
+  var lines=[];
+  lines.push(selectedSendPhoto?
+    "Hi Idris, here is my photo and my latest details from the food and workout app. Please analyse the photo and adjust my food and training based on it:":
+    "Hi Idris, here are my latest details from the food and workout app (no photo this time). Please review them and adjust my food and training based on them:");
+  lines.push("");
+  lines.push("📅 Date: "+today);
+  lines.push("👤 Age: "+g.age+" · Height: about "+g.height+" cm");
+  if(selectedSendPhoto)
+    lines.push("📸 Attached photo: "+(selectedSendPhoto.date||today)+(selectedSendPhoto.view?" ("+VIEW_LABEL[selectedSendPhoto.view]+")":""));
+  if(w.length){
+    var lastW=w[w.length-1];
+    var w7=w.filter(function(b){return b.date>addDays(today,-7)&&b.date<=today});
+    var line="⚖️ Weight: "+fmt1(lastW.weight)+" kg ("+lastW.date+")";
+    if(w7.length)line+=" · last 7 days average: "+fmt1(avg(w7.map(function(b){return b.weight})))+" kg";
+    if(w.length>1)line+=" · change since the start ("+fmt1(w[0].weight)+" kg): "+signed1(lastW.weight-w[0].weight)+" kg";
+    lines.push(line);
+  }else lines.push("⚖️ Weight: not logged yet");
+  if(ws.length){
+    var lastWs=ws[ws.length-1];
+    var wline="📏 Waist: "+fmt1(lastWs.waist)+" cm ("+lastWs.date+") · goal about "+g.waistGoal+" cm";
+    if(ws.length>1)wline+=" · change since the start ("+fmt1(ws[0].waist)+" cm): "+signed1(lastWs.waist-ws[0].waist)+" cm";
+    lines.push(wline);
+  }
+  lines.push("🎯 My daily goals: "+fmt(g.kcal)+" kcal · protein "+g.protein+"g · carbs "+g.carbs+"g · fat "+g.fat+"g");
+  var days=[];for(var i=6;i>=0;i--)days.push(addDays(today,-i));
+  var logged=days.filter(function(d){return dayMeals(d).length});
+  if(logged.length){
+    var avgK=avg(logged.map(function(d){return dayTotals(d).k}));
+    var avgP=avg(logged.map(function(d){return dayTotals(d).p}));
+    lines.push("🍽️ Last 7 days ("+logged.length+" days logged): average "+fmt(avgK)+" kcal ("+fmt(avgK/g.kcal*100)+"% of goal) · average protein "+fmt(avgP)+"g ("+fmt(avgP/g.protein*100)+"% of goal)");
+  }else lines.push("🍽️ Last 7 days: no meals logged yet");
+  var r=remaining(today),t=r.consumed;
+  lines.push("📆 Today so far: I have eaten "+fmt(t.k)+" kcal, protein "+fmt(t.p)+"g, carbs "+fmt(t.c)+"g, fat "+fmt(t.f)+"g · left: "+fmt(r.k)+" kcal and "+fmt(Math.max(0,r.p))+"g protein");
+  var gs=gymSessions();
+  if(gs.length){
+    lines.push("🏋️ Recent workouts:");
+    gs.slice(-3).reverse().forEach(function(s){
+      var lifts=(s.entries||[]).map(function(e){
+        var top=e.sets.length?Math.max.apply(null,e.sets.map(function(x){return x.w})):0;
+        return e.exercise+" "+e.sets.map(function(x){return fmt1(x.w)+"×"+x.r}).join(", ")+(top?" (top weight "+fmt1(top)+" kg)":"");
+      }).join(" · ");
+      lines.push("• "+s.date+" — "+s.dayName+(lifts?": "+lifts:""));
+    });
+    var names={};
+    gs.forEach(function(s){(s.entries||[]).forEach(function(e){names[e.exercise]=1})});
+    var prs=Object.keys(names).map(function(n){return{name:n,pr:exercisePR(n)}})
+      .filter(function(x){return x.pr.max>0})
+      .sort(function(a,b){return b.pr.max-a.pr.max}).slice(0,5);
+    if(prs.length)
+      lines.push("🏆 My top weights (PRs): "+prs.map(function(x){return x.name+" "+fmt1(x.pr.max)+" kg"}).join(" · "));
+    var wk=gs.filter(function(s){return s.date>addDays(today,-7)&&s.date<=today}).length;
+    lines.push("📈 Workouts in the last 7 days: "+wk+" · total logged: "+gs.length+" (my split is Push/Pull/Legs)");
+  }else lines.push("🏋️ Training: no workouts logged yet (my split is Push/Pull/Legs)");
+  var dl=state.daily[today]||{};
+  var sleep=dl.sleep,water=dl.water;
+  if(sleep==null||!water){
+    Object.keys(state.daily).sort().reverse().forEach(function(d){
+      if(d>today)return;
+      if(sleep==null&&state.daily[d].sleep!=null)sleep=state.daily[d].sleep;
+      if(!water&&state.daily[d].water)water=state.daily[d].water;
+    });
+  }
+  var extra=[];
+  if(sleep!=null)extra.push("😴 Sleep: "+fmt1(sleep)+" hours");
+  if(water)extra.push("💧 Water: "+fmt(water)+" ml (goal "+fmt(g.waterGoal||3000)+" ml)");
+  if(extra.length)lines.push(extra.join(" · "));
+  lines.push("");
+  lines.push(selectedSendPhoto?
+    "Please look at the photo and tell me your observations on my physique, fat and muscle, and if my calories, protein or training need adjusting, tell me exactly what to change.":
+    "Please review the numbers and tell me if my calories, protein or training need adjusting, and exactly what to change.");
+  return lines.join("\n");
+}
+function renderSendPanel(){
+  var sel=$("sendSavedPhoto");
+  if(!sel)return;
+  var photos=state.photos.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  var current=selectedSendPhoto&&selectedSendPhoto.id?selectedSendPhoto.id:"";
+  sel.innerHTML='<option value="">— Choose a saved photo —</option>'+
+    photos.map(function(p){return '<option value="'+p.id+'">'+p.date+' — '+VIEW_LABEL[p.view]+'</option>'}).join("");
+  sel.value=current;
+  var prev=$("sendPhotoPreview");
+  if(selectedSendPhoto){
+    prev.innerHTML='<img class="send-photo-preview" src="'+selectedSendPhoto.img+'" alt="The photo you will send to Idris">'+
+      '<p class="small muted">Selected photo: '+(selectedSendPhoto.date||todayISO())+
+      (selectedSendPhoto.view?" ("+VIEW_LABEL[selectedSendPhoto.view]+")":"")+
+      (selectedSendPhoto.id?" — from your saved progress photos":" — a new photo, not saved in the app")+'</p>';
+  }else{
+    prev.innerHTML='<p class="small muted">You have not chosen a photo yet. Upload a new photo or pick one from your progress photos, or send the details on their own without a photo.</p>';
+  }
+  if(!idrisDirty)$("idrisSummary").value=buildIdrisSummary();
+  var canShare=!!(navigator.share);
+  $("shareHint").textContent=canShare?
+    "Your device supports sharing: tap \"Share photo + details\" and they will be sent together.":
+    "Direct sharing is not available in this browser, so follow the steps below: copy the details and paste them with the photo in the chat.";
+}
+function refreshIdrisSummary(){
+  idrisDirty=false;
+  $("idrisSummary").value=buildIdrisSummary();
+  toast("Details refreshed with your latest numbers 🔄");
+}
+function goSendIdris(){
+  goTab("body");
+  setTimeout(function(){$("sendIdrisCard").scrollIntoView({behavior:"smooth"})},60);
+}
+function sendPhotoToIdris(id){
+  var p=null;state.photos.forEach(function(x){if(x.id===id)p=x});
+  if(!p)return;
+  selectedSendPhoto={id:p.id,img:p.img,date:p.date,view:p.view};
+  idrisDirty=false;
+  renderSendPanel();
+  goSendIdris();
+}
+function onSendSavedPhoto(id){
+  if(!id){selectedSendPhoto=null;idrisDirty=false;renderSendPanel();return}
+  sendPhotoToIdris(id);
+}
+function onSendPhotoFile(input){
+  var f=input.files[0];if(!f)return;
+  compressPhoto(f,1200,.82,function(data){
+    selectedSendPhoto={id:null,img:data,date:todayISO(),view:null};
+    idrisDirty=false;
+    renderSendPanel();
+    toast("Photo ready 📸 Now copy the details and send them with it");
+  });
+  input.value="";
+}
+function copyIdrisSummary(){
+  var ta=$("idrisSummary");
+  var text=ta.value;
+  function done(){
+    var btn=$("copyIdrisBtn");
+    btn.textContent="✅ Copied! Paste it in your chat with Idris";
+    setTimeout(function(){btn.textContent="📋 Copy details"},3500);
+    toast("Details copied ✅ Paste them in your chat with Idris and attach the photo");
+  }
+  function fallback(){
+    ta.focus();ta.select();
+    try{
+      if(document.execCommand("copy"))done();
+      else toast("The whole text is selected — copy it from your keyboard");
+    }catch(e){toast("The whole text is selected — copy it from your keyboard")}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+function dataUrlToFile(dataUrl,name){
+  var parts=dataUrl.split(",");
+  var mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/jpeg";
+  var bin=atob(parts[1]),arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new File([arr],name,{type:mime});
+}
+function shareToIdris(){
+  var text=$("idrisSummary").value;
+  if(!navigator.share){
+    copyIdrisSummary();
+    toast("Direct sharing is not available here — I copied the details for you; paste them with the photo in the chat");
+    return;
+  }
+  var payload={title:"My photo and latest details for Idris",text:text};
+  if(selectedSendPhoto){
+    try{
+      var file=dataUrlToFile(selectedSendPhoto.img,"mohamed-progress-"+(selectedSendPhoto.date||todayISO())+".jpg");
+      if(navigator.canShare&&navigator.canShare({files:[file]}))payload.files=[file];
+    }catch(e){}
+  }
+  navigator.share(payload).then(function(){
+    toast("Done, Monsieur Mohamed 📤");
+  }).catch(function(err){
+    if(err&&err.name==="AbortError")return;
+    copyIdrisSummary();
+  });
+}
+function downloadSendPhoto(){
+  if(!selectedSendPhoto){toast("Choose a photo first, Monsieur Mohamed");return}
+  var a=document.createElement("a");
+  a.href=selectedSendPhoto.img;
+  a.download="mohamed-progress-"+(selectedSendPhoto.date||todayISO())+".jpg";
+  document.body.appendChild(a);a.click();a.remove();
+  toast("Photo downloaded ⬇️ Attach it with the details in the chat");
+}
+
+/* ============ Training: coach + programme + sessions ============ */
+function gymSessions(){return state.sessions.filter(function(s){return s.type==="gym"}).sort(function(a,b){return a.date<b.date?-1:1})}
+function lastPerformance(exName){
+  var found=null;
+  gymSessions().forEach(function(s){
+    (s.entries||[]).forEach(function(e){if(e.exercise===exName)found={date:s.date,sets:e.sets}});
+  });
+  return found;
+}
+function exercisePR(exName){
+  var best=0,best1rm=0;
+  gymSessions().forEach(function(s){(s.entries||[]).forEach(function(e){
+    if(e.exercise!==exName)return;
+    e.sets.forEach(function(st){
+      if(st.w>best)best=st.w;
+      var rm=st.w*(1+st.r/30);if(rm>best1rm)best1rm=rm;
+    });
+  })});
+  return{max:best,orm:best1rm};
+}
+function targetHint(ex){
+  var last=lastPerformance(ex.name);
+  if(!last||!last.sets.length)return"First time — start with a weight you can complete the reps with clean form.";
+  var top=last.sets.every(function(s){return s.r>=ex.repMax});
+  var maxW=Math.max.apply(null,last.sets.map(function(s){return s.w}));
+  if(top)return"Last time ("+last.date+") you hit "+ex.repMax+" reps on every set at "+fmt1(maxW)+" kg — add 2.5 kg today ⬆️";
+  return"Last time ("+last.date+") your top weight was "+fmt1(maxW)+" kg — keep the weight and add at least one rep.";
+}
+function plateauHints(){
+  var hints=[];
+  var names={};
+  state.program.forEach(function(d){d.exercises.forEach(function(e){names[e.name]=1})});
+  Object.keys(names).forEach(function(name){
+    var hist=[];
+    gymSessions().forEach(function(s){(s.entries||[]).forEach(function(e){
+      if(e.exercise===name&&e.sets.length)hist.push(Math.max.apply(null,e.sets.map(function(x){return x.w})));
+    })});
+    if(hist.length>=3){
+      var last3=hist.slice(-3);
+      if(last3[0]===last3[1]&&last3[1]===last3[2]&&last3[2]>0)
+        hints.push("\""+name+"\" has been stuck at "+fmt1(last3[2])+" kg for 3 workouts. Try: better sleep and food, or a one-week deload at 60% of the weight, then jump back up.");
+    }
+  });
+  return hints;
+}
+function suggestedDay(){
+  var gs=gymSessions();
+  if(!state.program.length)return null;
+  if(!gs.length)return{day:state.program[0],reason:"This is your first logged workout — start with "+state.program[0].name};
+  var last=gs[gs.length-1];
+  if(last.date===todayISO())return{day:null,reason:"You already trained today ("+last.dayName+"), champ 💪 Focus on protein and sleep; the next workout is tomorrow or the day after."};
+  var idx=-1;
+  state.program.forEach(function(d,i){if(d.name===last.dayName)idx=i});
+  var next=state.program[(idx+1)%state.program.length];
+  var gap=Math.round((new Date(todayISO())-new Date(last.date))/86400000);
+  return{day:next,reason:"Your last workout was "+last.dayName+" on "+last.date+" ("+gap+" day(s) ago). Next up is "+next.name+"."};
+}
+function renderGymCoach(){
+  var sug=suggestedDay();
+  var gs=gymSessions();
+  var thisWeek=gs.filter(function(s){return s.date>addDays(todayISO(),-7)}).length;
+  var h='<div class="who"><div class="avatar">🏋️</div><div><b>Your gym coach</b>'+
+    '<div class="small muted">Workouts in the last 7 days: '+thisWeek+' · total logged: '+gs.length+'</div></div></div>';
+  if(sug)h+="<p>"+esc(sug.reason)+"</p>";
+  if(sug&&sug.day){
+    h+="<h3>Today's targets for "+esc(sug.day.name)+":</h3>";
+    sug.day.exercises.forEach(function(ex){
+      h+='<div class="kv"><span>'+esc(ex.name)+' ('+ex.sets+'×'+ex.repMin+'–'+ex.repMax+')</span></div>'+
+        '<p class="small muted" style="margin:0 0 6px">'+esc(targetHint(ex))+'</p>';
+    });
+    h+='<button class="primary" style="width:100%" onclick="startSession(\''+sug.day.id+'\')">Start '+esc(sug.day.name)+' workout ▶️</button>';
+  }
+  plateauHints().forEach(function(p){h+='<div class="warn">'+esc(p)+"</div>"});
+  if(thisWeek>=3)h+='<div class="good">Strong week, Monsieur Mohamed — '+thisWeek+' workouts! This consistency is what will change how you look 🔥</div>';
+  else if(gs.length&&thisWeek===0)h+='<div class="warn">No workouts logged in the last 7 days. One workout today gets you back on track.</div>';
+  $("gymCoach").innerHTML=h;
+}
+function renderProgram(){
+  $("programArea").innerHTML=state.program.map(function(day,di){
+    var h='<div class="meal"><div class="row">'+
+      '<input class="grow" value="'+esc(day.name)+'" onchange="renameDay('+di+',this.value)" aria-label="Day name">'+
+      '<button class="fixed small-btn" onclick="moveDay('+di+',-1)" aria-label="Move day up">⬆</button>'+
+      '<button class="fixed small-btn" onclick="moveDay('+di+',1)" aria-label="Move day down">⬇</button>'+
+      '<button class="fixed small-btn danger" onclick="removeDay('+di+')">Delete day</button></div>';
+    day.exercises.forEach(function(ex,ei){
+      h+='<div class="ex-row"><input class="grow" value="'+esc(ex.name)+'" onchange="editEx('+di+','+ei+',\'name\',this.value)" aria-label="Exercise name">'+
+        '<input type="number" value="'+ex.sets+'" onchange="editEx('+di+','+ei+',\'sets\',this.value)" aria-label="Sets" title="Sets">'+
+        '<span class="small muted">×</span>'+
+        '<input type="number" value="'+ex.repMin+'" onchange="editEx('+di+','+ei+',\'repMin\',this.value)" aria-label="Minimum reps">'+
+        '<span class="small muted">–</span>'+
+        '<input type="number" value="'+ex.repMax+'" onchange="editEx('+di+','+ei+',\'repMax\',this.value)" aria-label="Maximum reps">'+
+        '<button class="small-btn" onclick="moveEx('+di+','+ei+',-1)" aria-label="Move up">⬆</button>'+
+        '<button class="small-btn" onclick="moveEx('+di+','+ei+',1)" aria-label="Move down">⬇</button>'+
+        '<button class="small-btn danger" onclick="removeEx('+di+','+ei+')" aria-label="Delete exercise">✕</button></div>';
+    });
+    h+='<div class="row"><input id="newEx'+di+'" placeholder="New exercise...">'+
+      '<button class="fixed primary" onclick="addEx('+di+')">+ Add exercise</button></div>';
+    h+='<button class="accent" style="width:100%;margin-top:8px" onclick="startSession(\''+day.id+'\')">Start '+esc(day.name)+'</button></div>';
+    return h;
+  }).join("")||'<p class="muted">No training days — add a day below.</p>';
+}
+function renameDay(di,v){state.program[di].name=v;save();renderAll()}
+function moveDay(di,dir){var j=di+dir;if(j<0||j>=state.program.length)return;var t=state.program[di];state.program[di]=state.program[j];state.program[j]=t;save();renderAll()}
+function removeDay(di){state.program.splice(di,1);save();renderAll()}
+function editEx(di,ei,field,v){
+  var ex=state.program[di].exercises[ei];
+  ex[field]=field==="name"?v:Math.max(1,parseInt(v)||1);
+  save();renderAll();
+}
+function moveEx(di,ei,dir){var arr=state.program[di].exercises,j=ei+dir;if(j<0||j>=arr.length)return;var t=arr[ei];arr[ei]=arr[j];arr[j]=t;save();renderAll()}
+function removeEx(di,ei){state.program[di].exercises.splice(ei,1);save();renderAll()}
+function addEx(di){
+  var v=$("newEx"+di).value.trim();if(!v)return;
+  state.program[di].exercises.push({id:uid(),name:v,sets:3,repMin:8,repMax:12});
+  save();renderAll();toast("Exercise added ✅");
+}
+function startSession(dayId){
+  var day=null;state.program.forEach(function(d){if(d.id===dayId)day=d});
+  if(!day)return;
+  activeSession={dayName:day.name,date:todayISO(),entries:day.exercises.map(function(ex){
+    var last=lastPerformance(ex.name);
+    var sets=[];
+    for(var i=0;i<ex.sets;i++){
+      var prev=last&&last.sets[i]?last.sets[i]:(last&&last.sets.length?last.sets[last.sets.length-1]:null);
+      var w=prev?prev.w:"";
+      if(last&&last.sets.length&&last.sets.every(function(s){return s.r>=ex.repMax})&&w!=="")w=+w+2.5;
+      sets.push({w:w,r:prev?prev.r:""});
+    }
+    return{exercise:ex.name,repMin:ex.repMin,repMax:ex.repMax,sets:sets,hint:targetHint(ex)};
+  })};
+  renderSession();
+  $("sessionCard").scrollIntoView({behavior:"smooth"});
+}
+function renderSession(){
+  var box=$("sessionArea");
+  if(!activeSession){
+    box.innerHTML='<p class="muted">Choose a day from the programme below or from the coach suggestion above, and log weight × reps for each set.</p>';
+      state.program.map(function(d){return '<button style="margin:4px" onclick="startSession(\''+d.id+'\')">'+esc(d.name)+'</button>'}).join("");
+    return;
+  }
+  var h='<div class="row"><div><b>'+esc(activeSession.dayName)+'</b></div>'+
+    '<div><label>Date</label><input type="date" id="sessDate" value="'+activeSession.date+'"></div></div>';
+  activeSession.entries.forEach(function(e,ei){
+    h+='<h3>'+esc(e.exercise)+' <span class="small muted">('+e.sets.length+'×'+e.repMin+'–'+e.repMax+')</span></h3>'+
+      '<p class="small muted">'+esc(e.hint)+'</p>'+
+      '<div class="set-grid small muted"><span>Set</span><span>Weight (kg)</span><span>Reps</span></div>';
+    e.sets.forEach(function(s,si){
+      h+='<div class="set-grid"><span>'+(si+1)+'</span>'+
+        '<input type="number" step="0.5" inputmode="decimal" value="'+s.w+'" aria-label="Weight, '+esc(e.exercise)+' set '+(si+1)+'" onchange="editSet('+ei+','+si+',\'w\',this.value)">'+
+        '<input type="number" inputmode="numeric" value="'+s.r+'" aria-label="Reps, '+esc(e.exercise)+' set '+(si+1)+'" onchange="editSet('+ei+','+si+',\'r\',this.value)"></div>';
+    });
+    h+='<button class="small-btn" onclick="addSet('+ei+')">+ Set</button>';
+  });
+  h+='<div class="row" style="margin-top:14px"><button class="primary" onclick="saveSession()">Save workout ✅</button>'+
+    '<button class="danger fixed" onclick="cancelSession()">Cancel</button></div>';
+  box.innerHTML=h;
+}
+function editSet(ei,si,field,v){activeSession.entries[ei].sets[si][field]=v===""?"":parseFloat(v)}
+function addSet(ei){activeSession.entries[ei].sets.push({w:"",r:""});renderSession()}
+function cancelSession(){activeSession=null;renderSession()}
+function saveSession(){
+  var entries=activeSession.entries.map(function(e){
+    return{exercise:e.exercise,sets:e.sets.filter(function(s){return s.w!==""&&s.r!==""})
+      .map(function(s){return{w:+s.w,r:+s.r}})};
+  }).filter(function(e){return e.sets.length});
+  if(!entries.length){toast("Log at least one set");return}
+  state.sessions.push({id:uid(),type:"gym",date:$("sessDate").value||todayISO(),
+    dayName:activeSession.dayName,entries:entries});
+  activeSession=null;save();renderAll();toast("Workout saved — well done, Monsieur Mohamed 🔥");
+}
+function renderProgress(){
+  var names={};
+  state.program.forEach(function(d){d.exercises.forEach(function(e){names[e.name]=1})});
+  gymSessions().forEach(function(s){(s.entries||[]).forEach(function(e){names[e.exercise]=1})});
+  var list=Object.keys(names);
+  var sel=$("exProgressSel"),old=sel.value;
+  sel.innerHTML=list.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join("");
+  if(list.indexOf(old)>=0)sel.value=old;
+  var name=sel.value;
+  if(!name){$("exProgress").innerHTML='<p class="muted">Add exercises to your programme first.</p>';return}
+  var points=[];
+  gymSessions().forEach(function(s){(s.entries||[]).forEach(function(e){
+    if(e.exercise===name&&e.sets.length)
+      points.push({d:s.date,v:Math.max.apply(null,e.sets.map(function(x){return x.w}))});
+  })});
+  var pr=exercisePR(name);
+  $("exProgress").innerHTML=
+    '<div class="grid2" style="margin:10px 0"><div class="stat"><b>'+(pr.max?fmt1(pr.max)+" kg":"—")+'</b><span>Top weight (PR)</span></div>'+
+    '<div class="stat"><b>'+(pr.orm?fmt1(pr.orm)+" kg":"—")+'</b><span>Estimated one-rep max</span></div></div>'+
+    (points.length?lineChart(points,null,"kg","var(--accent)"):'<p class="muted">You have not logged this exercise in a workout yet.</p>');
+}
+function renderSessionHistory(){
+  var all=state.sessions.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,20);
+  $("sessionHistory").innerHTML=all.length?all.map(function(s){
+    var desc="";
+    if(s.type==="gym")desc=(s.entries||[]).map(function(e){
+      return esc(e.exercise)+": "+e.sets.map(function(x){return fmt1(x.w)+"×"+x.r}) .join(", ");
+    }).join("<br>");
+    else if(s.type==="cardio")desc="Cardio "+(s.minutes||0)+" min"+(s.steps?" · "+fmt(s.steps)+" steps":"");
+    else if(s.type==="steps")desc=fmt(s.steps||0)+" steps";
+    else desc="Rest day 😴";
+    return '<div class="meal"><div class="row"><div><b>'+esc(s.dayName||({cardio:"Cardio",steps:"Steps",rest:"Rest"}[s.type]||s.type))+'</b> '+
+      '<span class="muted small">'+s.date+'</span><div class="small">'+desc+'</div></div>'+
+      '<button class="fixed small-btn danger" onclick="deleteSession(\''+s.id+'\')">Delete</button></div></div>';
+  }).join(""):'<p class="muted">No workouts logged yet.</p>';
+}
+function deleteSession(id){state.sessions=state.sessions.filter(function(s){return s.id!==id});save();renderAll()}
+function renderGym(){renderGymCoach();renderSession();renderProgram();renderProgress();renderSessionHistory()}
+
+/* ============ Settings & backup ============ */
+function renderSettings(){
+  var g=state.profile;
+  $("setAge").value=g.age;$("setHeight").value=g.height;$("setKcal").value=g.kcal;
+  $("setP").value=g.protein;$("setC").value=g.carbs;$("setF").value=g.fat;
+  $("setWaistGoal").value=g.waistGoal;$("setWater").value=g.waterGoal||3000;
+}
+function exportBackup(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="mohamed-tracker-backup-"+todayISO()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Backup exported ⬇️");
+}
+
+/* ============ Navigation & init ============ */
+function goTab(name){
+  document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+name)});
+  document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderAll(){renderHome();renderFood();renderBody();renderGym();renderSettings();renderSendPanel()}
+
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.addEventListener("click",function(){goTab(b.dataset.tab)});
+});
+$("dayPrev").addEventListener("click",function(){selectedDate=addDays(selectedDate,-1);renderHome()});
+$("dayNext").addEventListener("click",function(){selectedDate=addDays(selectedDate,1);renderHome()});
+$("dayToday").addEventListener("click",function(){selectedDate=todayISO();renderHome()});
+$("water250").addEventListener("click",function(){addWater(250)});
+$("water500").addEventListener("click",function(){addWater(500)});
+function addWater(ml){
+  if(!state.daily[selectedDate])state.daily[selectedDate]={};
+  state.daily[selectedDate].water=(state.daily[selectedDate].water||0)+ml;
+  save();renderHome();
+  if(state.daily[selectedDate].water>=(state.profile.waterGoal||3000))toast("You hit your water goal today 💧✅");
+}
+$("sleepSave").addEventListener("click",function(){
+  var v=parseFloat($("sleepInput").value);
+  if(isNaN(v))return;
+  if(!state.daily[selectedDate])state.daily[selectedDate]={};
+  state.daily[selectedDate].sleep=v;save();renderHome();
+  toast(v>=7?"Great sleep for recovery 😴✅":"That is little sleep — try to get to bed early tonight");
+});
+$("parseBtn").addEventListener("click",function(){
+  parsedItems=parseMealText($("mealText").value);
+  renderParsed();
+});
+$("photoInput").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  compressPhoto(f,800,.72,function(data){
+    pendingPhoto=data;
+    $("photoPreview").innerHTML='<img src="'+data+'" alt="Meal photo" style="max-width:100%;border-radius:12px;margin-top:8px">'+
+      '<p class="small muted">The photo will be saved with the first meal you log. Type its ingredients above and confirm the numbers yourself.</p>';
+  });
+});
+$("manSave").addEventListener("click",function(){
+  var name=$("manName").value.trim()||"Manual meal";
+  var t={k:+$("manKcal").value||0,p:+$("manP").value||0,c:+$("manC").value||0,f:+$("manF").value||0};
+  if(!t.k&&!t.p){toast("Enter at least the calories or the protein");return}
+  state.meals.push({id:uid(),date:selectedDate,name:name,fav:false,photo:pendingPhoto,
+    items:[{name:name,qty:1,unit:"meal",k:t.k,p:t.p,c:t.c,f:t.f}],totals:t});
+  pendingPhoto=null;$("photoPreview").innerHTML="";
+  ["manName","manKcal","manP","manC","manF"].forEach(function(id){$(id).value=""});
+  save();renderAll();toast("Meal saved ✅");goTab("home");
+});
+$("bodySave").addEventListener("click",function(){
+  var date=$("bodyDate").value||todayISO();
+  var w=parseFloat($("bodyWeight").value),ws=parseFloat($("bodyWaist").value);
+  if(isNaN(w)&&isNaN(ws)){toast("Enter your weight or waist");return}
+  var existing=null;
+  state.body.forEach(function(b){if(b.date===date)existing=b});
+  if(existing){if(!isNaN(w))existing.weight=w;if(!isNaN(ws))existing.waist=ws}
+  else state.body.push({id:uid(),date:date,weight:isNaN(w)?null:w,waist:isNaN(ws)?null:ws});
+  save();renderAll();toast("Measurement saved ✅");
+});
+$("progInput").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  compressPhoto(f,900,.72,function(data){
+    state.photos.push({id:uid(),date:$("progDate").value||todayISO(),view:$("progView").value,img:data});
+    save();renderAll();toast("Progress photo saved on your device 📸");
+  });
+  this.value="";
+});
+$("cmpA").addEventListener("change",renderCompare);
+$("cmpB").addEventListener("change",renderCompare);
+$("addDay").addEventListener("click",function(){
+  state.program.push({id:uid(),name:"New day",exercises:[]});save();renderAll();
+});
+$("cardioSave").addEventListener("click",function(){
+  state.sessions.push({id:uid(),type:$("cardioType").value,date:$("cardioDate").value||todayISO(),
+    minutes:+$("cardioMin").value||0,steps:+$("cardioSteps").value||0});
+  save();renderAll();toast("Saved ✅");
+});
+$("exProgressSel").addEventListener("change",renderProgress);
+$("settingsSave").addEventListener("click",function(){
+  var g=state.profile;
+  g.age=+$("setAge").value||g.age;g.height=+$("setHeight").value||g.height;
+  g.kcal=+$("setKcal").value||g.kcal;g.protein=+$("setP").value||g.protein;
+  g.carbs=+$("setC").value||g.carbs;g.fat=+$("setF").value||g.fat;
+  g.waistGoal=+$("setWaistGoal").value||g.waistGoal;g.waterGoal=+$("setWater").value||3000;
+  save();renderAll();toast("Goals saved ✅");
+});
+$("exportBtn").addEventListener("click",exportBackup);
+$("importInput").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(!data||!data.profile||!data.meals)throw new Error("bad");
+      $("importArea").innerHTML='<div class="warn">The file is valid and contains '+data.meals.length+' meals and '+(data.sessions||[]).length+
+        ' workouts. Importing will replace your current data.</div>'+
+        '<button class="accent" id="importConfirm">Yes, import and replace</button>';
+      $("importConfirm").addEventListener("click",function(){
+        state=data;if(!state.photos)state.photos=[];if(!state.daily)state.daily={};
+        save();renderAll();$("importArea").innerHTML="";toast("Data imported ✅");
+      });
+    }catch(e){$("importArea").innerHTML='<div class="warn">That file is not a valid backup from this app.</div>'}
+  };
+  reader.readAsText(f);
+  this.value="";
+});
+$("resetBtn").addEventListener("click",function(){
+  $("resetArea").innerHTML='<div class="warn">Are you sure? All your meals, measurements, workouts and photos on this device will be deleted.</div>'+
+    '<button class="danger" id="resetConfirm">Yes, delete everything</button>';
+  $("resetConfirm").addEventListener("click",function(){
+    state=seedState();save();renderAll();$("resetArea").innerHTML="";toast("Back to the starting point");
+  });
+});
+$("bodyDate").value=todayISO();
+$("progDate").value=todayISO();
+$("cardioDate").value=todayISO();
+renderAll();
+</script>
+</body>
+</html>
