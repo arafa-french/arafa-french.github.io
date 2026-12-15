@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Révision de français – 3ème Primaire</title>
+<link rel="icon" type="image/png" href="icon-arafa.png">
+<link rel="apple-touch-icon" href="icon-arafa.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -38,6 +40,8 @@ input[type=text]:focus{border-color:#5b9bf8}
   color:#fff;background:linear-gradient(180deg,#4f9bff,#2f7ae0);border:none;border-radius:20px;
   box-shadow:0 6px 0 #1f5cb4;cursor:pointer;font-family:inherit;letter-spacing:.4px}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #1f5cb4}
+.logo{display:block;width:68px;height:68px;object-fit:contain;margin:0 auto 12px;border-radius:18px}
+.logo.sm{width:46px;height:46px;margin-bottom:10px}
 .credit{margin-top:24px;text-align:center;font-size:15px;color:#6b8098;font-weight:700}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .back{background:#fff;border:3px solid #d7e4f5;border-radius:16px;min-width:64px;min-height:52px;
@@ -255,6 +259,7 @@ function home(){
   var avs="";
   for(var i=0;i<AV.length;i++){ avs+='<button class="av'+(S.av===i?" on":"")+'" data-av="'+i+'"><span style="font-size:30px">'+AV[i]+'</span><span class="nm">'+AVN[i]+'</span></button>'; }
   app.innerHTML='<div class="card">'
+   +'<img class="logo" src="icon-arafa.png" alt="Logo">'
    +'<div class="pill">École Primaire Internationale · 3ème Primaire</div>'
    +'<h1>Révision de français</h1>'
    +'<p class="sub">14 niveaux pour réviser les 15 pages de la fiche</p>'
@@ -387,6 +392,7 @@ function endLv(){
   var msg = st===3?"Parfait ! Tu maîtrises ce niveau." : st===2?"Très bien ! Encore un petit effort." : st===1?"Bien joué, tu progresses." :"Courage, essaie encore ce niveau.";
   var nx = (S.lv<LEVELS.length-1)?'<button class="big2 g" id="nx">Niveau suivant ›</button>':'';
   app.innerHTML='<div class="card center">'
+   +'<img class="logo sm" src="icon-arafa.png" alt="Logo">'
    +'<div class="pill">Niveau '+L.n+' terminé</div>'
    +'<h2>'+esc(L.t)+'</h2>'
    +'<div class="stars">'+stars+'</div>'
