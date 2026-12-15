@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Révision de français – 3ème Primaire</title>
+<link rel="icon" type="image/png" href="icon-arafa.png">
+<link rel="apple-touch-icon" href="icon-arafa.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif;
+  background:linear-gradient(160deg,#e8f3ff 0%,#fdf6e8 55%,#eafaf1 100%);
+  color:#243447;min-height:100vh;font-size:18px;line-height:1.45;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 10px 30px rgba(40,70,110,.13)}
+.pill{display:inline-block;background:#eaf1ff;color:#2c5aa0;border:2px solid #cfe0ff;
+  border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700;letter-spacing:.2px}
+h1{font-size:2rem;line-height:1.2;margin:16px 0 8px;color:#1c3f6e}
+.sub{font-size:1.05rem;color:#4a6076;margin:0 0 20px}
+label.fld{display:block;font-weight:700;margin:18px 0 8px;font-size:1.05rem;color:#1c3f6e}
+input[type=text]{width:100%;padding:16px 18px;font-size:1.15rem;border:3px solid #d7e4f5;
+  border-radius:16px;outline:none;font-family:inherit;background:#fbfdff}
+input[type=text]:focus{border-color:#5b9bf8}
+.avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.av{background:#f6f9ff;border:3px solid #dde8f7;border-radius:18px;padding:8px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:26px;min-height:74px;justify-content:center}
+.av span.nm{font-size:11px;color:#5d738c;font-weight:700}
+.av.on{border-color:#3f8cff;background:#e6f0ff;box-shadow:0 4px 0 #b9d5ff}
+.toggle{display:flex;align-items:center;gap:14px;margin-top:6px}
+.sw{width:76px;height:44px;border-radius:999px;background:#dbe4ee;border:none;position:relative;cursor:pointer;flex:0 0 auto}
+.sw:after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .18s}
+.sw.on{background:#48c78e}
+.sw.on:after{left:36px}
+.swlab{font-weight:700;color:#33506e}
+.big{display:block;width:100%;margin-top:26px;padding:20px;font-size:1.35rem;font-weight:800;
+  color:#fff;background:linear-gradient(180deg,#4f9bff,#2f7ae0);border:none;border-radius:20px;
+  box-shadow:0 6px 0 #1f5cb4;cursor:pointer;font-family:inherit;letter-spacing:.4px}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #1f5cb4}
+.logo{display:block;width:68px;height:68px;object-fit:contain;margin:0 auto 12px;border-radius:18px}
+.logo.sm{width:46px;height:46px;margin-bottom:10px}
+.credit{margin-top:24px;text-align:center;font-size:15px;color:#6b8098;font-weight:700}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{background:#fff;border:3px solid #d7e4f5;border-radius:16px;min-width:64px;min-height:52px;
+  font-size:1.3rem;cursor:pointer;color:#2c5aa0;font-family:inherit;font-weight:800}
+.prog{flex:1;height:18px;background:#e6edf6;border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ec9a0,#3fa97f);border-radius:999px;transition:width .3s}
+.lvtag{font-size:14px;font-weight:800;color:#2c5aa0;background:#eaf1ff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+h2{font-size:1.5rem;margin:6px 0 4px;color:#1c3f6e}
+.pg{font-size:14px;color:#6b8098;font-weight:700;margin:0 0 14px}
+.qtext{font-size:1.25rem;font-weight:700;margin:6px 0 16px;color:#22364d}
+.qtext .blank{display:inline-block;min-width:70px;border-bottom:3px solid #8fb8f0;text-align:center;color:#2f7ae0}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f7faff;
+  border:3px solid #dbe7f7;border-radius:18px;padding:16px 16px;font-size:1.15rem;font-weight:700;
+  color:#22364d;cursor:pointer;font-family:inherit;min-height:62px}
+.opt:active{transform:scale(.99)}
+.opt .lt{width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:#e4eefc;color:#2c5aa0;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800}
+.opt.ok{border-color:#48c78e;background:#e9fbf2}
+.opt.ok .lt{background:#48c78e;color:#fff}
+.opt.no{border-color:#f4a1a1;background:#fff0f0}
+.opt.no .lt{background:#f08a8a;color:#fff}
+.opt:disabled{opacity:1}
+.vfrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vfrow .opt{justify-content:center;font-size:1.3rem}
+.msg{min-height:34px;margin-top:16px;font-size:1.1rem;font-weight:800}
+.msg.good{color:#2f9e6d}
+.msg.bad{color:#d96464}
+.tokens{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.tok{background:#fff;border:3px solid #cfe0ff;border-radius:14px;padding:12px 14px;font-size:1.1rem;
+  font-weight:700;color:#22364d;cursor:pointer;font-family:inherit}
+.tok.used{opacity:.35}
+.slot{min-height:64px;border:3px dashed #b9cfe8;border-radius:16px;padding:10px 12px;display:flex;
+  flex-wrap:wrap;gap:8px;align-items:center;background:#fbfdff;margin-bottom:14px}
+.slot .tok{border-style:solid}
+.center{text-align:center}
+.big2{display:inline-block;padding:16px 26px;font-size:1.15rem;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#4f9bff,#2f7ae0);border:none;border-radius:18px;
+  box-shadow:0 5px 0 #1f5cb4;cursor:pointer;font-family:inherit;margin:8px 6px 0}
+.big2.g{background:linear-gradient(180deg,#5ed3a2,#37a97c);box-shadow:0 5px 0 #25845f}
+.stars{font-size:2.6rem;letter-spacing:6px;margin:10px 0}
+.recap{text-align:left;background:#f7faff;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:1rem}
+.recap div{padding:5px 0;border-bottom:1px dashed #dbe7f7}
+.recap div:last-child{border:none}
+.recap b{color:#2f7ae0}
+.lvgrid{display:grid;gap:12px;margin-top:8px}
+.lvbtn{display:flex;align-items:center;gap:14px;background:#f7faff;border:3px solid #dbe7f7;border-radius:18px;
+  padding:14px;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+.lvbtn .num{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:#2f7ae0;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.lvbtn.done .num{background:#48c78e}
+.lvbtn .tt{font-weight:800;color:#22364d;font-size:1.05rem;display:block}
+.lvbtn .pp{font-size:13px;color:#6b8098;font-weight:700}
+.txtbox{background:#f7faff;border-left:6px solid #9cc4f5;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:1.08rem}
+.txth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.txth b{color:#1c3f6e;font-size:1rem}
+.txbtn{background:#eaf1ff;border:2px solid #cfe0ff;border-radius:12px;padding:8px 12px;font-size:.92rem;
+  font-weight:800;color:#2c5aa0;font-family:inherit;cursor:pointer;min-height:40px}
+.txtbody{max-height:32vh;overflow:auto;line-height:1.5;color:#2b3f57}
+.txtbody.off{display:none}
+.txtbox b{color:#1c3f6e}
+.hint{font-size:14px;color:#6b8098;margin-top:10px}
+@media(min-width:640px){.avatars{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var AV = ["\u{1F98A}","\u{1F43C}","\u{1F42F}","\u{1F438}","\u{1F984}","\u{1F427}","\u{1F419}","\u{1F98B}"];
+var AVN = ["Renard","Ours","Tigre","Grenouille","Licorne","Pingouin","Pieuvre","Papillon"];
+
+var LEVELS = [
+{n:1,t:"Dans la cour",p:"Page 2",x:"Je m'appelle David. Je suis un garçon. J'ai neuf ans. J'habite au Caire. Je suis un élève en 3ème primaire. J'ai un ami, c'est Omar.",qs:[
+ {t:"qcm",q:"Comment s'appelle le garçon ?",o:["David","Omar","Karim"],a:0},
+ {t:"qcm",q:"Quel âge a-t-il ?",o:["huit ans","neuf ans","dix ans"],a:1},
+ {t:"qcm",q:"Où habite David ?",o:["Au Caire","À Paris","En France"],a:0},
+ {t:"qcm",q:"David est en ...",o:["5ème","3ème","4ème"],a:1},
+ {t:"qcm",q:"L'ami de David s'appelle ...",o:["Omar","Karim","Ali"],a:0},
+ {t:"vf",q:"David habite en France.",a:false},
+ {t:"vf",q:"Il est un élève.",a:true}
+]},
+{n:2,t:"La carte d'identité",p:"Page 3",x:"Carte 1 : Je m'appelle Pierre Jean. J'ai huit ans. Je suis en 3ème primaire. J'habite au Caire.  •  Carte 2 : Je m'appelle Peter George. J'ai neuf ans. Je suis en 4ème primaire. J'habite à Paris.",qs:[
+ {t:"qcm",q:"Pierre Jean a ...",o:["huit ans","neuf ans","dix ans"],a:0},
+ {t:"qcm",q:"Pierre Jean est en ... primaire.",o:["3ème","4ème","5ème"],a:0},
+ {t:"qcm",q:"Pierre Jean habite ...",o:["au Caire","à Paris","à Rome"],a:0},
+ {t:"qcm",q:"Peter George a ...",o:["huit ans","neuf ans","dix ans"],a:1},
+ {t:"qcm",q:"Peter George est en ... primaire.",o:["3ème","4ème","5ème"],a:1},
+ {t:"qcm",q:"Peter George habite ...",o:["à Paris","au Caire","à Rome"],a:0},
+ {t:"vf",q:"Peter George a huit ans.",a:false}
+]},
+{n:3,t:"Le verbe être",p:"Page 4",qs:[
+ {t:"fill",q:"Ils ___ élèves.",o:["est","sont","sommes"],a:1},
+ {t:"fill",q:"Nous ___ en classe.",o:["sommes","êtes","es"],a:0},
+ {t:"fill",q:"Tu ___ un pilote.",o:["es","suis","est"],a:0},
+ {t:"fill",q:"Nancy ___ professeur.",o:["a","est","ont"],a:1},
+ {t:"fill",q:"Ali et Karim ___ des amis.",o:["sont","ont","est"],a:0},
+ {t:"fill",q:"Je ___ française.",o:["suis","ai","es"],a:0},
+ {t:"fill",q:"Vous ___ en 5ème primaire.",o:["sommes","êtes","es"],a:1},
+ {t:"fill",q:"Il ___ un garçon intelligent.",o:["a","est","ont"],a:1}
+]},
+{n:4,t:"Je conjugue être",p:"Page 4",qs:[
+ {t:"fill",q:"Je ___",o:["suis","es","est"],a:0},
+ {t:"fill",q:"Tu ___",o:["es","suis","sommes"],a:0},
+ {t:"fill",q:"Il / elle ___",o:["est","es","sont"],a:0},
+ {t:"fill",q:"Nous ___",o:["sommes","êtes","sont"],a:0},
+ {t:"fill",q:"Vous ___",o:["êtes","sommes","es"],a:0},
+ {t:"fill",q:"Ils / elles ___",o:["sont","est","êtes"],a:0}
+]},
+{n:5,t:"C'est ma classe",p:"Page 5",x:"C'est ma classe. Ma classe est grande et propre. Dans ma classe, il y a un tableau, un bureau, des chaises et des bancs. Sur le bureau, il y a des livres et des cahiers. Le mur de la classe est blanc.",qs:[
+ {t:"qcm",q:"Comment est la classe ?",o:["grande et propre","petite et sale","grande et sale"],a:0},
+ {t:"qcm",q:"Qu'est-ce qu'il y a dans la classe ?",o:["un tableau et un bureau","un lit et une commode","une table et un buffet"],a:0},
+ {t:"qcm",q:"Le mur de la classe est ...",o:["blanc","beige","bleu"],a:0},
+ {t:"qcm",q:"Donne deux adjectifs du texte.",o:["grande, propre","tableau, bureau","livres, cahiers"],a:0},
+ {t:"vf",q:"La classe n'est pas sale.",a:true},
+ {t:"vf",q:"Sur le bureau, il y a un ordinateur.",a:false},
+ {t:"vf",q:"La classe est grande.",a:true}
+]},
+{n:6,t:"Les objets de la classe",p:"Pages 6 et 7",qs:[
+ {t:"fill",q:"___ règle",o:["un","une","des"],a:1},
+ {t:"fill",q:"___ stylo",o:["un","une","des"],a:0},
+ {t:"fill",q:"___ crayon",o:["un","une","des"],a:0},
+ {t:"fill",q:"___ gomme",o:["un","une","des"],a:1},
+ {t:"fill",q:"___ ciseaux",o:["un","une","des"],a:2},
+ {t:"fill",q:"___ cartable",o:["un","une","des"],a:0},
+ {t:"qcm",q:"Dans la trousse, il y a ...",o:["un stylo, un crayon et une règle","un lit et une commode","une table et des chaises"],a:0},
+ {t:"qcm",q:"Pour effacer, j'utilise ...",o:["une gomme","un cartable","une règle"],a:0}
+]},
+{n:7,t:"Un, une, des",p:"Page 8",qs:[
+ {t:"fill",q:"Sur le bureau, il y a ___ ordinateur.",o:["un","une","des"],a:0},
+ {t:"fill",q:"Dans le cartable, il y a ___ livres.",o:["un","une","des"],a:2},
+ {t:"fill",q:"Dans la classe, il y a ___ porte.",o:["un","une","des"],a:1},
+ {t:"fill",q:"Dans la classe, il y a ___ fenêtre.",o:["un","une","des"],a:1},
+ {t:"fill",q:"Dans la classe, il y a ___ bancs.",o:["un","une","des"],a:2},
+ {t:"fill",q:"Dans la trousse, il y a ___ stylos et ___ crayons.",o:["des ... des","un ... un","une ... une"],a:0},
+ {t:"qcm",q:"Un, c'est ...",o:["masculin singulier","féminin singulier","pluriel"],a:0},
+ {t:"qcm",q:"Des, c'est ...",o:["le pluriel","le féminin singulier","le masculin singulier"],a:0}
+]},
+{n:8,t:"C'est ou ce sont",p:"Page 8",qs:[
+ {t:"fill",q:"___ un ordinateur.",o:["C'est","Ce sont"],a:0},
+ {t:"fill",q:"___ des bancs.",o:["C'est","Ce sont"],a:1},
+ {t:"fill",q:"___ une gomme.",o:["C'est","Ce sont"],a:0},
+ {t:"fill",q:"___ des élèves.",o:["C'est","Ce sont"],a:1},
+ {t:"fill",q:"___ un livre.",o:["C'est","Ce sont"],a:0},
+ {t:"fill",q:"___ des cahiers.",o:["C'est","Ce sont"],a:1}
+]},
+{n:9,t:"Ma chambre à coucher",p:"Page 9",x:"Ma chambre est grande et propre. Dans ma chambre, il y a un lit, une couverture, un tapis, une commode et des rideaux. Sur le lit, il y a une couverture. La couverture est bleue. Sur la commode, il y a un réveil.",qs:[
+ {t:"qcm",q:"Comment est la chambre ?",o:["grande et propre","petite et sale","grande et sale"],a:0},
+ {t:"qcm",q:"Sur la commode, il y a ...",o:["une lampe","un réveil","un ordinateur"],a:1},
+ {t:"qcm",q:"La couverture est ...",o:["bleue","orange","grise"],a:0},
+ {t:"qcm",q:"Qu'est-ce qu'il y a dans la chambre ?",o:["un lit, une couverture, un tapis, une commode, des rideaux","un tableau, un bureau, des bancs","une table, un buffet, des assiettes"],a:0},
+ {t:"vf",q:"Dans la chambre, il y a un lit et une couverture.",a:true},
+ {t:"vf",q:"La couverture est orange.",a:false},
+ {t:"vf",q:"Ma chambre à coucher est large.",a:true}
+]},
+{n:10,t:"Les objets de la chambre",p:"Page 10",qs:[
+ {t:"fill",q:"C'est ___ armoire.",o:["un","une","des"],a:1},
+ {t:"fill",q:"C'est ___ lit.",o:["un","une","des"],a:0},
+ {t:"fill",q:"C'est ___ lampe.",o:["un","une","des"],a:1},
+ {t:"fill",q:"C'est ___ commode.",o:["un","une","des"],a:1},
+ {t:"fill",q:"C'est ___ couverture.",o:["un","une","des"],a:1},
+ {t:"qcm",q:"Je mets mes parfums sur ...",o:["la coiffeuse","le tapis","le coussin"],a:0},
+ {t:"qcm",q:"Le coussin est ...",o:["confortable et douillet","grand et propre","blanc et bleu"],a:0}
+]},
+{n:11,t:"Devine l'objet",p:"Page 11",qs:[
+ {t:"fill",q:"On dort dedans. C'est ___ lit.",o:["un","une","des"],a:0},
+ {t:"fill",q:"On met les vêtements dedans. C'est ___ armoire.",o:["un","une","des"],a:1},
+ {t:"fill",q:"Ça sonne le matin. C'est ___ réveil.",o:["un","une","des"],a:0},
+ {t:"fill",q:"Ça éclaire la chambre. C'est ___ lampe.",o:["un","une","des"],a:1},
+ {t:"fill",q:"On dort dessous. C'est ___ couverture.",o:["un","une","des"],a:1},
+ {t:"fill",q:"On pose les parfums dessus. C'est ___ coiffeuse.",o:["un","une","des"],a:1},
+ {t:"fill",q:"On regarde les dessins animés. C'est ___ télé.",o:["un","une","des"],a:1},
+ {t:"fill",q:"Le meuble à tiroirs de la chambre. C'est ___ commode.",o:["un","une","des"],a:1}
+]},
+{n:12,t:"Le, la, l', les",p:"Page 12",qs:[
+ {t:"fill",q:"___ lampe est sur la commode.",o:["le","la","l'","les"],a:1},
+ {t:"fill",q:"Les vêtements sont dans ___ armoire.",o:["le","la","l'","les"],a:2},
+ {t:"fill",q:"___ rideaux de ma chambre sont beiges.",o:["le","la","l'","les"],a:3},
+ {t:"fill",q:"___ télé est dans la chambre à coucher.",o:["le","la","l'","les"],a:1},
+ {t:"fill",q:"___ couverture est sur le lit.",o:["le","la","l'","les"],a:1},
+ {t:"fill",q:"Dans la classe, il y a ___ tableau.",o:["le","la","l'","les"],a:0},
+ {t:"qcm",q:"On écrit l' devant ...",o:["les voyelles","les pluriels","les verbes"],a:0},
+ {t:"qcm",q:"Les, c'est ...",o:["le pluriel","le féminin singulier","le masculin singulier"],a:0}
+]},
+{n:13,t:"Remets la phrase en ordre",p:"Page 12",qs:[
+ {t:"ord",q:"Remets les mots dans l'ordre.",w:["la classe","grande","est"],a:"la classe est grande"},
+ {t:"ord",q:"Remets les mots dans l'ordre.",w:["petite","la chambre à manger","est"],a:"la chambre à manger est petite"},
+ {t:"ord",q:"Remets les mots dans l'ordre.",w:["est","la chambre à coucher","propre"],a:"la chambre à coucher est propre"},
+ {t:"fill",q:"___ des coussins.",o:["C'est","Ce sont"],a:1},
+ {t:"fill",q:"___ une lampe.",o:["C'est","Ce sont"],a:0},
+ {t:"fill",q:"___ des rideaux.",o:["C'est","Ce sont"],a:1},
+ {t:"fill",q:"___ un lit.",o:["C'est","Ce sont"],a:0}
+]},
+{n:14,t:"La salle à manger",p:"Pages 13, 14 et 15",x:"La salle à manger est grande. Dans la salle à manger, il y a une table et des chaises. Sur la table, il y a une nappe et un vase. Il y a aussi un buffet pour ranger les assiettes et les verres.",qs:[
+ {t:"qcm",q:"Dans la salle à manger, il y a ...",o:["une table et des chaises","un lit et une commode","un tableau et des bancs"],a:0},
+ {t:"qcm",q:"La salle à manger est la pièce où ...",o:["on dort","on mange","on joue"],a:1},
+ {t:"qcm",q:"Que met-on sur la table ?",o:["une nappe et un vase","une couverture et un coussin","un cartable et une trousse"],a:0},
+ {t:"qcm",q:"Où range-t-on les assiettes et les verres ?",o:["dans le buffet","sur le lit","dans le cartable"],a:0},
+ {t:"vf",q:"On met la nappe sous la table.",a:false},
+ {t:"vf",q:"On range les assiettes et les verres dans le buffet.",a:true},
+ {t:"vf",q:"Il y a une lampe dans la salle à manger.",a:false},
+ {t:"fill",q:"___ une peinture.",o:["C'est","Ce sont"],a:0},
+ {t:"fill",q:"___ des assiettes.",o:["C'est","Ce sont"],a:1},
+ {t:"fill",q:"On mange la soupe avec ___ cuillère.",o:["un","une","des"],a:1},
+ {t:"fill",q:"On coupe avec ___ couteau.",o:["un","une","des"],a:0},
+ {t:"fill",q:"On boit dans ___ verre.",o:["un","une","des"],a:0}
+]}
+];
+var S={name:"",av:0,snd:true,done:{},lv:0,qi:0,right:0,first:true,slot:[],picked:null};
+var AC=null;
+function tone(f,d,t){ if(!S.snd) return; try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+  var o=AC.createOscillator(),g=AC.createGain(); o.type=t||"sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.14,AC.currentTime); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d);}catch(e){} }
+function good(){ tone(660,.14); setTimeout(function(){tone(880,.18);},130); }
+function bad(){ tone(200,.22,"triangle"); }
+function tapS(){ tone(520,.06); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var app=document.getElementById("app");
+
+function home(){
+  var avs="";
+  for(var i=0;i<AV.length;i++){ avs+='<button class="av'+(S.av===i?" on":"")+'" data-av="'+i+'"><span style="font-size:30px">'+AV[i]+'</span><span class="nm">'+AVN[i]+'</span></button>'; }
+  app.innerHTML='<div class="card">'
+   +'<img class="logo" src="icon-arafa.png" alt="Logo">'
+   +'<div class="pill">École Prime Internationale · 3ème Primaire</div>'
+   +'<h1>Révision de français</h1>'
+   +'<p class="sub">14 niveaux pour réviser les 15 pages de la fiche</p>'
+   +'<label class="fld" for="nm">Comment tu t\'appelles ?</label>'
+   +'<input id="nm" type="text" placeholder="Ton prénom" maxlength="20" value="'+esc(S.name)+'">'
+   +'<label class="fld">Choisis ton avatar</label>'
+   +'<div class="avatars">'+avs+'</div>'
+   +'<label class="fld">Sons du jeu</label>'
+   +'<div class="toggle"><button class="sw'+(S.snd?" on":"")+'" id="sw" aria-label="Sons du jeu"></button>'
+   +'<span class="swlab" id="swlab">'+(S.snd?"Activés":"Coupés")+'</span></div>'
+   +'<button class="big" id="go">Commencer</button>'
+   +'<div class="credit">مسيو محمد عرفة - Département Français</div>'
+   +'</div>';
+  var nm=document.getElementById("nm");
+  nm.addEventListener("input",function(){S.name=nm.value;});
+  var btns=app.querySelectorAll("[data-av]");
+  for(var j=0;j<btns.length;j++) btns[j].addEventListener("click",function(){ S.av=parseInt(this.getAttribute("data-av"),10); tapS();
+    var all=app.querySelectorAll("[data-av]"); for(var k=0;k<all.length;k++) all[k].classList.remove("on"); this.classList.add("on"); });
+  document.getElementById("sw").addEventListener("click",function(){ S.snd=!S.snd; this.classList.toggle("on",S.snd);
+    document.getElementById("swlab").textContent=S.snd?"Activés":"Coupés"; if(S.snd) tapS(); });
+  document.getElementById("go").addEventListener("click",function(){ tapS(); S.name=(S.name||"").trim(); list(); });
+}
+
+function list(){
+  var g="";
+  for(var i=0;i<LEVELS.length;i++){ var L=LEVELS[i],d=S.done[L.n];
+    g+='<button class="lvbtn'+(d!==undefined?" done":"")+'" data-lv="'+i+'"><span class="num">'+(d!==undefined?"✓":L.n)+'</span>'
+      +'<span><span class="tt">'+esc(L.t)+'</span><span class="pp">'+esc(L.p)+' · '+L.qs.length+' questions</span></span></button>'; }
+  app.innerHTML='<div class="card"><div class="bar"><button class="back" id="bk">‹</button>'
+   +'<div class="lvtag">14 niveaux</div></div>'
+   +'<h2>'+(S.name?esc(S.name)+", choisis ton niveau":'Choisis ton niveau')+'</h2>'
+   +'<p class="pg">Les niveaux suivent les pages de la fiche, du plus facile au plus difficile.</p>'
+   +'<div class="lvgrid">'+g+'</div></div>';
+  document.getElementById("bk").addEventListener("click",function(){ tapS(); home(); });
+  var bs=app.querySelectorAll("[data-lv]");
+  for(var j=0;j<bs.length;j++) bs[j].addEventListener("click",function(){ tapS(); startLv(parseInt(this.getAttribute("data-lv"),10)); });
+}
+
+function startLv(i){ S.lv=i; S.qi=0; S.right=0; q(); }
+
+function q(){
+  var L=LEVELS[S.lv], Q=L.qs[S.qi];
+  var head='<div class="bar"><button class="back" id="bk">‹</button>'
+    +'<div class="prog"><i style="width:'+Math.round(S.qi/L.qs.length*100)+'%"></i></div>'
+    +'<div class="lvtag">Niveau '+L.n+'</div></div>';
+  var body='<h2>'+esc(L.t)+'</h2><p class="pg">'+esc(L.p)+' · Question '+(S.qi+1)+' sur '+L.qs.length+'</p>';
+  if(L.x){ body+='<div class="txtbox"><div class="txth"><b>Lis le texte</b><button class="txbtn" id="tg">Cacher</button></div><div class="txtbody" id="tb">'+esc(L.x)+'</div></div>'; }
+  var qt=esc(Q.q);
+  if(Q.t==="fill"){ qt=qt.replace("___","<span class=\"blank\">?</span>"); }
+  body+='<div class="qtext">'+qt+'</div>';
+  if(Q.t==="ord"){
+    var toks="";
+    for(var i=0;i<Q.w.length;i++) toks+='<button class="tok" data-t="'+i+'">'+esc(Q.w[i])+'</button>';
+    body+='<div class="slot" id="slot"><span style="color:#93a9c0;font-size:15px">Touche les mots dans l\'ordre</span></div>'
+      +'<div class="tokens" id="toks">'+toks+'</div>'
+      +'<button class="big2" id="chk">Vérifier</button>';
+  } else if(Q.t==="vf"){
+    body+='<div class="vfrow"><button class="opt" data-o="1"><span class="lt">✓</span>Vrai</button>'
+      +'<button class="opt" data-o="0"><span class="lt">✗</span>Faux</button></div>';
+  } else {
+    var opts="",lt=["A","B","C","D"];
+    for(var k=0;k<Q.o.length;k++) opts+='<button class="opt" data-o="'+k+'"><span class="lt">'+lt[k]+'</span>'+esc(Q.o[k])+'</button>';
+    body+='<div class="opts">'+opts+'</div>';
+  }
+  body+='<div class="msg" id="msg"></div>';
+  app.innerHTML='<div class="card">'+head+body+'</div>';
+  S.first=true; S.slot=[]; S.picked=null;
+  document.getElementById("bk").addEventListener("click",function(){ tapS(); list(); });
+  if(L.x){ var tg=document.getElementById("tg"); tg.addEventListener("click",function(){ var tb=document.getElementById("tb"); var off=tb.classList.toggle("off"); this.textContent=off?"Montrer":"Cacher"; tapS(); }); }
+  if(Q.t==="ord") wireOrd(Q); else wireOpt(Q);
+}
+
+function wireOpt(Q){
+  var bs=app.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){
+    if(this.disabled) return;
+    var pick=parseInt(this.getAttribute("data-o"),10);
+    var ok = (Q.t==="vf") ? ((pick===1)===Q.a) : (pick===Q.a);
+    var m=document.getElementById("msg");
+    if(ok){ this.classList.add("ok"); good(); m.className="msg good"; m.textContent="Bravo !"; 
+      if(S.first) S.right++;
+      S.first=false;
+      var all=app.querySelectorAll(".opt"); for(var k=0;k<all.length;k++) all[k].disabled=true;
+      setTimeout(next,750);
+    } else { this.classList.add("no"); this.disabled=true; bad(); m.className="msg bad"; m.textContent="Presque ! Essaie encore."; S.first=false; }
+  });
+}
+
+function wireOrd(Q){
+  var toks=app.querySelectorAll("#toks .tok");
+  for(var i=0;i<toks.length;i++) toks[i].addEventListener("click",function(){
+    if(this.classList.contains("used")) return;
+    var idx=parseInt(this.getAttribute("data-t"),10);
+    S.slot.push(idx); this.classList.add("used"); tapS(); drawSlot(Q);
+  });
+  document.getElementById("chk").addEventListener("click",function(){
+    var m=document.getElementById("msg");
+    var s=S.slot.map(function(i){return Q.w[i];}).join(" ").toLowerCase().replace(/\s+/g," ").trim();
+    if(s===Q.a){ good(); m.className="msg good"; m.textContent="Bravo ! "+Q.a.charAt(0).toUpperCase()+Q.a.slice(1)+".";
+      if(S.first) S.right++; S.first=false; setTimeout(next,900);
+    } else { bad(); m.className="msg bad"; m.textContent="Essaie encore : remets les mots dans l'ordre."; S.first=false;
+      S.slot=[]; var t=app.querySelectorAll("#toks .tok"); for(var k=0;k<t.length;k++) t[k].classList.remove("used"); drawSlot(Q); }
+  });
+}
+
+function drawSlot(Q){
+  var sl=document.getElementById("slot");
+  if(!S.slot.length){ sl.innerHTML='<span style="color:#93a9c0;font-size:15px">Touche les mots dans l\'ordre</span>'; return; }
+  var h="";
+  for(var i=0;i<S.slot.length;i++) h+='<button class="tok" data-r="'+i+'">'+esc(Q.w[S.slot[i]])+'</button>';
+  sl.innerHTML=h;
+  var rs=sl.querySelectorAll("[data-r]");
+  for(var j=0;j<rs.length;j++) rs[j].addEventListener("click",function(){
+    var r=parseInt(this.getAttribute("data-r"),10);
+    var removed=S.slot.splice(r,1)[0];
+    var t=app.querySelectorAll("#toks .tok"); for(var k=0;k<t.length;k++){ if(parseInt(t[k].getAttribute("data-t"),10)===removed) t[k].classList.remove("used"); }
+    tapS(); drawSlot(Q);
+  });
+}
+
+function next(){
+  S.qi++;
+  if(S.qi<LEVELS[S.lv].qs.length){ q(); return; }
+  endLv();
+}
+
+function endLv(){
+  var L=LEVELS[S.lv], tot=L.qs.length, r=S.right;
+  var st = (r===tot)?3 : (r>=Math.ceil(tot*0.6)?2 : (r>0?1:0));
+  var stars=""; for(var i=0;i<3;i++) stars+='<span style="opacity:'+(i<st?1:.22)+'">★</span>';
+  var prev=S.done[L.n]; if(prev===undefined || r>prev) S.done[L.n]=r;
+  var msg = st===3?"Parfait ! Tu maîtrises ce niveau." : st===2?"Très bien ! Encore un petit effort." : st===1?"Bien joué, tu progresses." :"Courage, essaie encore ce niveau.";
+  var nx = (S.lv<LEVELS.length-1)?'<button class="big2 g" id="nx">Niveau suivant ›</button>':'';
+  app.innerHTML='<div class="card center">'
+   +'<img class="logo sm" src="icon-arafa.png" alt="Logo">'
+   +'<div class="pill">Niveau '+L.n+' terminé</div>'
+   +'<h2>'+esc(L.t)+'</h2>'
+   +'<div class="stars">'+stars+'</div>'
+   +'<div class="qtext" style="text-align:center">'+r+' / '+tot+' bonnes réponses</div>'
+   +'<p class="sub">'+msg+'</p>'
+   +nx+'<button class="big2" id="rl">Recommencer</button>'
+   +'<div style="margin-top:16px"><button class="big2" id="bk2" style="background:linear-gradient(180deg,#9db4cf,#7d95b3);box-shadow:0 5px 0 #63798f">Tous les niveaux</button></div>'
+   +'<div class="credit">مسيو محمد عرفة - Département Français</div></div>';
+  if(st>=2) good(); else bad();
+  document.getElementById("rl").addEventListener("click",function(){ tapS(); startLv(S.lv); });
+  document.getElementById("bk2").addEventListener("click",function(){ tapS(); list(); });
+  if(nx) document.getElementById("nx").addEventListener("click",function(){ tapS(); startLv(S.lv+1); });
+}
+
+home();
+</script>
+</body>
+</html>
