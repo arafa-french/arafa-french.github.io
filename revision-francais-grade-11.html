@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Révision de français – Grade 11</title>
+<link rel="icon" type="image/png" href="icon-arafa.png">
+<link rel="apple-touch-icon" href="icon-arafa.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif;
+  background:linear-gradient(160deg,#e8f3ff 0%,#fdf6e8 55%,#eafaf1 100%);
+  color:#243447;min-height:100vh;font-size:18px;line-height:1.45;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 10px 30px rgba(40,70,110,.13)}
+.pill{display:inline-block;background:#eaf1ff;color:#2c5aa0;border:2px solid #cfe0ff;
+  border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700;letter-spacing:.2px}
+h1{font-size:2rem;line-height:1.2;margin:16px 0 8px;color:#1c3f6e}
+.sub{font-size:1.05rem;color:#4a6076;margin:0 0 20px}
+label.fld{display:block;font-weight:700;margin:18px 0 8px;font-size:1.05rem;color:#1c3f6e}
+input[type=text]{width:100%;padding:16px 18px;font-size:1.15rem;border:3px solid #d7e4f5;
+  border-radius:16px;outline:none;font-family:inherit;background:#fbfdff}
+input[type=text]:focus{border-color:#5b9bf8}
+.avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.av{background:#f6f9ff;border:3px solid #dde8f7;border-radius:18px;padding:8px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:26px;min-height:74px;justify-content:center}
+.av span.nm{font-size:11px;color:#5d738c;font-weight:700}
+.av.on{border-color:#3f8cff;background:#e6f0ff;box-shadow:0 4px 0 #b9d5ff}
+.toggle{display:flex;align-items:center;gap:14px;margin-top:6px}
+.sw{width:76px;height:44px;border-radius:999px;background:#dbe4ee;border:none;position:relative;cursor:pointer;flex:0 0 auto}
+.sw:after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .18s}
+.sw.on{background:#48c78e}
+.sw.on:after{left:36px}
+.swlab{font-weight:700;color:#33506e}
+.big{display:block;width:100%;margin-top:26px;padding:20px;font-size:1.35rem;font-weight:800;
+  color:#fff;background:linear-gradient(180deg,#4f9bff,#2f7ae0);border:none;border-radius:20px;
+  box-shadow:0 6px 0 #1f5cb4;cursor:pointer;font-family:inherit;letter-spacing:.4px}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #1f5cb4}
+.logo{display:block;width:68px;height:68px;object-fit:contain;margin:0 auto 12px;border-radius:18px}
+.logo.sm{width:46px;height:46px;margin-bottom:10px}
+.credit{margin-top:24px;text-align:center;font-size:15px;color:#6b8098;font-weight:700}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{background:#fff;border:3px solid #d7e4f5;border-radius:16px;min-width:64px;min-height:52px;
+  font-size:1.3rem;cursor:pointer;color:#2c5aa0;font-family:inherit;font-weight:800}
+.prog{flex:1;height:18px;background:#e6edf6;border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ec9a0,#3fa97f);border-radius:999px;transition:width .3s}
+.lvtag{font-size:14px;font-weight:800;color:#2c5aa0;background:#eaf1ff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+h2{font-size:1.5rem;margin:6px 0 4px;color:#1c3f6e}
+.pg{font-size:14px;color:#6b8098;font-weight:700;margin:0 0 14px}
+.qtext{font-size:1.25rem;font-weight:700;margin:6px 0 16px;color:#22364d}
+.qtext .blank{display:inline-block;min-width:70px;border-bottom:3px solid #8fb8f0;text-align:center;color:#2f7ae0}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f7faff;
+  border:3px solid #dbe7f7;border-radius:18px;padding:16px 16px;font-size:1.15rem;font-weight:700;
+  color:#22364d;cursor:pointer;font-family:inherit;min-height:62px}
+.opt:active{transform:scale(.99)}
+.opt .lt{width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:#e4eefc;color:#2c5aa0;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800}
+.opt.ok{border-color:#48c78e;background:#e9fbf2}
+.opt.ok .lt{background:#48c78e;color:#fff}
+.opt.no{border-color:#f4a1a1;background:#fff0f0}
+.opt.no .lt{background:#f08a8a;color:#fff}
+.opt:disabled{opacity:1}
+.vfrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vfrow .opt{justify-content:center;font-size:1.3rem}
+.msg{min-height:34px;margin-top:16px;font-size:1.1rem;font-weight:800}
+.msg.good{color:#2f9e6d}
+.msg.bad{color:#d96464}
+.tokens{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.tok{background:#fff;border:3px solid #cfe0ff;border-radius:14px;padding:12px 14px;font-size:1.1rem;
+  font-weight:700;color:#22364d;cursor:pointer;font-family:inherit}
+.tok.used{opacity:.35}
+.slot{min-height:64px;border:3px dashed #b9cfe8;border-radius:16px;padding:10px 12px;display:flex;
+  flex-wrap:wrap;gap:8px;align-items:center;background:#fbfdff;margin-bottom:14px}
+.slot .tok{border-style:solid}
+.center{text-align:center}
+.big2{display:inline-block;padding:16px 26px;font-size:1.15rem;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#4f9bff,#2f7ae0);border:none;border-radius:18px;
+  box-shadow:0 5px 0 #1f5cb4;cursor:pointer;font-family:inherit;margin:8px 6px 0}
+.big2.g{background:linear-gradient(180deg,#5ed3a2,#37a97c);box-shadow:0 5px 0 #25845f}
+.stars{font-size:2.6rem;letter-spacing:6px;margin:10px 0}
+.recap{text-align:left;background:#f7faff;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:1rem}
+.recap div{padding:5px 0;border-bottom:1px dashed #dbe7f7}
+.recap div:last-child{border:none}
+.recap b{color:#2f7ae0}
+.lvgrid{display:grid;gap:12px;margin-top:8px}
+.lvbtn{display:flex;align-items:center;gap:14px;background:#f7faff;border:3px solid #dbe7f7;border-radius:18px;
+  padding:14px;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+.lvbtn .num{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:#2f7ae0;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.lvbtn.done .num{background:#48c78e}
+.lvbtn .tt{font-weight:800;color:#22364d;font-size:1.05rem;display:block}
+.lvbtn .pp{font-size:13px;color:#6b8098;font-weight:700}
+.txtbox{background:#f7faff;border-left:6px solid #9cc4f5;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:1.08rem}
+.txth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.txth b{color:#1c3f6e;font-size:1rem}
+.txbtn{background:#eaf1ff;border:2px solid #cfe0ff;border-radius:12px;padding:8px 12px;font-size:.92rem;
+  font-weight:800;color:#2c5aa0;font-family:inherit;cursor:pointer;min-height:40px}
+.txtbody{max-height:32vh;overflow:auto;line-height:1.5;color:#2b3f57}
+.txtbody.off{display:none}
+.txtbox b{color:#1c3f6e}
+.hint{font-size:14px;color:#6b8098;margin-top:10px}
+@media(min-width:640px){.avatars{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var AV = ["\u{1F98A}","\u{1F43C}","\u{1F42F}","\u{1F438}","\u{1F984}","\u{1F427}","\u{1F419}","\u{1F98B}"];
+var AVN = ["Renard","Ours","Tigre","Grenouille","Licorne","Pingouin","Pieuvre","Papillon"];
+
+var LEVELS = [
+{n:1,t:"La lettre de candidature",p:"Pages 2 et 3",x:"Paris, le 15 novembre 2024.  Nom : Nicolas André. Adresse : 14 rue des Champs, Paris. Code postal – Ville : 1000345. Numéro de téléphone : 33+11679467. Adresse e-mail : Nicolas André 2025@gmail.com. Objet : demande d'emploi comme informaticien.  À l'attention du Monsieur, le Président Directeur Général, de la société…. Madame, Monsieur, j'ai l'honneur de bien vouloir accepter ma candidature. Je suis Nicolas André, très intéressé par les activités de votre société. Je me permets de soumettre ma présente candidature pour un éventuel poste au sein de votre équipe. Pour une meilleure considération de ma candidature, mon C.V ci-joint, mes travaux et stages effectués. Un éventuel entretien me permettrait de vous étaler plus amplement mes qualités humaines et professionnelles. Dans l'attente de vous rencontrer prochainement, je vous prie de croire, Monsieur, l'expression de mes sincères salutations. Signé : Nicolas André.",qs:[{t:"qcm",q:"Ce document est :",o:["un mail","une annonce","un C.V"],a:0},{t:"qcm",q:"Nicolas écrit :",o:["une demande","une candidature","une salutation"],a:1},{t:"qcm",q:"À qui envoie-t-il ce document ?",o:["Au Président Directeur Général de la société","À sa famille","À lui-même"],a:0},{t:"qcm",q:"Pourquoi envoie-t-il ce document ?",o:["Pour demander un emploi","Pour vendre un ordinateur","Pour remercier un ami"],a:0}]},
+{n:2,t:"La lettre : vrai ou faux",p:"Page 3",x:"Paris, le 15 novembre 2024.  Nom : Nicolas André. Adresse : 14 rue des Champs, Paris. Code postal – Ville : 1000345. Numéro de téléphone : 33+11679467. Adresse e-mail : Nicolas André 2025@gmail.com. Objet : demande d'emploi comme informaticien.  À l'attention du Monsieur, le Président Directeur Général, de la société…. Madame, Monsieur, j'ai l'honneur de bien vouloir accepter ma candidature. Je suis Nicolas André, très intéressé par les activités de votre société. Je me permets de soumettre ma présente candidature pour un éventuel poste au sein de votre équipe. Pour une meilleure considération de ma candidature, mon C.V ci-joint, mes travaux et stages effectués. Un éventuel entretien me permettrait de vous étaler plus amplement mes qualités humaines et professionnelles. Dans l'attente de vous rencontrer prochainement, je vous prie de croire, Monsieur, l'expression de mes sincères salutations. Signé : Nicolas André.",qs:[{t:"vf",q:"Nicolas aime cette société.",a:true},{t:"vf",q:"Nicolas aime avoir un entretien.",a:true},{t:"vf",q:"Nicolas parle avec un parole informel.",a:false},{t:"vf",q:"Nicolas est responsable des ordinateurs.",a:false}]},
+{n:3,t:"La lettre : la fiche",p:"Page 3",x:"Paris, le 15 novembre 2024.  Nom : Nicolas André. Adresse : 14 rue des Champs, Paris. Code postal – Ville : 1000345. Numéro de téléphone : 33+11679467. Adresse e-mail : Nicolas André 2025@gmail.com. Objet : demande d'emploi comme informaticien.  À l'attention du Monsieur, le Président Directeur Général, de la société…. Madame, Monsieur, j'ai l'honneur de bien vouloir accepter ma candidature. Je suis Nicolas André, très intéressé par les activités de votre société. Je me permets de soumettre ma présente candidature pour un éventuel poste au sein de votre équipe. Pour une meilleure considération de ma candidature, mon C.V ci-joint, mes travaux et stages effectués. Un éventuel entretien me permettrait de vous étaler plus amplement mes qualités humaines et professionnelles. Dans l'attente de vous rencontrer prochainement, je vous prie de croire, Monsieur, l'expression de mes sincères salutations. Signé : Nicolas André.",qs:[{t:"qcm",q:"Nom :",o:["André","Nicolas","Champs"],a:0},{t:"qcm",q:"Prénom :",o:["André","Nicolas","Pierre"],a:1},{t:"qcm",q:"Expéditeur :",o:["Nicolas André","Le Président Directeur Général","La société"],a:0},{t:"qcm",q:"Destinataire :",o:["Le Président Directeur Général de la société","Nicolas André","Le facteur"],a:0},{t:"qcm",q:"But :",o:["Une demande d'emploi","Une invitation","Une réclamation"],a:0},{t:"qcm",q:"Lieu :",o:["Paris","Nantes","Le Caire"],a:0},{t:"qcm",q:"Date :",o:["Le 15 novembre 2024","Le 17 mai 2022","Le 14 décembre"],a:0},{t:"qcm",q:"Profession :",o:["Informaticien","Médecin","Coiffeur"],a:0}]},
+{n:4,t:"La lettre : trouve du texte",p:"Page 3",x:"Paris, le 15 novembre 2024.  Nom : Nicolas André. Adresse : 14 rue des Champs, Paris. Code postal – Ville : 1000345. Numéro de téléphone : 33+11679467. Adresse e-mail : Nicolas André 2025@gmail.com. Objet : demande d'emploi comme informaticien.  À l'attention du Monsieur, le Président Directeur Général, de la société…. Madame, Monsieur, j'ai l'honneur de bien vouloir accepter ma candidature. Je suis Nicolas André, très intéressé par les activités de votre société. Je me permets de soumettre ma présente candidature pour un éventuel poste au sein de votre équipe. Pour une meilleure considération de ma candidature, mon C.V ci-joint, mes travaux et stages effectués. Un éventuel entretien me permettrait de vous étaler plus amplement mes qualités humaines et professionnelles. Dans l'attente de vous rencontrer prochainement, je vous prie de croire, Monsieur, l'expression de mes sincères salutations. Signé : Nicolas André.",qs:[{t:"qcm",q:"Une forme du verbe avoir :",o:["ai","suis","est"],a:0},{t:"qcm",q:"Une forme du verbe être :",o:["suis","ai","a"],a:0},{t:"qcm",q:"Un article défini (pluriel) :",o:["les","la","une"],a:0},{t:"qcm",q:"Un article défini (féminin) :",o:["la","le","les"],a:0},{t:"qcm",q:"Un article défini (pluriel) :",o:["les","l'","des"],a:0},{t:"qcm",q:"Un article défini (masculin) :",o:["le","la","un"],a:0},{t:"qcm",q:"Un article indéfini (masculin) :",o:["un","une","le"],a:0},{t:"qcm",q:"Un article indéfini (féminin) :",o:["une","un","la"],a:0}]},
+{n:5,t:"Le flyer Préventica",p:"Pages 4 et 5",x:"Publication de SVP (@svp_groupe) : « À vos agendas ! Nous y serons et vous ? » — Les équipes de SVP Travail & Organisation seront présentes au salon Préventica, au parc des expositions de la Beaujoire à #Nantes, du 17 au 19 mai 2022. Venez nous rencontrer et échanger avec nous ! Rendez-vous sur le STAND D10. Affiche : « Nous y serons ! STAND D10 — SVP Travail & Organisation — Préventica Grand-Ouest, NANTES, 17 > 19 MAI. L'événement santé, sécurité et qualité de vie au travail. »",qs:[{t:"vf",q:"C'est un courriel.",a:false},{t:"vf",q:"Cet évènement dure une semaine.",a:false},{t:"vf",q:"Cet évènement sera dans plusieurs lieux.",a:false},{t:"vf",q:"Cet évènement s'interresse au santé.",a:true},{t:"vf",q:"Les medecins peuvent participer.",a:true},{t:"qcm",q:"Ce document est :",o:["un mail","une annonce","un C.V"],a:1},{t:"qcm",q:"Les activités incluent :",o:["la santé seulement","la santé, le travail et la sucurité","la santé et le travail"],a:1}]},
+{n:6,t:"Quel, quelle, quels, quelles",p:"Page 5",qs:[{t:"fill",q:"___ vêtements tu aimes porter ?",o:["Quel","Quelle","Quels","Quelles"],a:2},{t:"fill",q:"___ est ton opinion sur ma blouse ?",o:["Quel","Quelle","Quels","Quelles"],a:0},{t:"fill",q:"___ chaussettes tu vas choisir ?",o:["Quel","Quelle","Quels","Quelles"],a:3},{t:"fill",q:"___ tee-shirt tu portes ?",o:["Quel","Quelle","Quels","Quelles"],a:0},{t:"fill",q:"___ est ton avis sur cette robe ?",o:["Quel","Quelle","Quels","Quelles"],a:0},{t:"fill",q:"___ chemises il choisit ?",o:["Quel","Quelle","Quels","Quelles"],a:3},{t:"fill",q:"___ pantalon tu préfères ?",o:["Quel","Quelle","Quels","Quelles"],a:0},{t:"fill",q:"___ leggings elle porte ?",o:["Quel","Quelle","Quels","Quelles"],a:2}]},
+{n:7,t:"Venir et vivre au présent",p:"Page 5",qs:[{t:"fill",q:"Mon ami ___ de la France. (venir)",o:["vient","viens","viennent"],a:0},{t:"fill",q:"Je ___ en Égypte. (vivre)",o:["vis","vit","vivent"],a:0},{t:"fill",q:"Elles ___ 5 ans avec ses parents. (vivre)",o:["vivent","vit","vis"],a:0},{t:"fill",q:"Nous ___ de la campagne. (venir)",o:["venons","venez","viennent"],a:0},{t:"fill",q:"Elle ___ de monter l'escalier. (venir)",o:["vient","viens","viennent"],a:0},{t:"fill",q:"Vous pouvez ___ avec nous à la maison. (vivre)",o:["vivre","vis","vivez"],a:0},{t:"fill",q:"Tu aimes ___ en Égypte. (habiter)",o:["habiter","habites","habite"],a:0},{t:"fill",q:"Ils ___ de jouer au foot. (venir)",o:["viennent","vient","venons"],a:0},{t:"fill",q:"Maman ___ de nettoyer la maison. (venir)",o:["vient","viens","viennent"],a:0}]},
+{n:8,t:"Trouve la question",p:"Page 6",qs:[{t:"qcm",q:"J'habite au Caire.",o:["Où habites-tu ?","Qui habites-tu ?","Quand habites-tu ?"],a:0},{t:"qcm",q:"Il est algérien.",o:["Quelle est sa nationalité ?","Où est-il ?","Qui est-il ?"],a:0},{t:"qcm",q:"J'aime le sport.",o:["Qu'est-ce que tu aimes ?","Où aimes-tu ?","Qui aime le sport ?"],a:0},{t:"qcm",q:"Elle fait le devoir.",o:["Que fait-elle ?","Où est-elle ?","Quand le fait-elle ?"],a:0},{t:"qcm",q:"C'est un pays.",o:["Qu'est-ce que c'est ?","Qui est-ce ?","Où est-ce ?"],a:0},{t:"qcm",q:"Ce sont mes amis.",o:["Qui sont-ils ?","Où sont-ils ?","Qu'est-ce que c'est ?"],a:0},{t:"qcm",q:"Ce sont des cahiers.",o:["Qu'est-ce que c'est ?","Qui est-ce ?","Comment sont-ils ?"],a:0},{t:"qcm",q:"Je suis informaticien.",o:["Quelle est ta profession ?","Où habites-tu ?","Quel âge as-tu ?"],a:0},{t:"qcm",q:"Il préfère la chimie.",o:["Qu'est-ce qu'il préfère ?","Où est-il ?","Qui préfère ?"],a:0}]},
+{n:9,t:"L'accord sujet-verbe",p:"Page 6",qs:[{t:"fill",q:"Vous ___ contents.",o:["suis","es","etes"],a:2},{t:"fill",q:"Moi et mon frère ___ un chien.",o:["avons","avez","ont"],a:0},{t:"fill",q:"Ali et Sara ___ au foot.",o:["jouent","jouez","jouons"],a:0},{t:"fill",q:"Nous ___ des pommes.",o:["mangons","mangeons","mange"],a:1},{t:"fill",q:"Les enfants ___ des amis français.",o:["ont","sont","vont"],a:0},{t:"fill",q:"Les élèves ___ leur concours avec succès.",o:["Passer","passent","passe"],a:1},{t:"fill",q:"Nous nous ___ dans la maison.",o:["cacher","cachons","cacheons"],a:1},{t:"fill",q:"Je ___ dans ma chambre sur mon canapé.",o:["sauter","sautez","saute"],a:2},{t:"fill",q:"Je ___ avec peine.",o:["guérir","gueris","guerit"],a:1},{t:"fill",q:"Le cheval ___ l'obstacle.",o:["franchir","franchissent","franchit"],a:2}]},
+{n:10,t:"Le féminin des métiers",p:"Page 6",qs:[{t:"qcm",q:"Un medecin :",o:["une medecin","une medecinne","une médecine"],a:0},{t:"qcm",q:"Un professeur :",o:["une professeure","une professeuse","une professoresse"],a:0},{t:"qcm",q:"Un coiffeur :",o:["une coiffeuse","une coiffeure","une coiffese"],a:0},{t:"qcm",q:"Un informaticien :",o:["une informaticienne","une informaticiene","une informaticien"],a:0},{t:"qcm",q:"Un avocat :",o:["une avocate","une avocat","une avocatte"],a:0},{t:"qcm",q:"Un pompier :",o:["une pompière","une pompier","une pompiere"],a:0},{t:"qcm",q:"Un étudiant :",o:["une étudiante","une étudiant","une étudiente"],a:0},{t:"qcm",q:"Un controleur :",o:["une contrôleuse","une controleur","une controlese"],a:0},{t:"qcm",q:"Un conducteur :",o:["une conductrice","une conducteuse","une conducteur"],a:0}]},
+{n:11,t:"Les articles définis",p:"Page 7",qs:[{t:"fill",q:"___ musique",o:["le","la","les","l'"],a:1},{t:"fill",q:"___ bibliothèque",o:["le","la","les","l'"],a:1},{t:"fill",q:"___ musée",o:["le","la","les","l'"],a:0},{t:"fill",q:"___ touriste",o:["le","la","les","l'"],a:0},{t:"fill",q:"___ cours",o:["le","la","les","l'"],a:0},{t:"fill",q:"___ université",o:["le","la","les","l'"],a:3},{t:"fill",q:"___ buffles",o:["le","la","les","l'"],a:2},{t:"fill",q:"___ vêtement",o:["le","la","les","l'"],a:0},{t:"fill",q:"___ classe",o:["le","la","les","l'"],a:1},{t:"fill",q:"___ perroquet",o:["le","la","les","l'"],a:0},{t:"fill",q:"___ forêt",o:["le","la","les","l'"],a:1},{t:"fill",q:"___ bureau",o:["le","la","les","l'"],a:0}]},
+{n:12,t:"Les articles indéfinis",p:"Page 7",qs:[{t:"fill",q:"Dans ce sac il y a ___ téléphone.",o:["un","une","des"],a:0},{t:"fill",q:"Dans ce sac il y a ___ chocolats.",o:["un","une","des"],a:2},{t:"fill",q:"Dans ce sac il y a ___ parfum.",o:["un","une","des"],a:0},{t:"fill",q:"Dans le sac de madame Noha il y a ___ billet de train.",o:["un","une","des"],a:0},{t:"fill",q:"Dans le sac de madame Noha il y a ___ carte de crédit.",o:["un","une","des"],a:1},{t:"fill",q:"Dans le sac de madame Noha il y a ___ permis de conduire.",o:["un","une","des"],a:0},{t:"fill",q:"Dans le sac de madame Noha il y a ___ carte d'identité.",o:["un","une","des"],a:1}]},
+{n:13,t:"Associe la question et la réponse",p:"Page 7",qs:[{t:"qcm",q:"Quel âge as-tu ?",o:["J'ai 17 ans.","Le défilé a eu lieu samedi 14 décembre.","Il est au bureau."],a:0},{t:"qcm",q:"Aimes-tu le foot ?",o:["Non, je n'aime pas le football.","Oui, Noha est journaliste.","Oui, je confirme."],a:0},{t:"qcm",q:"Est-ce que c'est confirmé ?",o:["Oui, je confirme.","Non, je n'aime pas le football.","J'ai 17 ans."],a:0},{t:"qcm",q:"Est-ce qu'elle est journaliste ?",o:["Oui, Noha est journaliste.","Oui, je confirme.","Ali travaille le jeudi."],a:0},{t:"qcm",q:"Quand travaille Ali ?",o:["Ali travaille le jeudi et le dimanche.","Il est au bureau.","Le défilé a eu lieu samedi."],a:0},{t:"qcm",q:"Où est-il ?",o:["Il est au bureau.","J'ai 17 ans.","Oui, je confirme."],a:0},{t:"qcm",q:"Quand a eu lieu le défilé ?",o:["Le défilé a eu lieu samedi 14 décembre.","Il est au bureau.","Non, je n'aime pas le football."],a:0}]},
+{n:14,t:"Les verbes au présent",p:"Page 8",qs:[{t:"fill",q:"Avoir : j'___",o:["ai","as","a"],a:0},{t:"fill",q:"Avoir : tu ___",o:["ai","as","a"],a:1},{t:"fill",q:"Être : je ___",o:["suis","es","est"],a:0},{t:"fill",q:"Être : il ___",o:["suis","es","est"],a:2},{t:"fill",q:"Aller : je ___",o:["vais","vas","va"],a:0},{t:"fill",q:"Aller : tu ___",o:["vais","vas","va"],a:1},{t:"fill",q:"Venir : je ___",o:["viens","vient","viennent"],a:0},{t:"fill",q:"Venir : ils ___",o:["viennent","vient","venons"],a:0},{t:"fill",q:"Vivre : je ___",o:["vis","vit","vivent"],a:0},{t:"fill",q:"Vivre : elle ___",o:["vis","vit","vivent"],a:1}]},
+{n:15,t:"Les métiers",p:"Page 9",qs:[{t:"qcm",q:"Il travaille dans un jardin, il est ...",o:["jardinier","facteur","pêcheur"],a:0},{t:"qcm",q:"Elle vend dans un magasin, elle est ...",o:["vendeuse","chauffeur","infirmière"],a:0},{t:"qcm",q:"Il conduit un taxi, il est ...",o:["chauffeur de taxi","pilote","mécanicien"],a:0},{t:"qcm",q:"Elle travaille dans un salon de coiffure, elle est ...",o:["coiffeuse","couturière","vendeuse"],a:0},{t:"qcm",q:"Il fait des photos, il est ...",o:["photographe","peintre","architecte"],a:0},{t:"qcm",q:"Il est spécialiste des ordinateurs, il est ...",o:["informaticien","électricien","mécanicien"],a:0},{t:"qcm",q:"Il dessine des plans de maisons, il est ...",o:["architecte","maçon","plombier"],a:0},{t:"qcm",q:"Elle fait des piqûres, elle est ...",o:["infirmière","dentiste","pharmacienne"],a:0},{t:"qcm",q:"Elle soigne les dents, elle est ...",o:["dentiste","infirmière","vétérinaire"],a:0},{t:"qcm",q:"Il répare des voitures, il est ...",o:["mécanicien","chauffeur","pilote"],a:0},{t:"qcm",q:"Il conduit un avion, il est ...",o:["pilote","chauffeur","mécanicien"],a:0},{t:"qcm",q:"Elle enseigne aux élèves, elle est ...",o:["professeure","élève","secrétaire"],a:0},{t:"qcm",q:"Elle vend des médicaments, elle est ...",o:["pharmacienne","infirmière","dentiste"],a:0},{t:"qcm",q:"Elle joue dans des films, elle est ...",o:["actrice","chanteuse","danseuse"],a:0},{t:"qcm",q:"Il fait du pain, il est ...",o:["boulanger","pâtissier","boucher"],a:0}]},
+{n:16,t:"Qui peut faire ce travail ?",p:"Page 9",qs:[{t:"qcm",q:"François soigne les malades, il est ...",o:["médecin","secrétaire","pâtissier"],a:0},{t:"qcm",q:"Franck vend des gâteaux, il est ...",o:["pâtissier","musicien","médecin"],a:0},{t:"qcm",q:"Francis compose de la musique, il est ...",o:["musicien","pâtissier","journaliste"],a:0},{t:"qcm",q:"Michel vend de la viande, il est ...",o:["bouché","secrétaire","musicien"],a:0}]},
+{n:17,t:"Les nationalités",p:"Page 10",qs:[{t:"fill",q:"Elle habite à Paris, en France, elle est ___.",o:["française","français","france"],a:0},{t:"fill",q:"Il habite à Londres, en Angleterre, il est ___.",o:["anglais","anglaisé","angleterre"],a:0},{t:"fill",q:"Il est chinois, il habite au ___.",o:["Chine","Japon","Canada"],a:0},{t:"fill",q:"Elle habite à Paris, en France, elle est ___.",o:["française","francais","francaise"],a:0}]},
+{n:18,t:"Nationalités et prépositions",p:"Page 10",qs:[{t:"fill",q:"J'habite à Rome, ___ Italie, je suis italienne.",o:["en","au","aux"],a:0},{t:"fill",q:"Il habite à Londres, ___ Angleterre, il est anglais.",o:["en","au","aux"],a:0},{t:"fill",q:"Elle habite à Tokyo, ___ Japon, elle est japonaise.",o:["en","au","aux"],a:1},{t:"fill",q:"Il habite à Lausanne, ___ Suisse, il est suisse.",o:["en","au","aux"],a:0},{t:"fill",q:"J'habite à Bruxelles, ___ Belgique, je suis belge.",o:["en","au","aux"],a:0},{t:"fill",q:"Elle habite à Ankara, ___ Turquie, elle est turque.",o:["en","au","aux"],a:0},{t:"fill",q:"Einstein habite à Berlin, ___ Allemagne, il est allemand.",o:["en","au","aux"],a:0},{t:"fill",q:"J'habite à Madrid, ___ Espagne, je suis espagnole.",o:["en","au","aux"],a:0},{t:"fill",q:"Il habite à Ottawa, ___ Canada, il est canadien.",o:["en","au","aux"],a:1},{t:"fill",q:"Il habite à Washington, ___ États-Unis, il est américain.",o:["en","au","aux"],a:2}]},
+{n:19,t:"Remets la phrase en ordre",p:"Page 10",qs:[{t:"ord",q:"Remets les mots dans l'ordre.",w:["espagnole","est","de","nationalité","Elle"],a:"elle est de nationalité espagnole"},{t:"ord",q:"Remets les mots dans l'ordre.",w:["Vous","professeur","ou","etes","etudiant","?"],a:"vous etes professeur ou etudiant ?"},{t:"ord",q:"Remets les mots dans l'ordre.",w:["role","as","tu","un","grand","dans le film"],a:"tu as un grand role dans le film"},{t:"ord",q:"Remets les mots dans l'ordre.",w:["soiree","commence","Quand","la"],a:"quand commence la soiree"}]},
+{n:20,t:"L'intrus",p:"Page 11",qs:[{t:"qcm",q:"Le : cinéma – réalisation – film – scénario. L'intrus est ...",o:["cinéma","réalisation","film"],a:0},{t:"qcm",q:"La : gorille – savane – forêt – réservation. L'intrus est ...",o:["gorille","savane","forêt"],a:0},{t:"qcm",q:"L' : enfant – animal – adultes – eco-guide. L'intrus est ...",o:["adultes","enfant","animal"],a:0},{t:"qcm",q:"Les : stylistes – defile – mannequins – photographes. L'intrus est ...",o:["defile","stylistes","mannequins"],a:0},{t:"qcm",q:"mode – cinéma – defile. L'intrus est ...",o:["cinéma","mode","defile"],a:0},{t:"qcm",q:"styliste – mannequin – chocolats. L'intrus est ...",o:["chocolats","styliste","mannequin"],a:0},{t:"qcm",q:"scénariste – photographe – ingenieur – réalisateur. L'intrus est ...",o:["ingenieur","scénariste","réalisateur"],a:0}]},
+{n:21,t:"Métier et définition",p:"Page 11",qs:[{t:"qcm",q:"Un étudiant :",o:["étudie à la faculté","éteint les incendies","coiffe les personnes"],a:0},{t:"qcm",q:"Un pompier :",o:["éteint les incendies","travaille dans un tribunal","étudie à la faculté"],a:0},{t:"qcm",q:"Un avocat :",o:["travaille dans un tribunal","coiffe les personnes","est une spécialiste de l'informatique"],a:0},{t:"qcm",q:"Une informaticienne :",o:["est une spécialiste de l'informatique","éteint les incendies","travaille dans un tribunal"],a:0},{t:"qcm",q:"Une coiffeuse :",o:["coiffe les personnes","étudie à la faculté","éteint les incendies"],a:0}]}
+];
+var S={name:"",av:0,snd:true,done:{},lv:0,qi:0,right:0,first:true,slot:[],picked:null};
+var AC=null;
+function tone(f,d,t){ if(!S.snd) return; try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+  var o=AC.createOscillator(),g=AC.createGain(); o.type=t||"sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.14,AC.currentTime); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d);}catch(e){} }
+function good(){ tone(660,.14); setTimeout(function(){tone(880,.18);},130); }
+function bad(){ tone(200,.22,"triangle"); }
+function tapS(){ tone(520,.06); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var app=document.getElementById("app");
+
+function home(){
+  var avs="";
+  for(var i=0;i<AV.length;i++){ avs+='<button class="av'+(S.av===i?" on":"")+'" data-av="'+i+'"><span style="font-size:30px">'+AV[i]+'</span><span class="nm">'+AVN[i]+'</span></button>'; }
+  app.innerHTML='<div class="card">'
+   +'<img class="logo" src="icon-arafa.png" alt="Logo">'
+   +'<div class="pill">École Prime Internationale · Grade 11</div>'
+   +'<h1>Révision de français</h1>'
+   +'<p class="sub">21 niveaux pour réviser les 11 pages de la fiche</p>'
+   +'<label class="fld" for="nm">Comment tu t\'appelles ?</label>'
+   +'<input id="nm" type="text" placeholder="Ton prénom" maxlength="20" value="'+esc(S.name)+'">'
+   +'<label class="fld">Choisis ton avatar</label>'
+   +'<div class="avatars">'+avs+'</div>'
+   +'<label class="fld">Sons du jeu</label>'
+   +'<div class="toggle"><button class="sw'+(S.snd?" on":"")+'" id="sw" aria-label="Sons du jeu"></button>'
+   +'<span class="swlab" id="swlab">'+(S.snd?"Activés":"Coupés")+'</span></div>'
+   +'<button class="big" id="go">Commencer</button>'
+   +'<div class="credit">مسيو محمد عرفة - Département Français</div>'
+   +'</div>';
+  var nm=document.getElementById("nm");
+  nm.addEventListener("input",function(){S.name=nm.value;});
+  var btns=app.querySelectorAll("[data-av]");
+  for(var j=0;j<btns.length;j++) btns[j].addEventListener("click",function(){ S.av=parseInt(this.getAttribute("data-av"),10); tapS();
+    var all=app.querySelectorAll("[data-av]"); for(var k=0;k<all.length;k++) all[k].classList.remove("on"); this.classList.add("on"); });
+  document.getElementById("sw").addEventListener("click",function(){ S.snd=!S.snd; this.classList.toggle("on",S.snd);
+    document.getElementById("swlab").textContent=S.snd?"Activés":"Coupés"; if(S.snd) tapS(); });
+  document.getElementById("go").addEventListener("click",function(){ tapS(); S.name=(S.name||"").trim(); list(); });
+}
+
+function list(){
+  var g="";
+  for(var i=0;i<LEVELS.length;i++){ var L=LEVELS[i],d=S.done[L.n];
+    g+='<button class="lvbtn'+(d!==undefined?" done":"")+'" data-lv="'+i+'"><span class="num">'+(d!==undefined?"✓":L.n)+'</span>'
+      +'<span><span class="tt">'+esc(L.t)+'</span><span class="pp">'+esc(L.p)+' · '+L.qs.length+' questions</span></span></button>'; }
+  app.innerHTML='<div class="card"><div class="bar"><button class="back" id="bk">‹</button>'
+   +'<div class="lvtag">21 niveaux</div></div>'
+   +'<h2>'+(S.name?esc(S.name)+", choisis ton niveau":'Choisis ton niveau')+'</h2>'
+   +'<p class="pg">Les niveaux suivent les pages de la fiche, du plus facile au plus difficile.</p>'
+   +'<div class="lvgrid">'+g+'</div></div>';
+  document.getElementById("bk").addEventListener("click",function(){ tapS(); home(); });
+  var bs=app.querySelectorAll("[data-lv]");
+  for(var j=0;j<bs.length;j++) bs[j].addEventListener("click",function(){ tapS(); startLv(parseInt(this.getAttribute("data-lv"),10)); });
+}
+
+function startLv(i){ S.lv=i; S.qi=0; S.right=0; q(); }
+
+function q(){
+  var L=LEVELS[S.lv], Q=L.qs[S.qi];
+  var head='<div class="bar"><button class="back" id="bk">‹</button>'
+    +'<div class="prog"><i style="width:'+Math.round(S.qi/L.qs.length*100)+'%"></i></div>'
+    +'<div class="lvtag">Niveau '+L.n+'</div></div>';
+  var body='<h2>'+esc(L.t)+'</h2><p class="pg">'+esc(L.p)+' · Question '+(S.qi+1)+' sur '+L.qs.length+'</p>';
+  if(L.x){ body+='<div class="txtbox"><div class="txth"><b>Lis le texte</b><button class="txbtn" id="tg">Cacher</button></div><div class="txtbody" id="tb">'+esc(L.x)+'</div></div>'; }
+  var qt=esc(Q.q);
+  if(Q.t==="fill"){ qt=qt.replace("___","<span class=\"blank\">?</span>"); }
+  body+='<div class="qtext">'+qt+'</div>';
+  if(Q.t==="ord"){
+    var toks="";
+    for(var i=0;i<Q.w.length;i++) toks+='<button class="tok" data-t="'+i+'">'+esc(Q.w[i])+'</button>';
+    body+='<div class="slot" id="slot"><span style="color:#93a9c0;font-size:15px">Touche les mots dans l\'ordre</span></div>'
+      +'<div class="tokens" id="toks">'+toks+'</div>'
+      +'<button class="big2" id="chk">Vérifier</button>';
+  } else if(Q.t==="vf"){
+    body+='<div class="vfrow"><button class="opt" data-o="1"><span class="lt">✓</span>Vrai</button>'
+      +'<button class="opt" data-o="0"><span class="lt">✗</span>Faux</button></div>';
+  } else {
+    var idx=[]; for(var k=0;k<Q.o.length;k++) idx.push(k);
+    for(var k=idx.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var tmp=idx[k]; idx[k]=idx[j]; idx[j]=tmp; }
+    var opts="",lt=["A","B","C","D"];
+    for(var k=0;k<idx.length;k++){ var oi=idx[k]; opts+='<button class="opt" data-o="'+oi+'"><span class="lt">'+lt[k]+'</span>'+esc(Q.o[oi])+'</button>'; }
+    body+='<div class="opts">'+opts+'</div>';
+  }
+  body+='<div class="msg" id="msg"></div>';
+  app.innerHTML='<div class="card">'+head+body+'</div>';
+  S.first=true; S.slot=[]; S.picked=null;
+  document.getElementById("bk").addEventListener("click",function(){ tapS(); list(); });
+  if(L.x){ var tg=document.getElementById("tg"); tg.addEventListener("click",function(){ var tb=document.getElementById("tb"); var off=tb.classList.toggle("off"); this.textContent=off?"Montrer":"Cacher"; tapS(); }); }
+  if(Q.t==="ord") wireOrd(Q); else wireOpt(Q);
+}
+
+function wireOpt(Q){
+  var bs=app.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){
+    if(this.disabled) return;
+    var pick=parseInt(this.getAttribute("data-o"),10);
+    var ok = (Q.t==="vf") ? ((pick===1)===Q.a) : (pick===Q.a);
+    var m=document.getElementById("msg");
+    if(ok){ this.classList.add("ok"); good(); m.className="msg good"; m.textContent="Bravo !"; 
+      if(S.first) S.right++;
+      S.first=false;
+      var all=app.querySelectorAll(".opt"); for(var k=0;k<all.length;k++) all[k].disabled=true;
+      setTimeout(next,750);
+    } else { this.classList.add("no"); this.disabled=true; bad(); m.className="msg bad"; m.textContent="Presque ! Essaie encore."; S.first=false; }
+  });
+}
+
+function wireOrd(Q){
+  var toks=app.querySelectorAll("#toks .tok");
+  for(var i=0;i<toks.length;i++) toks[i].addEventListener("click",function(){
+    if(this.classList.contains("used")) return;
+    var idx=parseInt(this.getAttribute("data-t"),10);
+    S.slot.push(idx); this.classList.add("used"); tapS(); drawSlot(Q);
+  });
+  document.getElementById("chk").addEventListener("click",function(){
+    var m=document.getElementById("msg");
+    var s=S.slot.map(function(i){return Q.w[i];}).join(" ").toLowerCase().replace(/\s+/g," ").trim();
+    if(s===Q.a){ good(); m.className="msg good"; m.textContent="Bravo ! "+Q.a.charAt(0).toUpperCase()+Q.a.slice(1)+".";
+      if(S.first) S.right++; S.first=false; setTimeout(next,900);
+    } else { bad(); m.className="msg bad"; m.textContent="Essaie encore : remets les mots dans l'ordre."; S.first=false;
+      S.slot=[]; var t=app.querySelectorAll("#toks .tok"); for(var k=0;k<t.length;k++) t[k].classList.remove("used"); drawSlot(Q); }
+  });
+}
+
+function drawSlot(Q){
+  var sl=document.getElementById("slot");
+  if(!S.slot.length){ sl.innerHTML='<span style="color:#93a9c0;font-size:15px">Touche les mots dans l\'ordre</span>'; return; }
+  var h="";
+  for(var i=0;i<S.slot.length;i++) h+='<button class="tok" data-r="'+i+'">'+esc(Q.w[S.slot[i]])+'</button>';
+  sl.innerHTML=h;
+  var rs=sl.querySelectorAll("[data-r]");
+  for(var j=0;j<rs.length;j++) rs[j].addEventListener("click",function(){
+    var r=parseInt(this.getAttribute("data-r"),10);
+    var removed=S.slot.splice(r,1)[0];
+    var t=app.querySelectorAll("#toks .tok"); for(var k=0;k<t.length;k++){ if(parseInt(t[k].getAttribute("data-t"),10)===removed) t[k].classList.remove("used"); }
+    tapS(); drawSlot(Q);
+  });
+}
+
+function next(){
+  S.qi++;
+  if(S.qi<LEVELS[S.lv].qs.length){ q(); return; }
+  endLv();
+}
+
+function endLv(){
+  var L=LEVELS[S.lv], tot=L.qs.length, r=S.right;
+  var st = (r===tot)?3 : (r>=Math.ceil(tot*0.6)?2 : (r>0?1:0));
+  var stars=""; for(var i=0;i<3;i++) stars+='<span style="opacity:'+(i<st?1:.22)+'">★</span>';
+  var prev=S.done[L.n]; if(prev===undefined || r>prev) S.done[L.n]=r;
+  var msg = st===3?"Parfait ! Tu maîtrises ce niveau." : st===2?"Très bien ! Encore un petit effort." : st===1?"Bien joué, tu progresses." :"Courage, essaie encore ce niveau.";
+  var nx = (S.lv<LEVELS.length-1)?'<button class="big2 g" id="nx">Niveau suivant ›</button>':'';
+  app.innerHTML='<div class="card center">'
+   +'<img class="logo sm" src="icon-arafa.png" alt="Logo">'
+   +'<div class="pill">Niveau '+L.n+' terminé</div>'
+   +'<h2>'+esc(L.t)+'</h2>'
+   +'<div class="stars">'+stars+'</div>'
+   +'<div class="qtext" style="text-align:center">'+r+' / '+tot+' bonnes réponses</div>'
+   +'<p class="sub">'+msg+'</p>'
+   +nx+'<button class="big2" id="rl">Recommencer</button>'
+   +'<div style="margin-top:16px"><button class="big2" id="bk2" style="background:linear-gradient(180deg,#9db4cf,#7d95b3);box-shadow:0 5px 0 #63798f">Tous les niveaux</button></div>'
+   +'<div class="credit">مسيو محمد عرفة - Département Français</div></div>';
+  if(st>=2) good(); else bad();
+  document.getElementById("rl").addEventListener("click",function(){ tapS(); startLv(S.lv); });
+  document.getElementById("bk2").addEventListener("click",function(){ tapS(); list(); });
+  if(nx) document.getElementById("nx").addEventListener("click",function(){ tapS(); startLv(S.lv+1); });
+}
+
+home();
+</script>
+</body>
+</html>
