@@ -886,6 +886,7 @@ function verify(){
     if(right) res.expect = right.txt;
   }
   const fb = $("#fb");
+  fb.style.cssText = "";
   fb.className = "fb " + (res.ok?"good":"bad");
   fb.innerHTML = `<b>${res.ok?"Correct ✓":"Incorrect ✗"}</b>` +
     (res.ok?"":`<div>Réponse : <b style="display:inline">${res.expect||""}</b></div>`) +
