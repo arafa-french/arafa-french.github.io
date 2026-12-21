@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes activités de loisir — Monsieur Mohamed</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="mes-activites.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mes activités">
+<meta name="theme-color" content="#0b2a5b">
+<style>
+:root{--navy:#0b2a5b;--navy2:#123a7a;--yellow:#ffc400;--red:#e63946;--green:#2ec4b6;--ink:#10233f;--card:#ffffff;--muted:#5b6b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+body{min-height:100dvh;background:linear-gradient(160deg,#0b2a5b 0%,#1450a0 55%,#2a7fd4 100%);overflow-x:hidden}
+.tricolour{height:8px;display:flex;position:fixed;top:0;left:0;right:0;z-index:50}
+.tricolour i{flex:1}.tricolour i:nth-child(1){background:#0055a4}.tricolour i:nth-child(2){background:#fff}.tricolour i:nth-child(3){background:#ef4135}
+.sun{position:fixed;top:34px;right:18px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3b0,#ffc400 65%,#ff9e00);box-shadow:0 0 44px 12px rgba(255,196,0,.55);animation:pulse 3s ease-in-out infinite;z-index:0}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.cloud{position:fixed;background:rgba(255,255,255,.9);border-radius:999px;z-index:0;animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:55%;height:170%;left:16%;top:-85%}
+.cloud:after{width:38%;height:120%;right:14%;top:-55%}
+.c1{width:120px;height:34px;top:86px;left:-140px;animation-duration:38s}
+.c2{width:88px;height:26px;top:170px;left:-110px;animation-duration:52s;animation-delay:-20s;opacity:.75}
+.c3{width:150px;height:40px;top:44px;left:-170px;animation-duration:64s;animation-delay:-40s;opacity:.55}
+@keyframes drift{to{transform:translateX(calc(100vw + 340px))}}
+.wrap{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:26px 16px 44px}
+.brand{text-align:center;color:#fff;margin:14px 0 18px;animation:floatIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.brand .logo{font-size:52px;display:block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.brand h1{margin:4px 0 2px;font-size:clamp(28px,7vw,40px);letter-spacing:.5px;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.brand p{margin:0;color:#ffe082;font-weight:700}
+@keyframes floatIn{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:24px;padding:22px 20px;box-shadow:0 18px 44px rgba(3,20,50,.4);animation:floatIn .55s cubic-bezier(.2,1.3,.4,1) both}
+.hidden{display:none!important}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:800;cursor:pointer;background:var(--yellow);color:var(--navy);box-shadow:0 6px 0 #c79400;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c79400}
+.btn.secondary{background:#eef3fb;color:var(--navy);box-shadow:0 6px 0 #c9d6ec}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.rule{background:#f2f7ff;border:2px solid #dce9fa;border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:15px}
+.rule span{display:block;font-size:26px;margin-bottom:4px}
+.hud{display:flex;gap:8px;margin-bottom:12px}
+.pill{flex:1;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 4px;text-align:center;font-weight:800;font-size:15px;backdrop-filter:blur(4px)}
+.pill.pop{animation:pop .45s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{40%{transform:scale(1.22)}}
+.progress{height:16px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-bottom:14px;border:1.5px solid rgba(255,255,255,.4)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc400,#ff8a00);border-radius:999px;transition:width .6s cubic-bezier(.2,1.2,.4,1)}
+.qtype{color:var(--muted);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+.question{font-size:clamp(22px,6vw,29px);font-weight:900;margin:8px 0 6px;line-height:1.25}
+.big-emoji{font-size:76px;text-align:center;display:block;margin:8px 0;animation:bob 2.2s ease-in-out infinite}
+.speak{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer;margin:6px 0 12px;box-shadow:0 5px 0 #061a3a}
+.speak:active{transform:translateY(3px);box-shadow:0 2px 0 #061a3a}
+.choices{display:grid;gap:11px;margin-top:10px}
+.choice{border:3px solid #dce9fa;background:#f8fbff;border-radius:16px;padding:15px;font-size:19px;font-weight:800;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s,background .12s;animation:slideIn .45s both}
+.choice:nth-child(2){animation-delay:.07s}.choice:nth-child(3){animation-delay:.14s}.choice:nth-child(4){animation-delay:.21s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.choice:active{transform:scale(.98)}
+.choice.correct{background:#d9f7ec;border-color:var(--green);animation:celebrate .55s cubic-bezier(.2,2,.4,1)}
+.choice.wrong{background:#ffe1e4;border-color:var(--red);animation:shake .45s}
+@keyframes celebrate{35%{transform:scale(1.06) rotate(-1deg)}70%{transform:scale(1.03) rotate(1deg)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.feedback{margin-top:14px;border-radius:16px;padding:14px 16px;font-weight:800;font-size:17px;display:none}
+.feedback.ok{display:block;background:#d9f7ec;color:#06705c;animation:floatIn .4s both}
+.feedback.ko{display:block;background:#ffe1e4;color:#9c1c28;animation:floatIn .4s both}
+.next{margin-top:14px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.tile{border:3px solid #dce9fa;background:#f8fbff;border-radius:16px;padding:15px 8px;font-size:18px;font-weight:800;text-align:center;cursor:pointer;transition:all .15s}
+.tile.sel{border-color:var(--yellow);background:#fff6d6;transform:scale(1.05)}
+.tile.done{background:#d9f7ec;border-color:var(--green);opacity:.55;pointer-events:none}
+.tile.bad{animation:shake .45s;border-color:var(--red)}
+.words{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;min-height:52px}
+.word{border:3px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 17px;font-size:18px;font-weight:800;cursor:pointer}
+.word.used{opacity:.25;pointer-events:none}
+.answer-line{min-height:56px;border:3px dashed #b9cdea;border-radius:16px;padding:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.answer-line .word{background:var(--yellow);border-color:#c79400}
+.score-big{font-size:64px;font-weight:900;text-align:center;color:var(--navy);margin:6px 0}
+.stars{text-align:center;font-size:44px;letter-spacing:6px}
+.stars span{display:inline-block;opacity:.22;filter:grayscale(1)}
+.stars span.on{opacity:1;filter:none;animation:starPop .6s cubic-bezier(.2,2.2,.4,1) both}
+@keyframes starPop{from{transform:scale(0) rotate(-50deg)}to{transform:scale(1) rotate(0)}}
+.badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}
+.badge{background:linear-gradient(145deg,#fff3b0,#ffc400);border:2px solid #c79400;color:#6b4e00;border-radius:999px;padding:8px 15px;font-weight:900;animation:pop .5s both}
+input.name{width:100%;padding:15px;border:3px solid #dce9fa;border-radius:16px;font-size:18px;font-weight:700;margin:10px 0;text-align:center}
+table.board{width:100%;border-collapse:collapse;margin-top:10px;font-weight:700}
+table.board td,table.board th{padding:9px 8px;border-bottom:1.5px solid #e4edf9;text-align:left}
+table.board tr.me{background:#fff6d6}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);background:var(--navy);color:#fff;font-weight:900;padding:14px 22px;border-radius:999px;z-index:70;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:rgba(255,255,255,.85);font-weight:700;margin-top:20px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="tricolour"><i></i><i></i><i></i></div>
+<div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="brand"><span class="logo">⚽</span><h1>Mes activités de loisir</h1><p>Le français avec Monsieur Mohamed</p></div>
+
+  <!-- START -->
+  <section id="screen-start" class="card">
+    <div class="qtype">Loisirs · Fête · Au restaurant</div>
+    <div class="question">Prêt pour le défi ? 🎮</div>
+    <p style="font-weight:600;color:var(--muted)">Réponds aux questions, écoute le français, gagne des points et débloque les badges !</p>
+    <div class="rules">
+      <div class="rule"><span>⭐</span>+10 points par bonne réponse</div>
+      <div class="rule"><span>🔥</span>Bonus série de bonnes réponses</div>
+      <div class="rule"><span>⏱️</span>Réponds vite = bonus temps</div>
+      <div class="rule"><span>🏅</span>Badges à débloquer</div>
+    </div>
+    <button class="btn" onclick="startGame()">▶ Commencer le jeu</button>
+    <div id="best-line" style="text-align:center;font-weight:800;color:var(--muted);margin-top:12px"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="hidden">
+    <div class="hud">
+      <div class="pill" id="hud-score">⭐ 0</div>
+      <div class="pill" id="hud-level">Niveau 1</div>
+      <div class="pill" id="hud-streak">🔥 0</div>
+      <div class="pill" id="hud-timer">⏱️ 20</div>
+    </div>
+    <div class="progress"><i id="progress-bar"></i></div>
+    <div class="card" id="q-card"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="card hidden">
+    <div class="qtype" style="text-align:center">Résultat final</div>
+    <div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div class="score-big" id="final-score">0</div>
+    <p id="final-msg" style="text-align:center;font-weight:800;font-size:18px"></p>
+    <div class="badges" id="badges"></div>
+    <input class="name" id="player-name" placeholder="Ton prénom…" maxlength="20">
+    <button class="btn" onclick="saveScore()">🏆 Enregistrer mon score</button>
+    <div id="board-wrap"></div>
+    <button class="btn secondary next" onclick="startGame()">↻ Rejouer</button>
+  </section>
+  <footer>Monsieur Mohamed · Le français avec Monsieur Mohamed 🇫🇷</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DONNÉES — remplace ce bloc pour chaque nouveau jeu ===== */
+const QUESTIONS=[{"type": "mcq", "emoji": "🏀", "q": "Observe l'image 🏀 : que fait-il ?", "speak": "Il joue au basket-ball.", "choices": ["Il joue au basket-ball.", "Il fait de la natation.", "Il joue aux échecs."], "answer": 0, "why": "🏀 Avec un ballon et un panier : le basket-ball !"}, {"type": "mcq", "emoji": "🎸", "q": "Elle joue ___ guitare.", "speak": "Elle joue de la guitare.", "choices": ["au", "de la", "aux"], "answer": 1, "why": "🎸 Jouer + de la + instrument féminin : de la guitare."}, {"type": "mcq", "emoji": "🏊", "q": "Nous faisons ___ natation le samedi.", "speak": "Nous faisons de la natation le samedi.", "choices": ["du", "de la", "des"], "answer": 1, "why": "🏊 Faire de la + activité féminine : de la natation."}, {"type": "mcq", "emoji": "⚽", "q": "Je ne fais pas ___ football le lundi.", "speak": "Je ne fais pas de football le lundi.", "choices": ["du", "de", "des"], "answer": 1, "why": "⚽ À la négation, du/de la/des deviennent de."}, {"type": "listen", "q": "Écoute et choisis la bonne phrase :", "speak": "Ma sœur joue du piano chaque soir.", "choices": ["Ma sœur joue du piano chaque soir.", "Ma sœur joue au tennis chaque soir.", "Ma sœur fait du vélo chaque soir."], "answer": 0, "why": "🎹 « du piano » : jouer du + instrument masculin."}, {"type": "match", "q": "Associe chaque image à son activité :", "pairs": [["⚽", "le football"], ["🏊", "la natation"], ["🎾", "le tennis"], ["🚴", "le vélo"]], "why": "Bravo ! Tu connais les sports. 🏆"}, {"type": "mcq", "emoji": "♟️", "q": "Ils jouent ___ échecs à la maison.", "speak": "Ils jouent aux échecs à la maison.", "choices": ["au", "à la", "aux"], "answer": 2, "why": "♟️ Jouer aux + jeu pluriel : aux échecs, aux cartes, aux dominos."}, {"type": "order", "q": "Remets les mots dans l'ordre :", "words": ["Je", "fais", "du", "sport", "le", "week-end"], "speak": "Je fais du sport le week-end.", "why": "« Je fais du sport le week-end. » 💪"}, {"type": "mcq", "emoji": "🎻", "q": "Tu joues ___ violon ?", "speak": "Tu joues du violon ?", "choices": ["du", "de la", "au"], "answer": 0, "why": "🎻 Le violon est masculin : jouer du violon."}, {"type": "mcq", "emoji": "🕐", "q": "Je vais au club ___ vendredi. (habitude)", "speak": "Je vais au club toujours le vendredi.", "choices": ["toujours", "jamais", "ne…pas"], "answer": 0, "why": "🕐 « toujours » = every time, une habitude."}, {"type": "mcq", "emoji": "🚫", "q": "Elle ne joue ___ au tennis.", "speak": "Elle ne joue jamais au tennis.", "choices": ["souvent", "jamais", "toujours"], "answer": 1, "why": "🚫 ne…jamais = never. Elle ne joue jamais au tennis."}, {"type": "mcq", "emoji": "❓", "q": "___ vas-tu le vendredi ? — Au club.", "speak": "Où vas-tu le vendredi ?", "choices": ["Où", "Qui", "Quand"], "answer": 0, "why": "❓ « Où » demande le lieu : au club."}, {"type": "mcq", "emoji": "❓", "q": "___ est-ce que tu fais le week-end ?", "speak": "Qu'est-ce que tu fais le week-end ?", "choices": ["Qu'", "Où", "Qui"], "answer": 0, "why": "❓ Qu'est-ce que + sujet + verbe : Qu'est-ce que tu fais ?"}, {"type": "mcq", "emoji": "🎉", "q": "Nous ___ à la fête ce soir. (aller)", "speak": "Nous allons à la fête ce soir.", "choices": ["allons", "allez", "vont"], "answer": 0, "why": "🎉 Nous allons : aller au présent avec nous."}, {"type": "mcq", "emoji": "🏙️", "q": "Il habite ___ Caire.", "speak": "Il habite au Caire.", "choices": ["à", "au", "en"], "answer": 1, "why": "🏙️ Exception : au Caire (et au Fayoum, au Sinaï)."}, {"type": "mcq", "emoji": "✈️", "q": "Nous allons ___ Italie en vacances.", "speak": "Nous allons en Italie en vacances.", "choices": ["au", "à la", "en"], "answer": 2, "why": "✈️ en + pays féminin : en Italie, en France, en Égypte."}, {"type": "mcq", "emoji": "🏥", "q": "Elle va ___ médecin.", "speak": "Elle va chez le médecin.", "choices": ["chez le", "au", "à la"], "answer": 0, "why": "🏥 chez + profession = son lieu de travail : chez le médecin."}, {"type": "order", "q": "Remets les mots dans l'ordre :", "words": ["Demain", "nous", "allons", "visiter", "Louxor"], "speak": "Demain, nous allons visiter Louxor.", "why": "Futur proche : aller + infinitif. « Nous allons visiter Louxor. »"}, {"type": "mcq", "emoji": "🎂", "q": "Tu ___ choisir un cadeau d'anniversaire. (futur proche)", "speak": "Tu vas choisir un cadeau d'anniversaire.", "choices": ["vas", "va", "vont"], "answer": 0, "why": "🎂 Tu vas + infinitif : tu vas choisir."}, {"type": "listen", "q": "Écoute et choisis la bonne phrase :", "speak": "Je vais à la fête à vélo.", "choices": ["Je vais à la fête à vélo.", "Je vais au marché en bus.", "Je vais à l'école à pied."], "answer": 0, "why": "🚴 « à vélo » = by bike."}, {"type": "match", "q": "Associe chaque image à son aliment :", "pairs": [["🍗", "le poulet"], ["🧀", "le fromage"], ["🍎", "la pomme"], ["🍵", "le thé"]], "why": "Bravo ! Tu connais les aliments. 🍽️"}, {"type": "mcq", "emoji": "🍽️", "q": "Au restaurant : « Je ___ une pizza, s'il vous plaît. »", "speak": "Je voudrais une pizza, s'il vous plaît.", "choices": ["voudrais", "fais", "joue"], "answer": 0, "why": "🍽️ Je voudrais + nom : pour commander poliment."}, {"type": "mcq", "emoji": "💳", "q": "Je ___ par carte bancaire. (payer)", "speak": "Je paie par carte bancaire.", "choices": ["paie", "payons", "paient"], "answer": 0, "why": "💳 Je paie : payer avec je."}, {"type": "mcq", "emoji": "🎉", "q": "Nous ___ la fête à huit heures. (commencer)", "speak": "Nous commençons la fête à huit heures.", "choices": ["commence", "commençons", "commencent"], "answer": 1, "why": "🎉 Nous commençons : attention au ç avec nous !"}, {"type": "mcq", "emoji": "🧀", "q": "Elle ___ du fromage. (manger)", "speak": "Elle mange du fromage.", "choices": ["mange", "mangeons", "mangent"], "answer": 0, "why": "🧀 Elle mange : manger avec elle."}, {"type": "mcq", "emoji": "🍰", "q": "Ce gâteau est ___ ! (délicieux)", "speak": "Ce gâteau est délicieux !", "choices": ["délicieux", "salé", "froid"], "answer": 0, "why": "🍰 Délicieux = très bon à manger."}, {"type": "mcq", "emoji": "🥤", "q": "J'ai soif. Je voudrais ___ eau minérale.", "speak": "Je voudrais de l'eau minérale.", "choices": ["du", "de l'", "des"], "answer": 1, "why": "🥤 de l' + mot qui commence par une voyelle : de l'eau."}, {"type": "order", "q": "Remets les mots dans l'ordre :", "words": ["Je", "voudrais", "l'addition", ",", "s'il", "vous", "plaît"], "speak": "Je voudrais l'addition, s'il vous plaît.", "why": "« Je voudrais l'addition, s'il vous plaît. » 🧾"}, {"type": "mcq", "emoji": "❓", "q": "___ tu vas au restaurant ? — Pour manger une pizza.", "speak": "Pourquoi tu vas au restaurant ?", "choices": ["Pourquoi", "Où", "Quand"], "answer": 0, "why": "❓ Pourquoi demande la raison ; on répond avec pour + infinitif."}, {"type": "mcq", "emoji": "🏆", "q": "Le sport le plus populaire en Égypte, c'est…", "speak": "Le football est le sport le plus populaire en Égypte.", "choices": ["le ski", "le football", "le rugby"], "answer": 1, "why": "🏆 En Égypte, le football est le sport le plus populaire !"}];
+const TIME_PER_Q=20;
+/* ===== ÉTAT ===== */
+let idx=0,score=0,streak=0,bestStreak=0,correctCount=0,timer=null,timeLeft=0,answered=false,matchState=null,orderState=null,saved=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("fr"));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function pop(id){const e=$(id);e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");}
+function level(){return 1+Math.floor(correctCount/3);}
+function updateHUD(){$("hud-score").textContent="⭐ "+score;$("hud-level").textContent="Niveau "+level();$("hud-streak").textContent="🔥 "+streak;$("progress-bar").style.width=(idx/QUESTIONS.length*100)+"%";}
+function show(id){["screen-start","screen-game","screen-result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function startGame(){idx=0;score=0;streak=0;bestStreak=0;correctCount=0;saved=false;show("screen-game");render();}
+function startTimer(){clearInterval(timer);timeLeft=TIME_PER_Q;$("hud-timer").textContent="⏱️ "+timeLeft;
+ timer=setInterval(()=>{timeLeft--;$("hud-timer").textContent="⏱️ "+Math.max(timeLeft,0);if(timeLeft<=5)pop("hud-timer");if(timeLeft<=0){clearInterval(timer);if(!answered)finish(false,"⏰ Temps écoulé !");}},1000);}
+function render(){answered=false;updateHUD();const q=QUESTIONS[idx];const card=$("q-card");
+ card.style.animation="none";void card.offsetWidth;card.style.animation="";
+ let h='<div class="qtype">Question '+(idx+1)+' / '+QUESTIONS.length+'</div>';
+ if(q.emoji)h+='<span class="big-emoji">'+q.emoji+'</span>';
+ h+='<div class="question">'+q.q+'</div>';
+ if(q.speak&&q.type!=="listen")h+='<button class="speak" onclick="speak(QUESTIONS[idx].speak)">🔊 Écouter</button>';
+ if(q.type==="mcq"||q.type==="listen"){
+   if(q.type==="listen")h+='<button class="speak" onclick="speak(QUESTIONS[idx].speak)">🔊 Écouter la phrase</button>';
+   h+='<div class="choices">'+q.choices.map((c,i)=>'<button class="choice" onclick="answerMCQ(this,'+i+')">'+c+'</button>').join("")+'</div>';
+ }else if(q.type==="match"){
+   const left=q.pairs.map((p,i)=>({t:p[0],i})),right=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));
+   matchState={sel:null,done:0,errors:0};
+   h+='<div class="match-grid"><div>'+left.map(x=>'<div class="tile" data-side="L" data-i="'+x.i+'" onclick="pickTile(this)" style="margin-bottom:11px;font-size:30px">'+x.t+'</div>').join("")+'</div><div>'
+     +right.map(x=>'<div class="tile" data-side="R" data-i="'+x.i+'" onclick="pickTile(this)" style="margin-bottom:11px">'+x.t+'</div>').join("")+'</div></div>';
+ }else if(q.type==="order"){
+   orderState={picked:[]};
+   h+='<div class="answer-line" id="answer-line"></div><div class="words" id="word-bank">'
+     +shuffle(q.words.map((w,i)=>({w,i}))).map(x=>'<button class="word" data-w="'+x.w+'" onclick="pickWord(this)">'+x.w+'</button>').join("")+'</div>'
+     +'<button class="btn next" onclick="checkOrder()">✔ Vérifier</button>';
+ }
+ h+='<div class="feedback" id="feedback"></div><button class="btn next hidden" id="next-btn" onclick="nextQ()">Question suivante ➜</button>';
+ card.innerHTML=h;startTimer();
+ if(q.type==="listen")setTimeout(()=>speak(q.speak),450);
+}
+function answerMCQ(btn,i){if(answered)return;const q=QUESTIONS[idx];const ok=i===q.answer;
+ document.querySelectorAll(".choice").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");});
+ if(!ok)btn.classList.add("wrong");finish(ok);}
+function pickTile(el){if(answered||el.classList.contains("done"))return;const q=QUESTIONS[idx];
+ if(!matchState.sel){matchState.sel=el;el.classList.add("sel");return;}
+ const a=matchState.sel;if(a===el){a.classList.remove("sel");matchState.sel=null;return;}
+ if(a.dataset.side===el.dataset.side){a.classList.remove("sel");matchState.sel=el;el.classList.add("sel");return;}
+ if(a.dataset.i===el.dataset.i){a.classList.add("done");el.classList.add("done");a.classList.remove("sel");matchState.sel=null;matchState.done++;
+   speak(q.pairs[+a.dataset.i][1]);score+=3;pop("hud-score");updateHUD();
+   if(matchState.done===q.pairs.length)finish(matchState.errors===0,null,true);
+ }else{matchState.errors++;el.classList.add("bad");a.classList.add("bad");setTimeout(()=>{el.classList.remove("bad");a.classList.remove("bad","sel");},500);matchState.sel=null;}}
+function pickWord(btn){if(answered)return;btn.classList.add("used");orderState.picked.push(btn.dataset.w);
+ const chip=document.createElement("button");chip.className="word";chip.textContent=btn.dataset.w;
+ chip.onclick=()=>{if(answered)return;orderState.picked.splice(orderState.picked.indexOf(btn.dataset.w),1);btn.classList.remove("used");chip.remove();};
+ $("answer-line").appendChild(chip);speak(btn.dataset.w);}
+function checkOrder(){if(answered)return;const q=QUESTIONS[idx];
+ if(orderState.picked.length<q.words.length){toast("Choisis tous les mots ! ✋");return;}
+ finish(orderState.picked.join(" ")===q.words.join(" "));}
+function finish(ok,customMsg,partial){if(answered)return;answered=true;clearInterval(timer);const q=QUESTIONS[idx];
+ let gained=0;
+ if(ok){correctCount++;streak++;bestStreak=Math.max(bestStreak,streak);
+   gained=10+Math.min(streak-1,5)*2+Math.max(timeLeft,0);score+=gained;
+   if(streak===3)toast("🔥 Série de 3 ! Bonus !");if(streak===5)toast("🔥🔥 Série de 5 ! Incroyable !");
+   confetti(70);
+ }else{streak=0;}
+ if(q.speak)speak(q.speak);
+ const fb=$("feedback");fb.className="feedback "+(ok?"ok":"ko");
+ fb.innerHTML=(customMsg?customMsg+"<br>":"")+(ok?"✅ Bravo ! +"+gained+" points<br>":"❌ Essaie encore la prochaine fois !<br>")+(q.why||"");
+ $("next-btn").classList.remove("hidden");$("next-btn").textContent=idx===QUESTIONS.length-1?"Voir mon résultat 🏆":"Question suivante ➜";
+ pop("hud-score");pop("hud-streak");updateHUD();}
+function nextQ(){idx++;if(idx>=QUESTIONS.length)showResult();else render();}
+function showResult(){show("screen-result");$("progress-bar").style.width="100%";
+ const ratio=correctCount/QUESTIONS.length;
+ const stars=ratio>=.9?3:ratio>=.65?2:ratio>=.4?1:0;
+ [...$("stars").children].forEach((s,i)=>{s.className=i<stars?"on":"";s.style.animationDelay=(i*.25)+"s";});
+ $("final-score").textContent=score+" ⭐";
+ $("final-msg").textContent=correctCount+" / "+QUESTIONS.length+" bonnes réponses · "+(stars===3?"Excellent, champion du français ! 🏆":stars===2?"Très bien, continue ! 💪":stars===1?"Bon début, encore un effort ! 🌱":"Ne lâche rien, rejoue et progresse ! 🔁");
+ const badges=[];
+ if(correctCount>=1)badges.push("🌱 Premier pas");
+ if(bestStreak>=3)badges.push("🔥 Série de feu");
+ if(bestStreak>=5)badges.push("⚡ Éclair");
+ if(ratio===1)badges.push("👑 Sans faute");
+ if(score>=150)badges.push("💎 Score de diamant");
+ $("badges").innerHTML=badges.map((b,i)=>'<span class="badge" style="animation-delay:'+(i*.15)+'s">'+b+'</span>').join("");
+ const best=+localStorage.getItem("mm-best")||0;
+ if(score>best){localStorage.setItem("mm-best",score);toast("🏆 Nouveau record personnel !");}
+ if(stars>=2)confetti(220);
+ renderBoard();}
+function saveScore(){if(saved){toast("Score déjà enregistré ✔");return;}
+ const name=($("player-name").value||"Joueur").trim()||"Joueur";
+ const board=JSON.parse(localStorage.getItem("mm-board")||"[]");
+ board.push({name,score,date:new Date().toLocaleDateString("fr-FR")});
+ board.sort((a,b)=>b.score-a.score);localStorage.setItem("mm-board",JSON.stringify(board.slice(0,10)));
+ saved=true;renderBoard(name);toast("🏆 Score enregistré !");}
+function renderBoard(me){const board=JSON.parse(localStorage.getItem("mm-board")||"[]");
+ if(!board.length){$("board-wrap").innerHTML="";return;}
+ $("board-wrap").innerHTML='<table class="board"><tr><th>#</th><th>Joueur</th><th>Score</th></tr>'
+  +board.map((r,i)=>'<tr class="'+(me&&r.name===me&&r.score===score?"me":"")+'"><td>'+["🥇","🥈","🥉"][i]||(i+1)+'</td><td>'+r.name.replace(/</g,"&lt;")+'</td><td>⭐ '+r.score+'</td></tr>').join("")+'</table>';}
+/* Confetti canvas */
+const cv=$("confetti"),ctx=cv.getContext("2d");let parts=[],raf=null;
+function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight;}sizeCanvas();addEventListener("resize",sizeCanvas);
+function confetti(n){const colors=["#ffc400","#0055a4","#ef4135","#2ec4b6","#ffffff"];
+ for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.35,w:6+Math.random()*7,h:9+Math.random()*8,vy:2.4+Math.random()*3.4,vx:-1.6+Math.random()*3.2,r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,c:colors[i%colors.length]});
+ if(!raf)tick();}
+function tick(){ctx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(p=>p.y<cv.height+30);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+ raf=parts.length?requestAnimationFrame(tick):(ctx.clearRect(0,0,cv.width,cv.height),null);}
+const best0=+localStorage.getItem("mm-best")||0;
+if(best0)$("best-line").textContent="🏆 Ton meilleur score : "+best0+" ⭐";
+</script>
+</body>
+</html>
