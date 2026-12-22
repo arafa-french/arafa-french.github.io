@@ -142,6 +142,7 @@
   <nav class="modes" aria-label="Choisis">
     <button class="mode on" data-mode="revision"><span class="ico">📖</span>Révision</button>
     <button class="mode" data-mode="training"><span class="ico">✏️</span>Entraînement</button>
+    <button class="mode" data-mode="reading"><span class="ico">📚</span>Lecture</button>
     <button class="mode" data-mode="exam"><span class="ico">🏆</span>Examen du trimestre</button>
   </nav>
 
@@ -269,6 +270,13 @@
     <div class="quiz" id="trainQuiz"></div>
   </section>
 
+
+  <!-- ============ LECTURE ============ -->
+  <section id="view-reading" class="hidden">
+    <h2 class="sec">Lecture 📚</h2>
+    <p class="hint">Lis le texte, écoute-le, puis réponds aux questions.</p>
+    <div id="readingBox"></div>
+  </section>
   <!-- ============ EXAMEN ============ -->
   <section id="view-exam" class="hidden">
     <h2 class="sec">Examen du trimestre 🏆</h2>
@@ -591,12 +599,61 @@ function showExamResult(score, total, mistakes){
 }
 examStartScreen();
 
+
+/* ---------- Lecture ---------- */
+var READING=[
+{title:"Texte 1 — Léa et Omar 🌍",text:"Bonjour ! Je m’appelle Léa Martin. J’ai onze ans. Je viens de France et je suis française. J’habite en Égypte, au Caire. Je parle français et anglais. Mon ami Omar vient d’Égypte. Il est égyptien et il habite aussi au Caire. Omar parle arabe et français. Nous sommes élèves à la même école.",qs:[
+["D’où vient Léa ?",["De France","D’Égypte","Du Canada","D’Italie"]],
+["Quelle est la nationalité de Léa ?",["Française","Égyptienne","Anglaise","Canadienne"]],
+["Où habite Léa ?",["En Égypte","En France","Au Brésil","Aux États-Unis"]],
+["Omar parle quelles langues ?",["Arabe et français","Français et anglais","Arabe et espagnol","Anglais et allemand"]],
+["Léa et Omar sont…",["élèves à la même école","professeurs","frère et sœur","touristes en France"]]]},
+{title:"Texte 2 — En ville 🏙️",text:"Samedi, Karim va en ville avec sa sœur Nadia. D’abord, ils vont au marché en bus. Le marché est à côté de la banque. Ensuite, Nadia va à la pharmacie à pied. La pharmacie est en face du cinéma. Karim va au musée à vélo. Le musée est entre la place et le supermarché. Le soir, ils rentrent à la maison en voiture.",qs:[
+["Comment Karim et Nadia vont-ils au marché ?",["En bus","À vélo","À pied","En avion"]],
+["Le marché est à côté de quoi ?",["De la banque","Du musée","De l’école","De la place"]],
+["Où va Nadia à pied ?",["À la pharmacie","Au musée","Au marché","À la banque"]],
+["La pharmacie est en face de quoi ?",["Du cinéma","Du supermarché","De la banque","De la place"]],
+["Comment rentrent-ils le soir ?",["En voiture","En bus","À vélo","À pied"]]]},
+{title:"Texte 3 — Le chemin de l’école 🧭",text:"Pour aller à l’école, Adam sort de la maison et va tout droit. Au feu rouge, il tourne à gauche. Il traverse la rue sur le trottoir. Ensuite, il prend la première rue à droite. L’école est à côté de la bibliothèque, en face du parc. Sa mère lui dit : « Fais attention ! Ne cours pas dans la rue et regarde les feux ! » Adam arrive à l’école à pied.",qs:[
+["D’abord, Adam va…",["tout droit","à gauche","à droite","en bus"]],
+["Au feu rouge, il tourne…",["à gauche","à droite","tout droit","en arrière"]],
+["Quelle rue prend-il ensuite ?",["La première rue à droite","La deuxième rue à gauche","La première rue à gauche","La rue du marché"]],
+["L’école est en face de quoi ?",["Du parc","De la banque","Du cinéma","Du musée"]],
+["Comment Adam arrive-t-il à l’école ?",["À pied","En voiture","À vélo","En bus"]]]}
+];
+(function(){
+ var box=document.getElementById("readingBox");
+ READING.forEach(function(t){
+  var card=document.createElement("div");card.className="card";card.style.marginBottom="18px";
+  var h=document.createElement("h3");h.textContent=t.title;card.appendChild(h);
+  var par=document.createElement("p");par.style.fontSize="1.15em";par.style.lineHeight="1.7";par.textContent=t.text;card.appendChild(par);
+  var lis=document.createElement("button");lis.className="listen";lis.textContent="🔊 Écouter le texte";
+  lis.addEventListener("click",function(){speak(t.text);});card.appendChild(lis);
+  t.qs.forEach(function(item,qi){
+   var q=document.createElement("p");q.innerHTML="<b>"+(qi+1)+". "+item[0]+"</b>";card.appendChild(q);
+   var opts=item[1].slice();var correct=opts[0];
+   opts.sort(function(){return Math.random()-0.5;});
+   var fb=document.createElement("p");
+   opts.forEach(function(o){
+    var b=document.createElement("button");b.className="listen";b.style.display="block";b.style.margin="6px 0";b.textContent=o;
+    b.addEventListener("click",function(){
+     if(o===correct){b.style.background="#1a9e54";b.style.color="#fff";fb.textContent="Bravo ! ⭐";speak("Bravo !");addStar();}
+     else{b.style.background="#d33";b.style.color="#fff";fb.textContent="Essaie encore ! 💪";}
+    });
+    card.appendChild(b);
+   });
+   card.appendChild(fb);
+  });
+  box.appendChild(card);
+ });
+})();
+
 /* ---------- Mode tabs ---------- */
 document.querySelectorAll(".mode").forEach(function(btn){
   btn.addEventListener("click",function(){
     document.querySelectorAll(".mode").forEach(function(b){b.classList.remove("on");});
     btn.classList.add("on");
-    ["revision","training","exam"].forEach(function(m){
+    ["revision","training","reading","exam"].forEach(function(m){
       document.getElementById("view-"+m).classList.toggle("hidden", m !== btn.getAttribute("data-mode"));
     });
     window.scrollTo({top:0,behavior:"smooth"});
