@@ -628,7 +628,17 @@ var READING=[
   var h=document.createElement("h3");h.textContent=t.title;card.appendChild(h);
   var par=document.createElement("p");par.style.fontSize="1.15em";par.style.lineHeight="1.7";par.textContent=t.text;card.appendChild(par);
   var lis=document.createElement("button");lis.className="listen";lis.textContent="🔊 Écouter le texte";
-  lis.addEventListener("click",function(){speak(t.text);});card.appendChild(lis);
+  lis.addEventListener("click",function(){
+   try{
+    speechSynthesis.cancel();
+    t.text.split(/(?<=[.!?])\s+/).forEach(function(sent){
+     var u=new SpeechSynthesisUtterance(sent);u.lang="fr-FR";u.rate=0.82;
+     var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("fr")===0;});
+     if(vs.length)u.voice=vs[0];
+     speechSynthesis.speak(u);
+    });
+   }catch(e){}
+  });card.appendChild(lis);
   t.qs.forEach(function(item,qi){
    var q=document.createElement("p");q.innerHTML="<b>"+(qi+1)+". "+item[0]+"</b>";card.appendChild(q);
    var opts=item[1].slice();var correct=opts[0];
