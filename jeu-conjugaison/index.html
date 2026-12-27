@@ -415,6 +415,25 @@
     .ps-qr svg{width:54px;height:54px;flex:none}
     .ps-qr b{display:block;font-size:11px;max-width:105px;line-height:1.3}
   }
+
+  /* ---------- écoute : prononciation de chaque forme ---------- */
+  .listen-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .listen-select{font:inherit;font-weight:900;padding:10px 14px;border-radius:99px;border:2px solid var(--line);
+    background:var(--surface2);color:var(--ink);max-width:100%}
+  .listen-all{border:0;border-radius:99px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer;
+    background:var(--blue);color:#fff}
+  .listen-all:disabled{opacity:.55;cursor:wait}
+  .conj .listen-btn{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:99px;
+    width:40px;height:40px;font-size:1.05rem;cursor:pointer;line-height:1}
+  .conj .listen-btn:hover{border-color:var(--blue)}
+  .conj .listen-btn.playing{background:var(--blue);border-color:var(--blue)}
+  .conj .form-wrap{display:flex;align-items:center;gap:10px}
+  .vf-listen{margin-inline-start:auto;border:0;background:transparent;font-size:1rem;cursor:pointer;
+    padding:2px 4px;border-radius:8px;line-height:1}
+  .vf-item .vf-cat{margin-inline-start:0}
+  .feedback .listen-feedback{border:0;border-radius:99px;padding:8px 16px;font:inherit;font-weight:900;
+    cursor:pointer;background:var(--blue);color:#fff;margin-top:8px}
+  .feedback .listen-feedback:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body>
@@ -555,9 +574,13 @@
     </div>
 
 <h2 class="section">Révise vite avant de jouer 📖</h2>
-    <p class="section-sub">Clique sur un verbe pour voir sa conjugaison au <span class="fr">présent</span>.</p>
+    <p class="section-sub">Choisis un verbe, puis clique sur 🔊 pour écouter chaque forme séparément, avec une vraie voix française : <span class="fr">je suis</span>, <span class="fr">tu es</span>…</p>
     <div class="ref">
-      <div class="ref-chips fr" id="refChips"></div>
+      <div class="listen-bar">
+      <select class="listen-select fr" id="listenSelect" aria-label="Choisis un verbe à écouter"></select>
+      <button type="button" class="listen-all" id="listenAll">▶️ Écouter tout le verbe</button>
+    </div>
+    <div class="ref-chips fr" id="refChips"></div>
       <div class="conj fr" id="conjTable"></div>
       <div class="formulas">
         <div class="formula">
@@ -3479,7 +3502,15 @@ function vfRenderList(){
         var tag = document.createElement("span"); tag.className = "vf-cat";
         tag.textContent = cat.id==="g1" ? "1er" : cat.id==="g2" ? "2e" :
                           cat.id==="irr" ? "irr." : cat.id==="re" ? "-re" : "pron.";
-        label.appendChild(cb); label.appendChild(name); label.appendChild(tag);
+        var lb = document.createElement("button");
+        lb.type = "button"; lb.className = "vf-listen"; lb.textContent = "🔊";
+        lb.title = "Écouter " + v.inf;
+        lb.setAttribute("aria-label", "Écouter la conjugaison de " + v.inf);
+        lb.addEventListener("click", function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          if(window.listenVerb) window.listenVerb(v.inf, true);
+        });
+        label.appendChild(cb); label.appendChild(name); label.appendChild(lb); label.appendChild(tag);
         list.appendChild(label);
       });
   });
@@ -3833,7 +3864,15 @@ function answer(given, btn, timedOut){
                                    : (timedOut ? "⏰ Le temps est fini !" : pick(ENCOURAGE)))+"</div>"+
     "<p class='answer-line'>La bonne réponse : <span class='fr'>"+fullSentence+"</span></p>"+
     (accentNote ? "<p>C'est juste ! Mais attention à l'accent : on écrit <b class='fr'>"+q.correct+"</b>.</p>" : "")+
-    "<p>"+q.expl+"</p>";
+    "<p>"+q.expl+"</p>"+
+    (q.tense==="Présent"
+      ? "<button type='button' class='listen-feedback' id='fbListen'>🔊 Écouter : <span class='fr'>"+fullSentence.replace(/\.$/,"")+"</span></button>"
+      : "");
+  var fbBtn = $("fbListen");
+  if(fbBtn) fbBtn.addEventListener("click", function(){
+    var prIdx = {je:0,tu:1,il:2,elle:2,nous:3,vous:4,ils:5,elles:5}[q.pron];
+    if(window.playForm) window.playForm(q.verb, prIdx, fbBtn);
+  });
 
   var nb = $("nextBtn");
   nb.textContent = state.idx+1>=GAME_TOTAL ? "Voir le résultat 🏁" : "Question suivante →";
@@ -3953,20 +3992,121 @@ $("homeBtn").addEventListener("click",function(){
   window.scrollTo(0,0);
 });
 
-/* ===================== reference tables ===================== */
+/* ===================== écoute : chaque forme séparément =====================
+   Voix française naturelle enregistrée (pas la voix du navigateur).
+   Les clips vivent dans jeu-conjugaison-audio-0..7.js (8 morceaux),
+   chargé au premier clic seulement, pour ne pas alourdir l'ouverture.
+   window.CONJ_AUDIO = { "être": ["data:audio/mpeg;base64,...", ... x7], ... }
+   Index 0 = infinitif, 1..6 = je, tu, il/elle, nous, vous, ils/elles. */
 var REF_VERBS = ["être","avoir","aller","faire","parler","finir","attendre","prendre","venir","pouvoir","vouloir","devoir","savoir","recevoir"];
 var ALL_PRESENT = ALL_V;
 var PRON6 = ["je","tu","il / elle","nous","vous","ils / elles"];
+var listenInf = "être";
+var conjAudioPromises = {}, conjPlayer = null, conjPlayingBtn = null;
+
+function conjShard(inf){
+  var n = 0; for(var i=0;i<inf.length;i++) n += inf.codePointAt(i);
+  return n % 8;
+}
+function loadConjAudio(inf){
+  if(window.CONJ_AUDIO && window.CONJ_AUDIO[inf]) return Promise.resolve(window.CONJ_AUDIO);
+  var shard = conjShard(inf);
+  if(conjAudioPromises[shard]) return conjAudioPromises[shard];
+  conjAudioPromises[shard] = new Promise(function(resolve, reject){
+    var sc = document.createElement("script");
+    var base = location.pathname.indexOf("/jeu-conjugaison/") >= 0 ? "../" : "";
+    sc.src = base + "jeu-conjugaison-audio-" + shard + ".js";
+    sc.onload = function(){ (window.CONJ_AUDIO && window.CONJ_AUDIO[inf]) ? resolve(window.CONJ_AUDIO) : reject(new Error("audio")); };
+    sc.onerror = function(){ delete conjAudioPromises[shard]; reject(new Error("audio")); };
+    document.head.appendChild(sc);
+  });
+  return conjAudioPromises[shard];
+}
+function stopConj(){
+  if(conjPlayer){ try{ conjPlayer.pause(); }catch(e){} conjPlayer = null; }
+  if(conjPlayingBtn){ conjPlayingBtn.classList.remove("playing"); conjPlayingBtn.disabled = false; conjPlayingBtn = null; }
+}
+/* formIdx: -1 = infinitif, 0..5 = je..ils/elles. Returns a Promise. */
+function playForm(inf, formIdx, btn){
+  stopConj();
+  if(btn){ btn.disabled = true; btn.classList.add("playing"); conjPlayingBtn = btn; }
+  return loadConjAudio(inf).then(function(map){
+    var clips = map[inf];
+    if(!clips) throw new Error("verbe inconnu");
+    var src = clips[formIdx + 1];
+    if(!src) throw new Error("forme inconnue");
+    return new Promise(function(resolve){
+      var a = new Audio(src);
+      conjPlayer = a;
+      a.onended = function(){ stopConj(); resolve(true); };
+      a.onerror = function(){ stopConj(); resolve(false); };
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){ stopConj(); resolve(false); });
+    });
+  }).catch(function(){
+    stopConj();
+    alert("Le son n'a pas pu se charger. Vérifie ta connexion et réessaie 🔊");
+    return false;
+  });
+}
+window.playForm = playForm;
+
 function showRef(inf){
+  listenInf = inf;
   var v = ALL_PRESENT.filter(function(x){return x.inf===inf;})[0];
+  if(!v) return;
+  var sel = $("listenSelect"); if(sel && sel.value !== inf) sel.value = inf;
   Array.prototype.forEach.call($("refChips").children,function(b){
     b.classList.toggle("active", b.textContent===inf);
   });
-  $("conjTable").innerHTML = PRON6.map(function(p,i){
+  var head = "<div><span class='pron'>infinitif</span><span class='form-wrap'><span class='form'>"+v.inf+"</span>"+
+    "<button type='button' class='listen-btn' data-form='-1' aria-label='Écouter "+v.inf+"'>🔊</button></span></div>";
+  $("conjTable").innerHTML = head + PRON6.map(function(p,i){
     var pronDisp = (p==="je") ? displayPronoun("je", v.forms[i]) : p;
-    return "<div><span class='pron'>"+pronDisp+"</span><span class='form'>"+v.forms[i]+"</span></div>";
+    var full = pronDisp + (pronDisp==="j'" ? "" : " ") + v.forms[i];
+    return "<div><span class='pron'>"+pronDisp+"</span><span class='form-wrap'><span class='form'>"+v.forms[i]+"</span>"+
+      "<button type='button' class='listen-btn' data-form='"+i+"' aria-label='Écouter "+full+"'>🔊</button></span></div>";
   }).join("");
+  Array.prototype.forEach.call($("conjTable").querySelectorAll(".listen-btn"),function(b){
+    b.addEventListener("click",function(){
+      playForm(listenInf, parseInt(b.getAttribute("data-form"),10), b);
+    });
+  });
 }
+window.listenVerb = function(inf, scroll){
+  showRef(inf);
+  if(scroll){
+    var el = $("listenSelect");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+};
+
+/* select with every verb, grouped like the selection list */
+(function(){
+  var sel = $("listenSelect");
+  VF_CATS.forEach(function(cat){
+    var og = document.createElement("optgroup"); og.label = cat.label;
+    ALL_V.filter(function(v){ return v.cat===cat.id; })
+      .slice().sort(function(a,b){ return a.inf.localeCompare(b.inf,"fr"); })
+      .forEach(function(v){
+        var o = document.createElement("option"); o.value = v.inf; o.textContent = v.inf;
+        og.appendChild(o);
+      });
+    sel.appendChild(og);
+  });
+  sel.addEventListener("change",function(){ showRef(sel.value); });
+  $("listenAll").addEventListener("click",function(){
+    var btn = this, inf = listenInf;
+    btn.disabled = true;
+    var chain = Promise.resolve();
+    [-1,0,1,2,3,4,5].forEach(function(i){
+      chain = chain.then(function(){ return playForm(inf, i, null); })
+                   .then(function(){ return new Promise(function(r){ setTimeout(r, 250); }); });
+    });
+    chain.then(function(){ btn.disabled = false; });
+  });
+})();
+
 REF_VERBS.forEach(function(inf){
   var b=document.createElement("button");
   b.textContent=inf;
