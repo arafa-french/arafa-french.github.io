@@ -3506,7 +3506,10 @@ $("vfAll").addEventListener("click", function(){
 $("vfNone").addEventListener("click", function(){
   selectedVerbs.clear(); vfSave(); vfRender();
 });
-/* Preselection from QR / shared link: ?verbes=parler,finir,être */
+/* QR / shared link: ?verbes=être&auto=1
+   A verb link preselects only those verbs and starts immediately (no menu).
+   Old printed QR codes without auto=1 behave the same; auto=0 opts out. */
+var QR_AUTO_START = null;
 (function(){
   try{
     var q=new URLSearchParams(location.search);
@@ -3514,7 +3517,18 @@ $("vfNone").addEventListener("click", function(){
     if(raw){
       var wanted=raw.split(",").map(function(x){return x.trim();}).filter(Boolean);
       var valid=wanted.filter(function(inf){return ALL_V.some(function(v){return v.inf===inf;});});
-      if(valid.length){ selectedVerbs=new Set(valid); vfSave(); }
+      if(valid.length){
+        selectedVerbs=new Set(valid); vfSave();
+        if(q.get("auto")!=="0"){
+          var niveau=(q.get("niveau")||q.get("level")||"present").toLowerCase();
+          var level = niveau==="present" ? "t:present"
+            : ["1","2","3","4","mix"].indexOf(niveau)>=0 ? niveau
+            : niveau.indexOf("t:")===0 ? niveau : "t:present";
+          var count=parseInt(q.get("questions")||q.get("count")||"10",10);
+          if(!(count>=1 && count<=200)) count=10;
+          QR_AUTO_START={level:level,count:count};
+        }
+      }
     }
   }catch(e){}
 })();
@@ -3975,7 +3989,7 @@ function psPrompt(i,form){
 }
 function gameUrlFor(infs){
   return "https://arafa-french.github.io/jeu-conjugaison.html?verbes="+
-    infs.map(function(x){return encodeURIComponent(x);}).join(",");
+    infs.map(function(x){return encodeURIComponent(x);}).join(",")+"&auto=1";
 }
 function qrSvg(url){
   try{
@@ -4074,6 +4088,8 @@ $("errClear").addEventListener("click",function(){
   if(confirm("Effacer toutes tes erreurs ?")){ saveJSON(ERR_KEY,{}); renderErreurs(); }
 });
 renderDaily(); renderErreurs();
+/* QR scan: skip the menu and start on the selected verb(s) right away. */
+if(QR_AUTO_START) startGame(QR_AUTO_START.level,{count:QR_AUTO_START.count});
 </script>
 </body>
 </html>
