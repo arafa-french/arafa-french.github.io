@@ -25,7 +25,8 @@ button:active{transform:scale(.98)} .alt{background:#e8f0fb;color:#0b2a5b}.big{w
 <div><label>Nombre de documents de compréhension (5 questions chacun)</label><input id="npass" type="number" min="0" max="4" value="2"></div>
 <div><label>Nombre de questions — Situations</label><input id="nsit" type="number" min="0" max="30" value="7"></div>
 <div><label>Nombre de questions — Grammaire</label><input id="ngram" type="number" min="0" max="87" value="13"></div>
-<div><label>Temps par question en secondes (0 = sans minuteur)</label><input id="tsec" type="number" min="0" max="600" value="60"></div>
+<div><label>⏱ Temps par question de compréhension en secondes (0 = sans minuteur)</label><input id="tcomp" type="number" min="0" max="1200" value="180"><div class="small">Plus long, pour lire le document tranquillement.</div></div>
+<div><label>⏱ Temps par question — Situations et grammaire, en secondes (0 = sans minuteur)</label><input id="tsec" type="number" min="0" max="600" value="60"></div>
 <div><label>Numéro de version de l’examen (changez-le pour une nouvelle version)</label><input id="seed" type="number" value="1"></div>
 </div>
 <label>🔥 Pourcentage de questions difficiles : <span id="diffv">25%</span></label>
@@ -204,7 +205,7 @@ function shuffled(arr,r){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math
 function pick(bank,n,diff,r){n=Math.min(n,bank.length);let hard=shuffled(bank.filter(q=>q[4]),r),easy=shuffled(bank.filter(q=>!q[4]),r);
  let nh=Math.round(n*diff/100);nh=Math.min(nh,hard.length);let ne=Math.min(n-nh,easy.length);nh=Math.min(n-ne,hard.length);
  return shuffled([...hard.slice(0,nh),...easy.slice(0,ne)],r)}
-function cfgFromUI(){return{name:$('gname').value,npass:+$('npass').value,nsit:+$('nsit').value,ngram:+$('ngram').value,tsec:+$('tsec').value,seed:+$('seed').value,diff:+$('diff').value,instant:$('instant').checked?1:0}}
+function cfgFromUI(){return{name:$('gname').value,npass:+$('npass').value,nsit:+$('nsit').value,ngram:+$('ngram').value,tcomp:+$('tcomp').value,tsec:+$('tsec').value,seed:+$('seed').value,diff:+$('diff').value,instant:$('instant').checked?1:0}}
 function link(c){let u=new URL(location.href.split('?')[0]);u.searchParams.set('exam','1');
  Object.entries(c).forEach(([k,v])=>u.searchParams.set(k,v));return u.toString()}
 let Q=[],idx=0,score=0,answers=[],timer=null,left=0,CFG=null;
@@ -215,14 +216,15 @@ function build(c){CFG=c;let r=rng(c.seed*7919+13);Q=[];
  idx=0;score=0;answers=[];$('teacher').classList.add('hidden');$('result').classList.add('hidden');$('exam').classList.remove('hidden');
  $('etitle').textContent=c.name;show()}
 function show(){clearInterval(timer);let it=Q[idx];if(!it)return finish();
- $('meta').textContent=it.sec+" • Question "+(idx+1)+" / "+Q.length+(CFG.tsec?" • ⏱ "+CFG.tsec+"s / question":"");
+ let tlimit=it.pass?(CFG.tcomp??CFG.tsec):CFG.tsec;
+ $('meta').textContent=it.sec+" • Question "+(idx+1)+" / "+Q.length+(tlimit?" • ⏱ "+tlimit+"s / question":"");
  $('prog').style.width=(idx/Q.length*100)+"%";
  if(it.pass){$('passage').classList.remove('hidden');$('passage').textContent=it.pass}else $('passage').classList.add('hidden');
  $('qtext').textContent=(idx+1)+". "+it.q[0];$('fb').classList.add('hidden');$('next').classList.add('hidden');
  let r=rng(CFG.seed*104729+idx*97+5);let order=shuffled(it.q[1].map((o,i)=>({o,ok:i===it.q[2]})),r);
  $('opts').innerHTML="";order.forEach((x,i)=>{let b=document.createElement('button');b.className='opt';
   b.textContent="ABCD"[i]+". "+x.o;b.addEventListener('click',()=>answer(x,b));$('opts').appendChild(b)});
- if(CFG.tsec>0){left=CFG.tsec;$('timer').textContent="⏱ "+left+"s";
+ if(tlimit>0){left=tlimit;$('timer').textContent="⏱ "+left+"s";
   timer=setInterval(()=>{left--;$('timer').textContent="⏱ "+Math.max(left,0)+"s";if(left<=0){clearInterval(timer);answer(null,null)}},1000)}
  else $('timer').textContent="";window.scrollTo({top:0,behavior:'smooth'})}
 function answer(x,btn){clearInterval(timer);let it=Q[idx];let ok=!!(x&&x.ok);if(ok)score++;
@@ -248,5 +250,5 @@ $('make').addEventListener('click',()=>{let c=cfgFromUI();let u=link(c);$('link'
  $('copy').classList.remove('hidden');$('copy').addEventListener('click',()=>navigator.clipboard&&navigator.clipboard.writeText(u))});
 $('preview').addEventListener('click',()=>build(cfgFromUI()));
 let p=new URLSearchParams(location.search);
-if(p.get('exam')){build({name:p.get('name')||"Grade 12 — Unité 2",npass:+p.get('npass')||0,nsit:+p.get('nsit')||0,ngram:+p.get('ngram')||0,tsec:+p.get('tsec')||0,seed:+p.get('seed')||1,diff:+p.get('diff')||0,instant:+p.get('instant')||0})}
+if(p.get('exam')){build({name:p.get('name')||"Grade 12 — Unité 2",npass:+p.get('npass')||0,nsit:+p.get('nsit')||0,ngram:+p.get('ngram')||0,tcomp:p.get('tcomp')!==null?+p.get('tcomp'):(+p.get('tsec')||0),tsec:+p.get('tsec')||0,seed:+p.get('seed')||1,diff:+p.get('diff')||0,instant:+p.get('instant')||0})}
 </script></body></html>
