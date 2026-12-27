@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 — Unité 2 — Examen interactif | Monsieur Mohamed</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#eef4fb;color:#12233d}
+header{background:linear-gradient(135deg,#0b2a5b,#1463c3);color:#fff;padding:18px;text-align:center}
+header h1{margin:4px;font-size:clamp(20px,4vw,34px)} .logo{width:54px;height:54px;border-radius:50%;background:#fff;color:#0b2a5b;font-weight:900;font-size:30px;display:grid;place-items:center;margin:auto}
+main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0002}
+label{display:block;font-weight:700;margin:12px 0 4px}input[type=number],input[type=text]{width:100%;padding:12px;border:2px solid #bcd;border-radius:10px;font-size:17px}
+input[type=range]{width:100%;height:36px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;background:#1463c3;color:#fff;margin:6px 4px}
+button:active{transform:scale(.98)} .alt{background:#e8f0fb;color:#0b2a5b}.big{width:100%;font-size:20px;padding:17px}
+.opt{display:block;width:100%;text-align:left;background:#f3f7fd;color:#12233d;border:2px solid #c9d9ef;margin:9px 0}
+.opt.sel{border-color:#1463c3;background:#dbeafe}.opt.good{background:#d9f5df;border-color:#1a9e4b}.opt.bad{background:#ffe0e0;border-color:#d33}
+.passage{background:#fff8e6;border-right:6px solid #f2b705;padding:14px;border-radius:12px;line-height:1.75;font-size:18px}
+#timer{font-size:26px;font-weight:900;color:#c0392b;text-align:center}.bar{height:10px;background:#dde7f3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#f2b705}
+#qr{text-align:center}#qr img{width:min(300px,80vw);background:#fff;padding:8px}.small{color:#567;font-size:14px;word-break:break-all}
+.feedback{padding:12px;border-radius:12px;background:#eef7ee}.hidden{display:none}
+</style></head><body>
+<header><div class="logo">M</div><h1>Grade 12 National — Unité 2</h1><div>Le Club des gourmands • Examen interactif</div><div>Monsieur Mohamed — Le français avec Monsieur Mohamed</div></header>
+<main>
+<section id="teacher" class="card">
+<h2>🎛️ لوحة المدرس — إنشاء الامتحان</h2>
+<div class="grid">
+<div><label>اسم المجموعة / الامتحان</label><input id="gname" type="text" value="Grade 12 — Unité 2"></div>
+<div><label>عدد قطع الفهم (كل قطعة 5 أسئلة)</label><input id="npass" type="number" min="0" max="4" value="2"></div>
+<div><label>عدد أسئلة المواقف Situations</label><input id="nsit" type="number" min="0" max="30" value="7"></div>
+<div><label>عدد أسئلة الجرامر Grammaire</label><input id="ngram" type="number" min="0" max="87" value="13"></div>
+<div><label>المؤقت لكل سؤال بالثواني (0 = بدون مؤقت)</label><input id="tsec" type="number" min="0" max="600" value="60"></div>
+<div><label>رقم نسخة الامتحان Seed (غيّره لنسخة جديدة)</label><input id="seed" type="number" value="1"></div>
+</div>
+<label>🔥 نسبة الأسئلة الصعبة: <span id="diffv">25%</span></label>
+<input id="diff" type="range" min="0" max="100" step="5" value="25">
+<div class="small">0% = كله عادي • 25% = ربع الأسئلة صعبة • 100% = كله صعب (حسب المتاح في البنك). النسبة تُطبق على المواقف والجرامر، وقطع الفهم ثابتة 5 أسئلة لكل قطعة.</div>
+<label><input id="instant" type="checkbox"> تصحيح فوري بعد كل سؤال (تدريب) — بدون تفعيل = امتحان، النتيجة في النهاية</label>
+<button class="big" id="make">إنشاء الامتحان + QR Code</button>
+<button class="alt big" id="preview">معاينة / بدء الامتحان هنا</button>
+<div id="qr"></div><p class="small" id="link"></p>
+<button class="alt hidden" id="copy">نسخ رابط الامتحان</button>
+</section>
+
+<section id="exam" class="card hidden">
+<h2 id="etitle"></h2><div class="bar"><i id="prog"></i></div>
+<p id="meta"></p><div id="timer"></div>
+<div id="passage" class="passage hidden"></div>
+<h3 id="qtext" style="line-height:1.6"></h3><div id="opts"></div>
+<div id="fb" class="feedback hidden"></div>
+<button class="big hidden" id="next">Question suivante ➜</button>
+</section>
+
+<section id="result" class="card hidden"></section>
+</main>
+<script>
+// q: [question, options, correct, explanation, hard(0/1)]
+const PASSAGES=[
+{t:"Un samedi au marché",x:"Samedi matin, Yasmine va au marché avec sa mère pour préparer un déjeuner en famille. Elles commencent par le rayon des fruits et légumes : elles achètent un kilo de tomates, des courgettes et des oranges fraîches. Ensuite, au rayon des produits laitiers, elles prennent du fromage blanc, un litre de lait et six œufs. Yasmine veut aussi du poisson, alors elles passent au rayon des produits de la mer. Là, le vendeur propose des crevettes, mais elles sont trop chères ; elles choisissent donc un poisson frais, moins cher. Enfin, à la boulangerie, elles achètent deux baguettes chaudes. Yasmine est contente : le déjeuner sera léger et plein de vitamines.",qs:[
+["Pourquoi Yasmine va-t-elle au marché ?",["Pour acheter des vêtements","Pour préparer un déjeuner en famille","Pour rencontrer ses copines","Pour vendre des légumes"],1,"Le texte dit : préparer un déjeuner en famille.",0],
+["Qu'est-ce qu'elles achètent en premier ?",["Du fromage et du lait","Des tomates, des courgettes et des oranges","Deux baguettes","Des crevettes"],1,"Elles commencent par les fruits et légumes.",0],
+["Pourquoi n'achètent-elles pas de crevettes ?",["Elles ne sont pas fraîches","Elles sont trop chères","Il n'y en a plus","Yasmine n'aime pas les crevettes"],1,"Trop chères, elles choisissent un poisson moins cher.",0],
+["Combien d'œufs prennent-elles ?",["Quatre","Cinq","Six","Douze"],2,"Six œufs au rayon des produits laitiers.",0],
+["Le déjeuner de Yasmine sera…",["lourd et gras","léger et plein de vitamines","sans légumes","seulement des desserts"],1,"Dernière phrase du texte.",0]]},
+{t:"Le petit-déjeuner de Karim et Léa",x:"Karim, 17 ans : « Le matin, je n'ai pas beaucoup de temps. Je bois un verre de lait et je mange une tartine avec de la confiture. À midi, je déjeune à la cantine du lycée : souvent du riz, du poulet et une salade. Le soir, ma mère prépare un repas complet, mais je mange peu parce que je fais du sport. » Léa, 18 ans : « Moi, je prends un grand petit-déjeuner : du pain, du beurre, du miel et un jus d'orange. À midi, je mange au self avec mes copines ; il y a toujours beaucoup de monde, alors on attend longtemps. Le soir, je préfère les pâtes avec du fromage, c'est mon plat préféré. Je bois beaucoup d'eau, deux litres par jour, pour être en forme. »",qs:[
+["Que prend Karim le matin ?",["Un grand repas complet","Un verre de lait et une tartine","Des pâtes au fromage","Rien du tout"],1,"Lait + tartine à la confiture.",0],
+["Où Karim déjeune-t-il à midi ?",["Au restaurant","À la maison","À la cantine du lycée","Au self"],2,"À la cantine du lycée.",0],
+["Pourquoi Karim mange-t-il peu le soir ?",["Parce qu'il n'aime pas la cuisine de sa mère","Parce qu'il fait du sport","Parce qu'il est malade","Parce qu'il n'y a rien à manger"],1,"Il mange peu parce qu'il fait du sport.",0],
+["Quel est le plat préféré de Léa le soir ?",["Le riz au poulet","La salade","Les pâtes avec du fromage","La tartine au miel"],2,"Les pâtes avec du fromage.",0],
+["Combien d'eau Léa boit-elle par jour ?",["Un litre","Deux litres","Un verre","Trois litres"],1,"Deux litres par jour.",0]]},
+{t:"Une recette facile : la salade de fruits",x:"Bonjour à tous ! Aujourd'hui, je vous explique comment préparer une salade de fruits fraîche. D'abord, il faut quatre pommes, deux bananes, 250 grammes de fraises et un kilo d'oranges. Lavez bien les fruits, puis coupez-les en petits morceaux. Mettez les morceaux dans un grand saladier. Ajoutez un peu de miel et le jus d'un citron, mais ne mettez pas trop de sucre : les fruits sont déjà sucrés. Mélangez doucement, puis mettez la salade au frigo pendant trente minutes. Servez-la froide, avec un peu de chantilly si vous voulez. C'est un dessert léger, riche en vitamines, parfait après un repas copieux !",qs:[
+["Qu'est-ce que le chef explique ?",["Comment faire un gâteau","Comment préparer une salade de fruits","Comment acheter des fruits","Comment faire de la chantilly"],1,"Une salade de fruits fraîche.",0],
+["Combien de fraises faut-il ?",["Un kilo","500 grammes","250 grammes","Quatre"],2,"250 grammes de fraises.",0],
+["Pourquoi ne faut-il pas mettre trop de sucre ?",["Le sucre est cher","Les fruits sont déjà sucrés","Le miel suffit toujours","C'est interdit"],1,"Les fruits sont déjà sucrés.",0],
+["Combien de temps la salade reste-t-elle au frigo ?",["Dix minutes","Trente minutes","Une heure","Toute la journée"],1,"Pendant trente minutes.",0],
+["Cette salade est parfaite…",["avant le petit-déjeuner","après un repas copieux","avec du poisson","sans fruits frais"],1,"Parfait après un repas copieux.",0]]},
+{t:"Au supermarché du quartier",x:"Monsieur Sami fait ses courses chaque vendredi dans un petit supermarché près de chez lui. Il aime ce magasin parce que les produits sont frais et les prix sont raisonnables. Il commence toujours par sa liste des courses pour ne rien oublier. Au rayon des boissons, il prend deux bouteilles d'eau minérale et un litre de jus d'orange. Au rayon des pâtes et du riz, il achète un paquet de pâtes et un kilo de riz. Il ne prend jamais de produits surgelés parce qu'il préfère les produits frais. À la caisse, il paie en espèces. Le vendeur le connaît bien et lui dit toujours : « Bon week-end, monsieur Sami ! »",qs:[
+["Quand Monsieur Sami fait-il ses courses ?",["Chaque lundi","Chaque vendredi","Tous les jours","Le dimanche soir"],1,"Chaque vendredi.",0],
+["Pourquoi aime-t-il ce supermarché ?",["Il est très grand","Les produits sont frais et les prix raisonnables","Il est loin de chez lui","On y vend des vêtements"],1,"Produits frais, prix raisonnables.",0],
+["Que prend-il au rayon des boissons ?",["Du café et du thé","Deux bouteilles d'eau et un litre de jus d'orange","Des sodas seulement","Du lait et du yaourt"],1,"Eau minérale + jus d'orange.",0],
+["Pourquoi ne prend-il pas de produits surgelés ?",["Ils sont trop chers","Il préfère les produits frais","Il n'y en a pas","Il les déteste"],1,"Il préfère les produits frais.",0],
+["Comment paie-t-il à la caisse ?",["Par carte","En espèces","Par chèque","Il ne paie pas"],1,"Il paie en espèces.",0]]}
+];
+const SIT=[
+["Vous demandez à un copain où on achète des crevettes, qu'est-ce que vous dites ?",["Au rayon des produits laitiers.","Dans quel rayon on peut acheter des crevettes ?","J'achète des crevettes fraîches.","Les crevettes sont délicieuses."],1,"On demande le rayon.",0],
+["Vous êtes au supermarché, le vendeur vous dit :",["Je peux vous aider, monsieur ?","Où est le rayon des boissons ?","Je voudrais un kilo de pommes.","Combien coûte ce fromage ?"],0,"Le vendeur propose son aide.",0],
+["Vous demandez à votre ami ce qu'il prend au goûter, qu'est-ce qu'il dit ?",["Le goûter, c'est à 17 h.","Je prends des biscuits et un jus.","Le goûter est un repas léger.","J'aime le goûter."],1,"Il dit ce qu'il prend.",0],
+["Votre mère vous demande d'aller au marché, qu'est-ce qu'elle dit ?",["Fais tes devoirs !","Fais les courses !","Fais attention !","Fais du sport !"],1,"Faire les courses = acheter.",0],
+["Vous demandez le prix d'un kilo de tomates, qu'est-ce que vous dites ?",["Où sont les tomates ?","Un kilo de tomates, ça fait combien ?","Je voudrais des tomates.","Les tomates sont fraîches."],1,"On demande le prix.",0],
+["Vous demandez à un copain pourquoi il va à l'épicerie, qu'est-ce qu'il dit ?",["L'épicerie est près de chez moi.","On a besoin d'un paquet de farine.","J'aime l'épicerie.","Le vendeur est gentil."],1,"La raison : besoin de farine.",0],
+["Au rayon des produits sucrés, qu'est-ce que vous dites ?",["Je voudrais du chocolat.","Je voudrais des crevettes.","Je voudrais du poulet.","Je voudrais du fromage."],0,"Produit sucré : chocolat.",0],
+["Vous proposez à votre ami d'aller au supermarché, qu'est-ce que vous dites ?",["Où est le supermarché ?","Ça te dit d'aller au supermarché ?","Comment vas-tu au supermarché ?","Avec qui vas-tu au marché ?"],1,"Proposition : Ça te dit… ?",0],
+["Votre ami vous demande : « La tartine, c'est quoi ? », qu'est-ce que vous dites ?",["C'est un pain avec du beurre et de la confiture.","Je prends une tartine le matin.","Une tartine coûte deux euros.","J'adore la tartine."],0,"On définit la tartine.",0],
+["Vous demandez à votre mère combien d'œufs elle met dans le gâteau, qu'est-ce qu'elle dit ?",["J'en mets cinq.","Pour faire une omelette.","J'aime beaucoup le gâteau.","Les œufs sont au frigo."],0,"Quantité : cinq, avec « en ».",0],
+["Vous conseillez votre copain pour être en forme, qu'est-ce que vous dites ?",["Mange beaucoup de gâteaux !","Bois beaucoup de sodas !","Mange un peu de tout et fais du sport !","Couche-toi tard !"],2,"Conseil santé.",0],
+["Le pâtissier vous demande à quel parfum vous voulez votre glace, qu'est-ce que vous dites ?",["Deux glaces coûtent dix euros.","À la vanille, s'il vous plaît.","J'en voudrais deux kilos.","J'aime les fraises."],1,"Parfum : à la vanille.",0],
+["Vous demandez à un copain italien les spécialités de son pays, qu'est-ce qu'il dit ?",["Le kochari et le kebab.","Les pâtes et les pizzas.","Om Ali et le riz au lait.","Les fromages et les yaourts."],1,"Spécialités italiennes.",0],
+["Un copain français vous demande ce que les Égyptiens mangent à la fête du Printemps, qu'est-ce que vous dites ?",["Du pain et des croissants.","Des poissons salés et des œufs colorés.","De la viande et des légumes.","Des pâtes et des pizzas."],1,"Cham El Nessim : poisson salé, œufs colorés.",0],
+["Vous vous informez sur le contenu du rayon « Huiles », qu'est-ce que vous dites ?",["Pourquoi tu vas au rayon des huiles ?","Quels produits on trouve au rayon des huiles ?","Combien coûte une bouteille d'huile ?","Où est le rayon des huiles ?"],1,"On demande le contenu.",1],
+["Vous demandez à votre ami sa boisson préférée, qu'est-ce que vous dites ?",["Tu aimes boire du café ou du thé ?","Comment faire cette boisson ?","Où prends-tu ton café ?","Tu bois du thé le matin ?"],0,"Choix entre café et thé.",1],
+["Votre petit frère vous demande : « Le pop-corn, c'est quoi ? », qu'est-ce que vous dites ?",["Je mange du pop-corn au cinéma.","C'est un produit céréalier.","Je veux du pop-corn.","Il y a du pop-corn sur le canapé."],1,"Définition.",1],
+["Au café, vous demandez au garçon s'il a du jus de pomme, qu'est-ce qu'il dit ?",["La pomme, c'est mon fruit préféré.","Non, je n'en ai pas.","Je voudrais acheter des pommes.","Si, j'aime beaucoup ce jus."],1,"Réponse négative avec « en ».",1],
+["Vous demandez à votre mère la quantité de farine dans la tarte, qu'est-ce que vous dites ?",["Vous préparez une tarte ?","Combien de grammes de farine tu mets dans cette tarte ?","Vous voulez une tarte aux pommes ?","Combien de tartes vous voulez ?"],1,"Quantité de farine.",1],
+["Votre ami vous demande la définition de la crêpe, qu'est-ce qu'il dit ?",["La crêpe, c'est quoi ?","La crêpe, c'est combien ?","Quels sont les ingrédients de la crêpe ?","Comment on fait de la crêpe ?"],0,"Demander une définition.",1],
+["Vous n'acceptez pas la proposition de votre copain, qu'est-ce que vous dites ?",["D'accord, je vais venir.","Désolé, je suis fatigué.","Bien sûr, c'est une bonne idée !","Je t'invite à mon anniversaire."],1,"Refus poli.",1],
+["Le médecin s'informe sur la quantité d'eau que tu bois par jour, tu dis :",["Deux grammes.","Deux litres.","Six kilos.","Je n'en bois jamais."],1,"L'eau se mesure en litres.",1],
+["Vous demandez à votre mère les ingrédients d'un gâteau, qu'est-ce que vous dites ?",["Combien coûte le gâteau ?","Où est le gâteau ?","Que faut-il pour faire un gâteau ?","Quand manges-tu le gâteau ?"],2,"Les ingrédients.",1],
+["Vous décrivez les ingrédients du diabolo menthe, qu'est-ce que vous dites ?",["C'est une boisson froide.","C'est un mélange de limonade et de sirop de menthe.","C'est ma boisson préférée.","On l'achète au rayon des boissons."],1,"Composition du diabolo menthe.",1],
+["Vous êtes au rayon « Fruits et légumes », le vendeur vous dit :",["Vous avez des courgettes, monsieur ?","Combien de kilos de courgettes voulez-vous ?","Combien de vendeurs travaillent ici ?","Vous n'avez pas de fruits ?"],1,"Le vendeur demande la quantité.",1],
+["Votre petite sœur boit beaucoup de sodas, qu'est-ce que vous lui dites ?",["C'est bon pour la santé.","Le jus est plus utile que le soda.","Au rayon des boissons, il y a des sodas.","Ma sœur aime les boissons froides."],1,"Conseil avec comparatif.",1],
+["Vous demandez à votre ami français ce qu'il prend au petit-déjeuner, qu'est-ce que vous dites ?",["Combien de tartines tu prends ?","Tu prends quoi au petit-déjeuner ?","Quels aliments tu prends au déjeuner ?","Quand tu prends le petit-déjeuner ?"],1,"Question sur le contenu.",1],
+["Au supermarché, vous voulez acheter des baguettes, qu'est-ce que vous dites ?",["Vous aimez les baguettes ?","Quand tu vas acheter des baguettes ?","Où est le rayon « Pains » ?","Comment vous faites la baguette ?"],2,"Chercher le rayon.",0],
+["Votre ami français vous demande : « Le falafel, c'est quoi ? », qu'est-ce que vous dites ?",["C'est un dessert égyptien.","C'est un plat égyptien très populaire.","C'est une boisson égyptienne.","C'est un sport égyptien."],1,"Plat populaire.",0],
+["Vous demandez à un copain ce qu'il y a au rayon des viandes, qu'est-ce qu'il dit ?",["Du riz et des lentilles.","Des saucissons et du poulet.","Des boissons gazeuses.","Des pommes et des fraises."],1,"Rayon des viandes.",0]
+];
+const GRAM=[
+["Tu bois du café ? — Oui, j'___ bois.",["le","en","la","leur"],1,"Du café → en.",0],
+["Elle prend de la confiture ? — Oui, elle ___ prend.",["la","en","les","lui"],1,"De la → en.",0],
+["Il veut un poulet ? — Oui, il ___ veut un.",["le","en","les","y"],1,"Un + nombre → en … un.",0],
+["Tu achètes une glace ? — Oui, j'___ achète une.",["la","en","les","lui"],1,"Une → en … une.",0],
+["Il achète deux baguettes ? — Oui, il ___ achète deux.",["les","en","leur","la"],1,"Nombre → en … deux.",0],
+["Il achète beaucoup de fruits ? — Oui, il ___ achète beaucoup.",["les","en","leur","y"],1,"Quantité → en … beaucoup.",0],
+["Il vient de Paris. → Il ___ vient.",["y","en","le","lui"],1,"De + lieu → en.",0],
+["(tu) Mange de la salade ! → Manges-___ !",["y","en","la","les"],1,"Impératif affirmatif : -en, avec s.",1],
+["Les fruits, nous ___ mangeons beaucoup.",["les","en","leur","la"],1,"Beaucoup → en.",0],
+["Les bonbons, ma sœur ___ a beaucoup.",["les","en","leur","la"],1,"Beaucoup → en.",0],
+["Les vitamines, il ___ prend beaucoup.",["les","en","leur","le"],1,"Beaucoup → en.",0],
+["Le sel, mets-___ dans la salade ! (tu)",["lui","la","le","en"],3,"Du sel → en.",1],
+["Le coca, j'aime ___ boire.",["en","le","la","leur"],1,"Le coca (défini) → le.",1],
+["La glace, Hani ___ achète à son frère.",["en","l'","les","lui"],1,"La glace définie → l'.",1],
+["Vous voulez un autre sandwich ? — Non, je n'___ veux plus, merci.",["leur","lui","en","y"],2,"Un autre → en.",1],
+["Les sports violents, n'___ faites pas ! (vous)",["en","leur","eux","elles"],0,"Faire de → en.",1],
+["On achète des pommes, on ___ mange deux.",["en","lui","leur","les"],0,"Deux → en.",0],
+["Tu as des camarades ? — Bien sûr, j'___ ai beaucoup.",["lui","en","eux","leur"],1,"Beaucoup → en.",0],
+["La courgette, j'___ achète deux kilos.",["les","en","l'","leur"],1,"Deux kilos → en.",1],
+["Mes enfants, je vais ___ accompagner à la pâtisserie.",["en","leur","les","lui"],2,"Accompagner quelqu'un → les.",1],
+["Mon oncle est malade, je vais ___ téléphoner.",["le","en","leur","lui"],3,"Téléphoner à quelqu'un → lui.",1],
+["La musique, mon frère ___ écoute.",["lui","la","l'","en"],2,"La musique → l' devant voyelle.",0],
+["Le chocolat chaud, Rana ___ aime beaucoup.",["l'","lui","leur","en"],0,"Aimer + défini → l'.",1],
+["Vous préférez les crêpes ? — Oui, nous ___ mangeons beaucoup.",["en","elles","les","leur"],0,"Beaucoup → en.",0],
+["Elle achète ___ pop-corn au cinéma.",["de","du","de la","des"],1,"Partitif masculin : du.",0],
+["Nous aimons ___ poisson.",["du","le","de la","les"],1,"Aimer + article défini : le.",0],
+["Je mets ___ huile dans le riz.",["du","de la","d'","de l'"],3,"Partitif devant voyelle : de l'.",0],
+["Ma sœur n'aime pas ___ café.",["le","du","de","de la"],0,"Aimer négatif garde le.",1],
+["Je ne bois pas ___ thé.",["des","de","de la","du"],1,"Négation → de.",0],
+["Elle veut ___ chantilly.",["du","de la","des","de"],1,"Partitif féminin : de la.",0],
+["Tu veux ___ croissant pour le goûter ?",["un","de la","des","une"],0,"Un croissant (masculin).",0],
+["Je vais acheter ___ pain.",["des","de l'","de la","du"],3,"Partitif : du pain.",0],
+["Tu ___ bien manger pour être en bonne santé.",["doit","doivent","dois","devez"],2,"Tu dois.",0],
+["On ___ trois repas par jour.",["manges","prend","boit","peut"],1,"On prend.",0],
+["Les fruits, ___-en deux fois par jour ! (tu)",["manges","mange","prend","fais"],0,"Impératif + en : manges-en.",1],
+["Demain, on ___ au supermarché.",["va aller","vient d'aller","aller","vas"],0,"Futur proche : va aller.",0],
+["Pour ___, j'aime le saucisson.",["lui","moi","toi","elle"],1,"Pour moi.",0],
+["Il y a combien ___ rayons dans le supermarché ?",["des","de","du","de la"],1,"Combien de.",0],
+["Le lait, les vaches ___ produisent.",["en","les","le","leur"],0,"Du lait → en.",1],
+["Maman aime aller ___ supermarché.",["à","dans","à la","au"],3,"À + le = au.",0],
+["Il faut ___ farine pour faire un gâteau.",["de","de la","du","des"],1,"Partitif : de la farine.",0],
+["C'est une tarte ___ fraises.",["à","au","aux","à la"],2,"Tarte aux fraises.",0],
+["Ma mère achète des produits ___ au supermarché.",["surgelé","surgelée","surgelés","surgelées"],2,"Produits masculins pluriels.",0],
+["Mon petit frère aime les boissons ___.",["gazeuse","gazeux","gazeuses","chauds"],2,"Boissons féminines pluriels.",0],
+["___ type de fromage tu aimes ?",["Quel","Quelle","Quels","Quelles"],0,"Type masculin singulier.",0],
+["Vous mangez ___ yaourts au petit-déjeuner ?",["quelles","combien de","qu'","quel"],1,"Combien de + nom.",0],
+["___ on va pour acheter des croissants ?",["Qui","Où","Qu'","Combien"],1,"Lieu : Où.",0],
+["Cette glace, ça fait ___ ?",["comment","quelle","qui","combien"],3,"Prix : combien.",0],
+["Je veux un ___ de gâteau.",["kilo","litre","gramme","morceau"],3,"Un morceau de gâteau.",0],
+["Je bois ___ lait chaque matin.",["un gramme de","un verre de","une tranche de","un morceau de"],1,"Un verre de lait.",0],
+["Tu travailles ___.",["autant que","plus que","trop de","trop"],3,"Après le verbe, sans nom : trop.",1],
+["Il mange ___ viande.",["peu","assez","trop","trop de"],3,"Trop de + nom.",0],
+["Les produits sucrés sont ___ utiles que les produits laitiers.",["moins de","moins","moins que","peu de"],1,"Comparatif d'adjectif : moins + adj + que.",1],
+["Je mange ___ poissons que de viande.",["beaucoup","plus de","plus","plus que"],1,"Comparatif de nom : plus de … que de.",1],
+["On va au cinéma ___ au stade.",["plus qu'","plus d'","plus","moins"],0,"Verbe + plus que.",1],
+["La pomme est plus chère ___ le raisin.",["de","par","qui","que"],3,"Plus … que.",0],
+["Le poisson est ___ délicieux que le poulet.",["très","peu","beaucoup","plus"],3,"Plus délicieux que.",0],
+["La glace, ça fait ___ ?",["combien","qui","combien de","que"],0,"Prix : combien.",0],
+["___ tu prends le déjeuner au self ?",["Où","Qui","Que","Est-ce que"],0,"Lieu : Où.",0],
+["___ repas les Français prennent par jour ?",["Quelles","Est-ce que","Que","Combien de"],3,"Nombre : Combien de.",0],
+["___ de kilos de pommes voulez-vous ?",["Comment","Quand","Combien","Pourquoi"],2,"Combien de kilos.",0],
+["Maman ! J'ai ___ faim.",["peu","beaucoup","assez de","très"],3,"Très faim (avoir très faim).",1],
+["Je mets ___ lait que d'eau dans le gâteau.",["beaucoup de","un peu de","autant de","assez de"],2,"Autant de … que de.",1],
+["J'aime ___ les gâteaux.",["autant de","assez","beaucoup","un peu de"],2,"Aimer beaucoup + défini.",1],
+["Tu dois manger assez ___ viande.",["de l'","de","du","de la"],1,"Assez de + nom.",0],
+["Nous aimons beaucoup ___ pommes.",["des","les","de la","de"],1,"Aimer + défini pluriel : les.",1],
+["Zoé achète un demi-kilo ___ saucisson.",["du","de la","des","de"],3,"Quantité précise + de.",0],
+["Je voudrais un kilo ___ poisson, s'il vous plaît !",["des","du","de","de la"],2,"Un kilo de.",0],
+["Le saucisson, je ___ préfère au déjeuner.",["la","lui","le","en"],2,"Le saucisson → le.",0],
+["Les contrôles, il ___ a quatre aujourd'hui.",["la","en","les","leur"],1,"Quatre → en.",1],
+["Vous mangez de la viande ? — Oui, mais nous ___ mangeons peu.",["la","lui","en","les"],2,"Peu → en.",1],
+["Les bananes, mes enfants ___ aiment beaucoup.",["leur","les","en","l'"],1,"Aimer + défini : les.",1],
+["Tu ne ___ accompagnes pas à la pâtisserie ? (moi)",["t'","m'","s'","lui"],1,"Accompagner moi → m'.",1],
+["Thomas mange beaucoup de fruits ? — Oui, il ___ mange beaucoup.",["les","en","le","lui"],1,"Beaucoup de → en.",0],
+["La viande est plus ___ que le poisson.",["chères","cher","chère","chers"],2,"Viande féminine : chère.",0],
+["Une tarte ___ chocolat, s'il vous plaît !",["à","au","à la","aux"],1,"Tarte au chocolat.",0],
+["Sandy n'aime pas les crevettes ? — ___, elle les adore.",["Désolé","Si","Non","Oui"],1,"Si après question négative.",1],
+["Ma mère apporte 500 grammes de fromage ___.",["blanc","blanche","blanches","blancs"],0,"Fromage masculin : blanc.",0],
+["J'aime les boissons ___.",["fraîches","fraîche","frais","chaud"],0,"Boissons féminines pluriels.",0],
+["Mes enfants, je ___ prépare une grande pizza.",["leur","lui","les","la"],0,"Préparer à eux → leur.",1],
+["___ alimentation vous me conseillez ?",["Quel","Quels","Quelle","Quelles"],2,"Alimentation féminine.",0],
+["___ parfum est ta glace ?",["De quelles","Quels","Quelle","À quel"],3,"À quel parfum.",1],
+["Ahmed a ___ romans que son copain.",["autant de","beaucoup","autant que","aussi"],0,"Autant de + nom + que.",1],
+["Habiba et Bassant ont beaucoup ___ amies.",["des","d'","de la","du"],1,"Beaucoup d' devant voyelle.",1],
+["En France, il pleut ___ en hiver.",["très","beaucoup","bon","assez de"],1,"Pleuvoir beaucoup.",0],
+["Cette ville est ___ bruyante.",["beaucoup","assez de","bien","très"],3,"Très + adjectif.",0],
+["Léo mange ___ gâteaux que Marc.",["moins","plus","plus de","beaucoup"],2,"Plus de + nom + que.",1]
+];
+const $=id=>document.getElementById(id);
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr,r){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(bank,n,diff,r){n=Math.min(n,bank.length);let hard=shuffled(bank.filter(q=>q[4]),r),easy=shuffled(bank.filter(q=>!q[4]),r);
+ let nh=Math.round(n*diff/100);nh=Math.min(nh,hard.length);let ne=Math.min(n-nh,easy.length);nh=Math.min(n-ne,hard.length);
+ return shuffled([...hard.slice(0,nh),...easy.slice(0,ne)],r)}
+function cfgFromUI(){return{name:$('gname').value,npass:+$('npass').value,nsit:+$('nsit').value,ngram:+$('ngram').value,tsec:+$('tsec').value,seed:+$('seed').value,diff:+$('diff').value,instant:$('instant').checked?1:0}}
+function link(c){let u=new URL(location.href.split('?')[0]);u.searchParams.set('exam','1');
+ Object.entries(c).forEach(([k,v])=>u.searchParams.set(k,v));return u.toString()}
+let Q=[],idx=0,score=0,answers=[],timer=null,left=0,CFG=null;
+function build(c){CFG=c;let r=rng(c.seed*7919+13);Q=[];
+ shuffled(PASSAGES,r).slice(0,Math.min(c.npass,PASSAGES.length)).forEach(p=>p.qs.forEach(q=>Q.push({sec:"I- Compréhension — "+p.t,pass:p.x,q})));
+ pick(SIT,c.nsit,c.diff,r).forEach(q=>Q.push({sec:"II- Situations — Choisissez la bonne réponse",q}));
+ pick(GRAM,c.ngram,c.diff,r).forEach(q=>Q.push({sec:"III- Grammaire — Choisissez la bonne réponse",q}));
+ idx=0;score=0;answers=[];$('teacher').classList.add('hidden');$('result').classList.add('hidden');$('exam').classList.remove('hidden');
+ $('etitle').textContent=c.name;show()}
+function show(){clearInterval(timer);let it=Q[idx];if(!it)return finish();
+ $('meta').textContent=it.sec+" • Question "+(idx+1)+" / "+Q.length+(CFG.tsec?" • ⏱ "+CFG.tsec+"s / question":"");
+ $('prog').style.width=(idx/Q.length*100)+"%";
+ if(it.pass){$('passage').classList.remove('hidden');$('passage').textContent=it.pass}else $('passage').classList.add('hidden');
+ $('qtext').textContent=(idx+1)+". "+it.q[0];$('fb').classList.add('hidden');$('next').classList.add('hidden');
+ let r=rng(CFG.seed*104729+idx*97+5);let order=shuffled(it.q[1].map((o,i)=>({o,ok:i===it.q[2]})),r);
+ $('opts').innerHTML="";order.forEach((x,i)=>{let b=document.createElement('button');b.className='opt';
+  b.textContent="ABCD"[i]+". "+x.o;b.addEventListener('click',()=>answer(x,b));$('opts').appendChild(b)});
+ if(CFG.tsec>0){left=CFG.tsec;$('timer').textContent="⏱ "+left+"s";
+  timer=setInterval(()=>{left--;$('timer').textContent="⏱ "+Math.max(left,0)+"s";if(left<=0){clearInterval(timer);answer(null,null)}},1000)}
+ else $('timer').textContent="";window.scrollTo({top:0,behavior:'smooth'})}
+function answer(x,btn){clearInterval(timer);let it=Q[idx];let ok=!!(x&&x.ok);if(ok)score++;
+ answers.push({it,ok,chosen:x?x.o:"(temps écoulé)"});
+ [...$('opts').children].forEach(b=>{b.disabled=true;
+   if(b.textContent.slice(3)===it.q[1][it.q[2]])b.classList.add('good')});
+ if(btn&&!ok)btn.classList.add('bad');
+ if(CFG.instant){$('fb').classList.remove('hidden');
+  $('fb').innerHTML=(ok?"✅ Bravo ! ":"❌ Bonne réponse : <b>"+it.q[1][it.q[2]]+"</b> ")+"<br>"+it.q[3];
+  $('next').classList.remove('hidden');$('next').scrollIntoView({behavior:'smooth'})}
+ else{idx++;setTimeout(show,350)}}
+$('next').addEventListener('click',()=>{idx++;show()});
+function finish(){$('exam').classList.add('hidden');let el=$('result');el.classList.remove('hidden');
+ let pct=Q.length?Math.round(score/Q.length*100):0;
+ let mis=answers.filter(a=>!a.ok);
+ el.innerHTML="<h2>🏆 Résultat : "+score+" / "+Q.length+" ("+pct+"%)</h2>"+
+ (mis.length?"<h3>Mes erreurs</h3>"+mis.map(a=>"<p>❌ "+a.it.q[0]+"<br>Ta réponse : "+a.chosen+"<br>✅ <b>"+a.it.q[1][a.it.q[2]]+"</b> — "+a.it.q[3]+"</p>").join(""):"<p>🎉 Sans faute, bravo !</p>")+
+ "<button class='big' id='again'>Refaire l'examen</button>";
+ $('again').addEventListener('click',()=>build(CFG));window.scrollTo(0,0)}
+$('diff').addEventListener('input',e=>$('diffv').textContent=e.target.value+"%");
+$('make').addEventListener('click',()=>{let c=cfgFromUI();let u=link(c);$('link').textContent=u;
+ $('qr').innerHTML="<h3>QR Code de l'examen</h3><img alt='QR' src='https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="+encodeURIComponent(u)+"'><p>الطالب يمسح الكود فيفتح الامتحان بنفس الإعدادات بالظبط.</p>";
+ $('copy').classList.remove('hidden');$('copy').addEventListener('click',()=>navigator.clipboard&&navigator.clipboard.writeText(u))});
+$('preview').addEventListener('click',()=>build(cfgFromUI()));
+let p=new URLSearchParams(location.search);
+if(p.get('exam')){build({name:p.get('name')||"Grade 12 — Unité 2",npass:+p.get('npass')||0,nsit:+p.get('nsit')||0,ngram:+p.get('ngram')||0,tsec:+p.get('tsec')||0,seed:+p.get('seed')||1,diff:+p.get('diff')||0,instant:+p.get('instant')||0})}
+</script></body></html>
