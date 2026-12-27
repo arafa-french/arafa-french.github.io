@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grade 12 — Unité 2 — Examen interactif | Monsieur Mohamed</title>
+<link rel="icon" type="image/png" href="icon-arafa.png"><title>Grade 12 — Unité 2 — Examen interactif | Monsieur Mohamed</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#eef4fb;color:#12233d}
 header{background:linear-gradient(135deg,#0b2a5b,#1463c3);color:#fff;padding:18px;text-align:center}
@@ -15,27 +15,27 @@ button:active{transform:scale(.98)} .alt{background:#e8f0fb;color:#0b2a5b}.big{w
 #timer{font-size:26px;font-weight:900;color:#c0392b;text-align:center}.bar{height:10px;background:#dde7f3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#f2b705}
 #qr{text-align:center}#qr img{width:min(300px,80vw);background:#fff;padding:8px}.small{color:#567;font-size:14px;word-break:break-all}
 .feedback{padding:12px;border-radius:12px;background:#eef7ee}.hidden{display:none}
-</style></head><body>
-<header><div class="logo">M</div><h1>Grade 12 National — Unité 2</h1><div>Le Club des gourmands • Examen interactif</div><div>Monsieur Mohamed — Le français avec Monsieur Mohamed</div></header>
+.tricolore{height:6px;background:linear-gradient(90deg,#0055A4 33%,#fff 33% 66%,#EF4135 66%)}</style></head><body>
+<div class="tricolore"></div><header><div class="logo">M</div><h1>Grade 12 National — Unité 2</h1><div>Le Club des gourmands • Examen interactif</div><div>Monsieur Mohamed — Le français avec Monsieur Mohamed</div></header>
 <main>
 <section id="teacher" class="card">
-<h2>🎛️ لوحة المدرس — إنشاء الامتحان</h2>
+<h2>🎛️ Espace professeur — Créer l’examen</h2>
 <div class="grid">
-<div><label>اسم المجموعة / الامتحان</label><input id="gname" type="text" value="Grade 12 — Unité 2"></div>
-<div><label>عدد قطع الفهم (كل قطعة 5 أسئلة)</label><input id="npass" type="number" min="0" max="4" value="2"></div>
-<div><label>عدد أسئلة المواقف Situations</label><input id="nsit" type="number" min="0" max="30" value="7"></div>
-<div><label>عدد أسئلة الجرامر Grammaire</label><input id="ngram" type="number" min="0" max="87" value="13"></div>
-<div><label>المؤقت لكل سؤال بالثواني (0 = بدون مؤقت)</label><input id="tsec" type="number" min="0" max="600" value="60"></div>
-<div><label>رقم نسخة الامتحان Seed (غيّره لنسخة جديدة)</label><input id="seed" type="number" value="1"></div>
+<div><label>Nom du groupe / de l’examen</label><input id="gname" type="text" value="Grade 12 — Unité 2"></div>
+<div><label>Nombre de documents de compréhension (5 questions chacun)</label><input id="npass" type="number" min="0" max="4" value="2"></div>
+<div><label>Nombre de questions — Situations</label><input id="nsit" type="number" min="0" max="30" value="7"></div>
+<div><label>Nombre de questions — Grammaire</label><input id="ngram" type="number" min="0" max="87" value="13"></div>
+<div><label>Temps par question en secondes (0 = sans minuteur)</label><input id="tsec" type="number" min="0" max="600" value="60"></div>
+<div><label>Numéro de version de l’examen (changez-le pour une nouvelle version)</label><input id="seed" type="number" value="1"></div>
 </div>
-<label>🔥 نسبة الأسئلة الصعبة: <span id="diffv">25%</span></label>
+<label>🔥 Pourcentage de questions difficiles : <span id="diffv">25%</span></label>
 <input id="diff" type="range" min="0" max="100" step="5" value="25">
-<div class="small">0% = كله عادي • 25% = ربع الأسئلة صعبة • 100% = كله صعب (حسب المتاح في البنك). النسبة تُطبق على المواقف والجرامر، وقطع الفهم ثابتة 5 أسئلة لكل قطعة.</div>
-<label><input id="instant" type="checkbox"> تصحيح فوري بعد كل سؤال (تدريب) — بدون تفعيل = امتحان، النتيجة في النهاية</label>
-<button class="big" id="make">إنشاء الامتحان + QR Code</button>
-<button class="alt big" id="preview">معاينة / بدء الامتحان هنا</button>
+<div class="small">0 % = tout normal • 25 % = un quart de questions difficiles • 100 % = tout difficile (selon la banque). Le pourcentage s’applique aux situations et à la grammaire ; chaque document de compréhension garde 5 questions.</div>
+<label><input id="instant" type="checkbox"> Correction immédiate après chaque question (entraînement) — sans activation = examen, résultat à la fin</label>
+<button class="big" id="make">Créer l’examen + QR Code</button>
+<button class="alt big" id="preview">Aperçu / Commencer l’examen ici</button>
 <div id="qr"></div><p class="small" id="link"></p>
-<button class="alt hidden" id="copy">نسخ رابط الامتحان</button>
+<button class="alt hidden" id="copy">Copier le lien de l’examen</button>
 </section>
 
 <section id="exam" class="card hidden">
@@ -244,7 +244,7 @@ function finish(){$('exam').classList.add('hidden');let el=$('result');el.classL
  $('again').addEventListener('click',()=>build(CFG));window.scrollTo(0,0)}
 $('diff').addEventListener('input',e=>$('diffv').textContent=e.target.value+"%");
 $('make').addEventListener('click',()=>{let c=cfgFromUI();let u=link(c);$('link').textContent=u;
- $('qr').innerHTML="<h3>QR Code de l'examen</h3><img alt='QR' src='https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="+encodeURIComponent(u)+"'><p>الطالب يمسح الكود فيفتح الامتحان بنفس الإعدادات بالظبط.</p>";
+ $('qr').innerHTML="<h3>QR Code de l'examen</h3><img alt='QR' src='https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="+encodeURIComponent(u)+"'><p>L’élève scanne le code et l’examen s’ouvre avec exactement ces réglages.</p>";
  $('copy').classList.remove('hidden');$('copy').addEventListener('click',()=>navigator.clipboard&&navigator.clipboard.writeText(u))});
 $('preview').addEventListener('click',()=>build(cfgFromUI()));
 let p=new URLSearchParams(location.search);
