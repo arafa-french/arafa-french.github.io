@@ -4001,7 +4001,7 @@ function printSheetsFor(verbs){
   var order={g1:0,g2:1,re:2,irr:3,refl:4};
   verbs=verbs.slice().sort(function(a,b){return order[a.cat]-order[b.cat];});
   if(!verbs.length){ alert("Coche au moins un verbe pour imprimer sa fiche."); return; }
-  var setUrl = verbs.length<=25 ? gameUrlFor(verbs.map(function(v){return v.inf;})) : null;
+  /* Each sheet QR must open ONLY that sheet verb (auto-start), never the whole selected set. */
   var labels={}; VF_CATS.forEach(function(c){labels[c.id]=c.label;});
   var pron=["Je","Tu","Il / Elle","Nous","Vous","Ils / Elles"];
   var pal=["#2456e6","#e63950","#159947","#f59e0b","#7c3aed","#0891b2"];
@@ -4022,7 +4022,7 @@ function printSheetsFor(verbs){
     return '<section class="ps-sheet">'
       +'<div class="ps-head"><b>Monsieur Mohamed</b><span>Le français avec Monsieur Mohamed</span></div>'
       +'<div class="ps-title"><h1>'+psEsc(v.inf)+' <span>'+(VERB_EMOJI[v.inf]||"")+'</span></h1><span class="en">= '+psEsc(VERB_EN[v.inf]||"")+'</span><span class="grp">'+psEsc(labels[v.cat])+'</span></div>'
-      +'<div class="ps-meta"><span>Nom : …………………………</span><span>Date : ………………</span><span class="ps-qr">'+qrSvg(setUrl||gameUrlFor([v.inf]))+'<b>📱 Scanne pour jouer avec '+(setUrl&&verbs.length>1?'ces verbes':'ce verbe')+' !</b></span></div>'
+      +'<div class="ps-meta"><span>Nom : …………………………</span><span>Date : ………………</span><span class="ps-qr">'+qrSvg(gameUrlFor([v.inf]))+'<b>📱 Scanne pour jouer avec ce verbe !</b></span></div>'
       +'<div class="ps-sec blue"><span>1 — Savoir par cœur</span><small>Dis chaque forme à voix haute</small></div>'
       +'<div class="ps-cols" style="grid-template-columns:repeat('+ncols+',1fr)">'+cols+'</div>'
       +'<div class="ps-sec red"><span>2 — Dictée</span><small>Cache la partie 1, écris de mémoire</small></div>'
