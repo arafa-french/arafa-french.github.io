@@ -368,6 +368,37 @@
   .cf-custom input{width:110px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;
     background:var(--surface2);color:var(--ink);font:inherit;font-weight:800;min-height:48px}
   .cf-status{font-weight:900;color:var(--blue-dark)}
+
+  .vf-print{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:900}
+  #printSheets{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff}
+    .wrap{display:none !important}
+    #printSheets{display:block;color:#16215c;font-family:"Nunito",system-ui,sans-serif}
+    .ps-sheet{page-break-after:always;break-after:page}
+    .ps-sheet:last-child{page-break-after:auto;break-after:auto}
+    .ps-head{background:#173a9e;color:#fff;border-radius:8px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-head b{font-size:15px}.ps-head span{font-size:11px}
+    .ps-title{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px}
+    .ps-title h1{margin:0;font-size:34px}
+    .ps-title .en{color:#5a6390;font-size:16px}
+    .ps-title .grp{margin-left:auto;background:#f59e0b;color:#fff;font-weight:900;border-radius:99px;padding:5px 16px;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-meta{display:flex;gap:30px;color:#5a6390;font-size:12px;margin-bottom:14px}
+    .ps-sec{color:#fff;font-weight:900;border-radius:8px;padding:8px 14px;margin:16px 0 12px;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-sec small{font-weight:700}
+    .ps-sec.blue{background:#2456e6}.ps-sec.red{background:#e63950}.ps-sec.green{background:#159947}
+    .ps-phrase{border-bottom:1.5px solid #9fb0e8;height:30px}
+    .ps-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .ps-model{border-radius:8px;text-align:center;padding:8px 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-model .pr{display:block;color:#5a6390;font-size:9px;font-weight:900;text-transform:uppercase}
+    .ps-model .fm{font-weight:900;font-size:13px}
+    .ps-line{border-bottom:1.5px solid #c9d2f2;height:34px}
+    .ps-row{display:grid;grid-template-columns:34px repeat(6,1fr);gap:8px;align-items:end;margin-bottom:16px}
+    .ps-num{background:#f59e0b;color:#fff;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-cell{font-weight:900;font-size:12px;border-bottom:2px dotted #9fb0e8;padding-bottom:14px}
+    .ps-score{color:#5a6390;font-size:12px;margin-top:8px}
+  }
 </style>
 </head>
 <body>
@@ -411,6 +442,7 @@
         <input class="vf-search" id="vfSearch" type="search" placeholder="🔎 Chercher un verbe… (ex. parler)" aria-label="Chercher un verbe">
         <button type="button" class="vf-btn" id="vfAll">Tout cocher</button>
         <button type="button" class="vf-btn" id="vfNone">Tout décocher</button>
+        <button type="button" class="vf-btn vf-print" id="vfPrint">🖨️ Imprimer / PDF — fiches des verbes choisis</button>
         <span class="vf-status" id="vfStatus" role="status"></span>
       </div>
       <details class="vf-details" id="vfDetails">
@@ -591,6 +623,7 @@
 
 </div>
 
+<div id="printSheets" aria-hidden="true"></div>
 <script>
 "use strict";
 /* ===================== data ===================== */
@@ -1572,6 +1605,53 @@ REF_VERBS.forEach(function(inf){
   $("refChips").appendChild(b);
 });
 showRef("être");
+
+/* ===================== printable verb sheets (selected verbs only) ===================== */
+var VERB_EMOJI = {"adorer": "😍", "aider": "🤝", "aimer": "❤️", "arriver": "🏁", "chanter": "🎤", "chercher": "🔎", "commencer": "▶️", "compter": "🔢", "corriger": "✔️", "cuisiner": "🍳", "danser": "💃", "demander": "❓", "dessiner": "🎨", "détester": "😖", "donner": "🎁", "écouter": "👂", "entrer": "🚪", "étudier": "📚", "expliquer": "💡", "fermer": "🔒", "gagner": "🏆", "garder": "🛡️", "habiter": "🏠", "inviter": "✉️", "jouer": "🎮", "laver": "🧼", "manger": "🍽️", "marcher": "🚶", "monter": "🪜", "montrer": "👉", "nager": "🏊", "oublier": "💭", "parler": "🗣️", "partager": "🤲", "passer": "➡️", "penser": "💭", "porter": "🎒", "pratiquer": "🏃", "préparer": "🍳", "présenter": "👋", "raconter": "📖", "ranger": "🧹", "regarder": "👀", "rencontrer": "🤝", "rentrer": "🏠", "rester": "🪑", "retourner": "↩️", "skier": "⛷️", "téléphoner": "📞", "terminer": "🏁", "tomber": "🤕", "toucher": "👆", "travailler": "💼", "trouver": "🔑", "utiliser": "💻", "visiter": "🗺️", "voyager": "✈️", "acheter": "🛒", "préférer": "⭐", "espérer": "🌈", "répéter": "🔁", "compléter": "🧩", "protéger": "🛡️", "appeler": "📞", "jeter": "🗑️", "lever": "✋", "promener": "🐕", "payer": "💳", "essayer": "🧪", "nettoyer": "🧽", "envoyer": "📩", "finir": "✅", "choisir": "👉", "réussir": "🎓", "réfléchir": "🤔", "remplir": "🥛", "applaudir": "👏", "grandir": "🌱", "grossir": "🍔", "maigrir": "🥗", "obéir": "🙇", "punir": "⚠️", "rougir": "😳", "vieillir": "👴", "guérir": "💊", "nourrir": "🐱", "agir": "⚡", "réagir": "😲", "avertir": "⚠️", "ralentir": "🐢", "atterrir": "🛬", "attendre": "⏳", "entendre": "👂", "répondre": "💬", "vendre": "💰", "perdre": "🔑", "descendre": "🪜", "rendre": "📚", "défendre": "🛡️", "mordre": "🦷", "confondre": "😵", "correspondre": "✉️", "tordre": "🌀", "être": "🧍", "avoir": "🎒", "aller": "🚶", "faire": "🔨", "prendre": "✋", "apprendre": "📚", "comprendre": "💡", "surprendre": "😲", "venir": "👋", "tenir": "🤲", "devenir": "🦋", "revenir": "↩️", "obtenir": "🏅", "retenir": "🧠", "appartenir": "🏷️", "pouvoir": "💪", "vouloir": "🌟", "devoir": "📋", "savoir": "🧠", "voir": "👀", "recevoir": "🎁", "apercevoir": "🔭", "boire": "🥤", "croire": "🙏", "courir": "🏃", "mourir": "⚰️", "naître": "👶", "vivre": "🌍", "suivre": "👣", "rire": "😂", "sourire": "😊", "conduire": "🚗", "produire": "🏭", "traduire": "🌐", "construire": "🏗️", "plaire": "😊", "connaître": "👥", "paraître": "🤔", "disparaître": "✨", "offrir": "🎁", "souffrir": "🤒", "découvrir": "🔍", "ouvrir": "🔓", "accueillir": "🤗", "cueillir": "🌸", "partir": "👋", "sortir": "🚪", "dormir": "😴", "servir": "🍽️", "sentir": "👃", "mentir": "🤥", "fuir": "💨", "écrire": "✍️", "lire": "📖", "dire": "💬", "mettre": "📦", "permettre": "✅", "promettre": "🤞", "battre": "🏆", "combattre": "⚔️", "rompre": "💔", "interrompre": "✋", "vaincre": "🏆", "craindre": "😨", "joindre": "🔗", "peindre": "🎨", "éteindre": "💡", "atteindre": "🎯", "résoudre": "🧩", "valoir": "💰", "acquérir": "📈", "conquérir": "👑", "suffire": "✔️", "se lever": "🌅", "se coucher": "🌙", "se réveiller": "⏰", "s'habiller": "👕", "se laver": "🚿", "se promener": "🚶", "se dépêcher": "⏱️", "s'appeler": "🏷️"};
+var VERB_EN = {"adorer": "to adore", "aider": "to help", "aimer": "to love / to like", "arriver": "to arrive", "chanter": "to sing", "chercher": "to look for", "commencer": "to begin", "compter": "to count", "corriger": "to correct", "cuisiner": "to cook", "danser": "to dance", "demander": "to ask", "dessiner": "to draw", "détester": "to hate", "donner": "to give", "écouter": "to listen to", "entrer": "to enter", "étudier": "to study", "expliquer": "to explain", "fermer": "to close", "gagner": "to win", "garder": "to keep / to look after", "habiter": "to live", "inviter": "to invite", "jouer": "to play", "laver": "to wash", "manger": "to eat", "marcher": "to walk", "monter": "to go up", "montrer": "to show", "nager": "to swim", "oublier": "to forget", "parler": "to speak", "partager": "to share", "passer": "to pass", "penser": "to think", "porter": "to wear / to carry", "pratiquer": "to practise", "préparer": "to prepare", "présenter": "to introduce", "raconter": "to tell", "ranger": "to tidy", "regarder": "to watch / to look at", "rencontrer": "to meet", "rentrer": "to go back home", "rester": "to stay", "retourner": "to return", "skier": "to ski", "téléphoner": "to phone", "terminer": "to finish", "tomber": "to fall", "toucher": "to touch", "travailler": "to work", "trouver": "to find", "utiliser": "to use", "visiter": "to visit", "voyager": "to travel", "acheter": "to buy", "préférer": "to prefer", "espérer": "to hope", "répéter": "to repeat", "compléter": "to complete", "protéger": "to protect", "appeler": "to call", "jeter": "to throw", "lever": "to lift / to raise", "promener": "to walk (the dog)", "payer": "to pay", "essayer": "to try", "nettoyer": "to clean", "envoyer": "to send", "finir": "to finish", "choisir": "to choose", "réussir": "to succeed", "réfléchir": "to think / to reflect", "remplir": "to fill", "applaudir": "to applaud", "grandir": "to grow up", "grossir": "to gain weight", "maigrir": "to lose weight", "obéir": "to obey", "punir": "to punish", "rougir": "to blush", "vieillir": "to grow old", "guérir": "to recover / to heal", "nourrir": "to feed", "agir": "to act", "réagir": "to react", "avertir": "to warn", "ralentir": "to slow down", "atterrir": "to land", "attendre": "to wait for", "entendre": "to hear", "répondre": "to answer", "vendre": "to sell", "perdre": "to lose", "descendre": "to go down", "rendre": "to give back", "défendre": "to defend", "mordre": "to bite", "confondre": "to confuse", "correspondre": "to correspond", "tordre": "to twist", "être": "to be", "avoir": "to have", "aller": "to go", "faire": "to do / to make", "prendre": "to take", "apprendre": "to learn", "comprendre": "to understand", "surprendre": "to surprise", "venir": "to come", "tenir": "to hold", "devenir": "to become", "revenir": "to come back", "obtenir": "to obtain", "retenir": "to retain / to remember", "appartenir": "to belong", "pouvoir": "can / to be able to", "vouloir": "to want", "devoir": "must / to have to", "savoir": "to know (a fact)", "voir": "to see", "recevoir": "to receive", "apercevoir": "to notice", "boire": "to drink", "croire": "to believe", "courir": "to run", "mourir": "to die", "naître": "to be born", "vivre": "to live", "suivre": "to follow", "rire": "to laugh", "sourire": "to smile", "conduire": "to drive", "produire": "to produce", "traduire": "to translate", "construire": "to build", "plaire": "to please", "connaître": "to know (a person/place)", "paraître": "to seem", "disparaître": "to disappear", "offrir": "to offer", "souffrir": "to suffer", "découvrir": "to discover", "ouvrir": "to open", "accueillir": "to welcome", "cueillir": "to pick", "partir": "to leave", "sortir": "to go out", "dormir": "to sleep", "servir": "to serve", "sentir": "to feel / to smell", "mentir": "to lie", "fuir": "to flee", "écrire": "to write", "lire": "to read", "dire": "to say / to tell", "mettre": "to put", "permettre": "to allow", "promettre": "to promise", "battre": "to beat", "combattre": "to fight", "rompre": "to break", "interrompre": "to interrupt", "vaincre": "to defeat", "craindre": "to fear", "joindre": "to join", "peindre": "to paint", "éteindre": "to switch off", "atteindre": "to reach", "résoudre": "to solve", "valoir": "to be worth", "acquérir": "to acquire", "conquérir": "to conquer", "suffire": "to be enough", "se lever": "to get up", "se coucher": "to go to bed", "se réveiller": "to wake up", "s'habiller": "to get dressed", "se laver": "to wash oneself", "se promener": "to go for a walk", "se dépêcher": "to hurry", "s'appeler": "to be called"};
+function psEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function psModel(i,form){
+  if(i===0) return /^[aeiouyhàâéèêëîïôöùûü]/i.test(form) ? "J'"+form : "Je "+form;
+  return ["","Tu ","Il / Elle ","Nous ","Vous ","Ils / Elles "][i]+form;
+}
+function psPrompt(i,form){
+  if(i===0) return /^[aeiouyhàâéèêëîïôöùûü]/i.test(form) ? "J' …" : "Je …";
+  return ["","Tu …","Il / Elle …","Nous …","Vous …","Ils / Elles …"][i];
+}
+$("vfPrint").addEventListener("click",function(){
+  var order={g1:0,g2:1,re:2,irr:3,refl:4};
+  var verbs=ALL_V.filter(function(v){return selectedVerbs.has(v.inf);})
+    .sort(function(a,b){return order[a.cat]-order[b.cat];});
+  if(!verbs.length){ alert("Coche au moins un verbe pour imprimer sa fiche."); return; }
+  var labels={}; VF_CATS.forEach(function(c){labels[c.id]=c.label;});
+  var pron=["Je","Tu","Il / Elle","Nous","Vous","Ils / Elles"];
+  var pal=["#2456e6","#e63950","#159947","#f59e0b","#7c3aed","#0891b2"];
+  var pastel=["#dbe7ff","#ffe0e6","#d9f5e3","#ffefd1","#eadcff","#d6f2fa"];
+  $("printSheets").innerHTML=verbs.map(function(v){
+    var cols=pron.map(function(pr,i){
+      var lines=""; for(var r=0;r<6;r++) lines+='<div class="ps-line" style="border-bottom-color:'+pal[i]+'"></div>';
+      return '<div><div class="ps-model" style="background:'+pastel[i]+'"><span class="pr">'+pr+'</span><span class="fm">'+psEsc(psModel(i,v.forms[i]))+'</span></div>'+lines+'</div>';
+    }).join("");
+    var rows="";
+    for(var k=1;k<=6;k++){
+      rows+='<div class="ps-row"><div class="ps-num" style="background:'+pal[k-1]+'">'+k+'</div>';
+      for(var i=0;i<6;i++) rows+= i<k ? '<div class="ps-cell" style="border-bottom-color:'+pal[i]+'">'+psEsc(psPrompt(i,v.forms[i]))+'</div>' : '<div></div>';
+      rows+='</div>';
+    }
+    return '<section class="ps-sheet">'
+      +'<div class="ps-head"><b>Monsieur Mohamed</b><span>Le français avec Monsieur Mohamed</span></div>'
+      +'<div class="ps-title"><h1>'+psEsc(v.inf)+' <span>'+(VERB_EMOJI[v.inf]||"")+'</span></h1><span class="en">= '+psEsc(VERB_EN[v.inf]||"")+'</span><span class="grp">'+psEsc(labels[v.cat])+'</span></div>'
+      +'<div class="ps-meta"><span>Nom : …………………………………………</span><span>Date : ……………………</span></div>'
+      +'<div class="ps-sec blue"><span>1 — Savoir par cœur</span><small>Dis chaque forme à voix haute</small></div>'
+      +'<div class="ps-cols">'+cols+'</div>'
+      +'<div class="ps-sec red"><span>2 — Dictée</span><small>Cache la partie 1, écris de mémoire</small></div>'
+      +rows
+      +'<div class="ps-sec green"><span>3 — Écris 2 ou 3 phrases avec ce verbe</span></div><div class="ps-phrase"></div><div class="ps-phrase"></div><div class="ps-phrase"></div>'
+      
+      +'</section>';
+  }).join("");
+  window.print();
+});
 </script>
 </body>
 </html>
