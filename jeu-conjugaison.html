@@ -326,6 +326,34 @@
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important}
   }
+
+  /* ---------- verb selection ---------- */
+  .verb-filter{background:var(--surface);border:2px solid var(--line);border-radius:20px;
+    padding:18px 20px;margin-top:26px;box-shadow:var(--shadow)}
+  .verb-filter h2{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+  .verb-filter .vf-sub{margin:0 0 14px;color:var(--muted);font-weight:700}
+  .vf-groups{display:flex;flex-wrap:wrap;gap:10px}
+  .vf-group{display:flex;align-items:center;gap:8px;background:var(--chip);border:2px solid var(--line);
+    border-radius:99px;padding:8px 16px;font-weight:800;cursor:pointer;min-height:44px}
+  .vf-group input{width:20px;height:20px;accent-color:var(--blue);cursor:pointer}
+  .vf-group .vf-count{color:var(--muted);font-size:.88rem}
+  .vf-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .vf-search{flex:1;min-width:180px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;
+    background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;min-height:48px}
+  .vf-btn{background:var(--surface2);border:2px solid var(--line);border-radius:14px;
+    padding:10px 18px;font-weight:800;color:var(--ink)}
+  .vf-btn:hover{border-color:var(--blue)}
+  .vf-status{font-weight:900;color:var(--blue-dark)}
+  .vf-status.none{color:var(--red)}
+  .vf-details{margin-top:14px}
+  .vf-details summary{cursor:pointer;font-weight:900;color:var(--blue-dark);padding:8px 0;min-height:44px}
+  .vf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;
+    max-height:320px;overflow:auto;padding:4px 2px}
+  .vf-item{display:flex;align-items:center;gap:8px;background:var(--surface2);border:2px solid var(--line);
+    border-radius:12px;padding:8px 12px;font-weight:700;cursor:pointer}
+  .vf-item input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer;flex:0 0 auto}
+  .vf-item .vf-cat{margin-inline-start:auto;color:var(--muted);font-size:.75rem;font-weight:800}
+  .vf-empty{color:var(--muted);font-weight:700;padding:10px 2px}
 </style>
 </head>
 <body>
@@ -359,6 +387,23 @@
       </div>
       <p class="hero-speech">👋 Salut ! Je suis Monsieur Mohamed. Je suis avec toi à chaque question : réponds juste et je deviens le héros musclé 💪, et si tu te trompes, je t'encourage. On conjugue ensemble !</p>
     </header>
+
+
+    <section class="verb-filter" id="verbFilter" aria-label="Choisis tes verbes">
+      <h2>🎯 Choisis tes verbes</h2>
+      <p class="vf-sub">Coche un groupe entier, ou choisis les verbes un par un. Le jeu utilisera <b>seulement</b> les verbes cochés, avec le niveau et les temps que tu choisis ensuite.</p>
+      <div class="vf-groups" id="vfGroups"></div>
+      <div class="vf-tools">
+        <input class="vf-search" id="vfSearch" type="search" placeholder="🔎 Chercher un verbe… (ex. parler)" aria-label="Chercher un verbe">
+        <button type="button" class="vf-btn" id="vfAll">Tout cocher</button>
+        <button type="button" class="vf-btn" id="vfNone">Tout décocher</button>
+        <span class="vf-status" id="vfStatus" role="status"></span>
+      </div>
+      <details class="vf-details" id="vfDetails">
+        <summary>Choisir les verbes un par un</summary>
+        <div class="vf-list fr" id="vfList"></div>
+      </details>
+    </section>
 
         <h2 class="section">Choisis ton niveau et commence</h2>
     <p class="section-sub">Quatre niveaux progressifs, plus de 180 verbes et six temps. Commence par le niveau 1 si c'est ta première fois.</p>
@@ -948,7 +993,148 @@ function tenseQ(tense, pool){
   return futurSimpleQ(verb);
 }
 
+
+/* ===================== verb selection ===================== */
+/* Categories: 1er groupe (-er, incl. stem-changing), 2e groupe (-ir type finir),
+   irréguliers, verbes réguliers en -re, pronominaux. */
+var VF_CATS = [
+  {id:"g1",   label:"1er groupe (-er)"},
+  {id:"g2",   label:"2e groupe (-ir, type finir)"},
+  {id:"irr",  label:"Irréguliers"},
+  {id:"re",   label:"Réguliers en -re"},
+  {id:"refl", label:"Pronominaux"}
+];
+function vfCatOf(v){
+  if(v.group==="er" || v.group==="er2") return "g1";
+  if(v.group==="ir") return "g2";
+  if(v.group==="re") return "re";
+  if(v.group==="refl") return "refl";
+  return "irr";
+}
+ALL_V.forEach(function(v){ v.cat = vfCatOf(v); });
+var VF_KEY = "jeu-conjugaison-verbes";
+var selectedVerbs = (function(){
+  try{
+    var saved = JSON.parse(localStorage.getItem(VF_KEY) || "null");
+    if(saved && saved.length){
+      var valid = saved.filter(function(inf){
+        return ALL_V.some(function(v){ return v.inf===inf; });
+      });
+      if(valid.length) return new Set(valid);
+    }
+  }catch(e){}
+  return new Set(ALL_V.map(function(v){ return v.inf; }));
+})();
+function vfSave(){
+  try{ localStorage.setItem(VF_KEY, JSON.stringify(Array.from(selectedVerbs))); }catch(e){}
+}
+function vfSelectionActive(){ return selectedVerbs.size < ALL_V.length; }
+function vfPool(filterFn){
+  var pool = ALL_V.filter(function(v){ return selectedVerbs.has(v.inf); });
+  return filterFn ? pool.filter(filterFn) : pool;
+}
+function vfNorm(s){ return stripAccents(s.toLowerCase()); }
+function vfRenderGroups(){
+  var box = $("vfGroups"); box.innerHTML = "";
+  VF_CATS.forEach(function(cat){
+    var verbs = ALL_V.filter(function(v){ return v.cat===cat.id; });
+    var n = verbs.filter(function(v){ return selectedVerbs.has(v.inf); }).length;
+    var label = document.createElement("label"); label.className = "vf-group";
+    var cb = document.createElement("input"); cb.type = "checkbox";
+    cb.checked = n === verbs.length;
+    cb.indeterminate = n > 0 && n < verbs.length;
+    cb.setAttribute("aria-label", cat.label);
+    cb.addEventListener("change", function(){
+      verbs.forEach(function(v){
+        if(cb.checked) selectedVerbs.add(v.inf); else selectedVerbs.delete(v.inf);
+      });
+      vfSave(); vfRender();
+    });
+    var name = document.createElement("span"); name.className = "fr"; name.textContent = cat.label;
+    var count = document.createElement("span"); count.className = "vf-count";
+    count.textContent = n + " / " + verbs.length;
+    label.appendChild(cb); label.appendChild(name); label.appendChild(count);
+    box.appendChild(label);
+  });
+}
+function vfRenderList(){
+  var q = vfNorm($("vfSearch").value.trim());
+  var list = $("vfList"); list.innerHTML = "";
+  var shown = 0;
+  VF_CATS.forEach(function(cat){
+    ALL_V.filter(function(v){ return v.cat===cat.id; })
+      .slice().sort(function(a,b){ return a.inf.localeCompare(b.inf, "fr"); })
+      .forEach(function(v){
+        if(q && vfNorm(v.inf).indexOf(q) < 0) return;
+        shown++;
+        var label = document.createElement("label"); label.className = "vf-item";
+        var cb = document.createElement("input"); cb.type = "checkbox";
+        cb.checked = selectedVerbs.has(v.inf);
+        cb.addEventListener("change", function(){
+          if(cb.checked) selectedVerbs.add(v.inf); else selectedVerbs.delete(v.inf);
+          vfSave(); vfRenderGroups(); vfRenderStatus();
+        });
+        var name = document.createElement("span"); name.textContent = v.inf;
+        var tag = document.createElement("span"); tag.className = "vf-cat";
+        tag.textContent = cat.id==="g1" ? "1er" : cat.id==="g2" ? "2e" :
+                          cat.id==="irr" ? "irr." : cat.id==="re" ? "-re" : "pron.";
+        label.appendChild(cb); label.appendChild(name); label.appendChild(tag);
+        list.appendChild(label);
+      });
+  });
+  if(!shown){
+    var p = document.createElement("p"); p.className = "vf-empty";
+    p.textContent = "Aucun verbe trouvé. Essaie un autre mot.";
+    list.appendChild(p);
+  }
+}
+function vfRenderStatus(){
+  var st = $("vfStatus"), n = selectedVerbs.size;
+  st.textContent = n === 0 ? "⚠️ Aucun verbe coché : coche au moins un verbe pour jouer."
+    : n === ALL_V.length ? "✅ Tous les verbes (" + n + ")"
+    : "✅ " + n + " verbe" + (n>1 ? "s" : "") + " choisi" + (n>1 ? "s" : "");
+  st.classList.toggle("none", n === 0);
+}
+function vfRender(){ vfRenderGroups(); vfRenderList(); vfRenderStatus(); }
+$("vfSearch").addEventListener("input", function(){
+  $("vfDetails").open = true; vfRenderList();
+});
+$("vfAll").addEventListener("click", function(){
+  ALL_V.forEach(function(v){ selectedVerbs.add(v.inf); }); vfSave(); vfRender();
+});
+$("vfNone").addEventListener("click", function(){
+  selectedVerbs.clear(); vfSave(); vfRender();
+});
+vfRender();
+
+/* Question built only from the selected verbs, keeping the level's tenses. */
+function vfQuestion(level){
+  var r = Math.random(), tense;
+  if(level.indexOf("t:")===0) tense = level.slice(2);
+  else if(level==="1" || level==="2") tense = "present";
+  else if(level==="3") tense = r<0.55 ? "passe" : "imparfait";
+  else if(level==="4") tense = r<0.3 ? "futurproche" : r<0.7 ? "futursimple" : "imperatif";
+  else tense = pick(["present","passe","imparfait","imperatif","futurproche","futursimple"]);
+  var pool;
+  if(tense==="passe"){
+    pool = vfPool(function(v){ return !v.refl; });
+    if(pool.length){
+      var etrePool = pool.filter(function(v){ return v.aux==="être"; });
+      return passeQ(etrePool.length && Math.random()<0.4 ? pick(etrePool) : pick(pool));
+    }
+  } else if(tense==="imperatif"){
+    pool = vfPool(function(v){ return !v.noImp; });
+    if(pool.length) return imperatifQ(pick(pool));
+  } else if(tense==="present") return presentQ(pick(vfPool()));
+  else if(tense==="imparfait") return imparfaitQ(pick(vfPool()));
+  else if(tense==="futurproche") return futurProcheQ(pick(vfPool()));
+  else if(tense==="futursimple") return futurSimpleQ(pick(vfPool()));
+  /* selected verbs cannot do that tense (e.g. only pronominaux at passé composé) */
+  return presentQ(pick(vfPool()));
+}
+
 function buildQuestion(level){
+  if(vfSelectionActive()) return vfQuestion(level);
   var r = Math.random();
   if(level.indexOf("t:")===0){
     var tense = level.slice(2);
@@ -1026,6 +1212,11 @@ var state = null;
 var timerInt = null, clockInt = null;
 
 function startGame(level){
+  if(selectedVerbs.size===0){
+    $("verbFilter").scrollIntoView({behavior:"smooth",block:"center"});
+    alert("Coche au moins un verbe pour commencer ! 🎯");
+    return;
+  }
   state = {level:level, idx:0, score:0, streak:0, bestStreak:0, correctCount:0,
            mistakes:[], used:{}, answered:false, startAt:Date.now(), elapsed:0,
            perQ: level==="1"?30 : level==="mix"?18 : level==="t:imperatif"?20 : 25, timeLeft:0, current:null};
