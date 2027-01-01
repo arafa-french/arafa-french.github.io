@@ -287,7 +287,7 @@ body.hq-locked>*:not(#hq-gate){display:none!important}
 #hq-lock-btn{position:fixed;left:14px;bottom:14px;z-index:99998;background:#0a1f44;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 </style>
 <script>
-(function(){var H="13a285f2c23d2b4109148664fcb105ec03f5615088019161c25bf2eddf290a9b",K="hq-unlock-c8d9b222";
+(function(){var H="caf8135c0f01e2a33aebfa0e31c46b24de456f39514e112fa4d6915de1f094a6",K="hq-unlock-c8d9b222";
 try{if(localStorage.getItem(K)===H){document.documentElement.dataset.hqOpen="1";return;}}catch(e){}
 document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("hq-locked");});
 window.__hqGate={hash:H,key:K};
@@ -297,7 +297,7 @@ window.__hqGate={hash:H,key:K};
 <body><div id="hq-gate" dir="rtl" style="display:none">
 <div class="box"><div class="tri"><i style="background:#2456c8"></i><i style="background:#fff"></i><i style="background:#e63946"></i></div>
 <h1>Monsieur Mohamed HQ</h1><p>دي مساحة خاصة. اكتب الباسورد عشان تدخل.</p>
-<input id="hq-pw" type="password" autocomplete="current-password" placeholder="الباسورد" dir="ltr">
+<input id="hq-pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="الباسورد" dir="ltr">
 <button id="hq-open" type="button">افتح الـHQ</button><div class="err" id="hq-err"></div></div></div>
 <button id="hq-lock-btn" type="button" style="display:none">🔒 اقفل</button>
 <script>
