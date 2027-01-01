@@ -1,0 +1,23 @@
+{
+  "name": "Monsieur Mohamed HQ",
+  "short_name": "HQ",
+  "start_url": "hq-c8d9b222.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1f44",
+  "theme_color": "#0a1f44",
+  "icons": [
+    {
+      "src": "hq-c8d9b222-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
